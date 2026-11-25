@@ -1,0 +1,234 @@
+ID,File,Model,Label,Race location,what changed,benchmark
+P1,P1.c,OpenMP,no race,,,LLVM (latest)
+P2,P2.c,OpenMP,no race,,,OpenMP Examples
+P3,P3.c,OpenMP,no race,,,LLVM tasking
+P4,P4.c,OpenMP,race,line 41 and line 49,#pragma omp taskgroup  ->  (removed),Archer
+P5,P5.cpp,OpenMP,no race,,,Rodinia
+P6,P6.c,OpenMP,no race,,,LLVM tasking
+P7,P7.c,OpenMP,race,line 46,line 34: #pragma omp atomic  ->  (line removed),LLVM tasking
+P8,P8.c,OpenMP,no race,,,LLVM (latest)
+P9,P9.c,OpenMP,no race,,,LLVM (latest)
+P10,P10.c,OpenMP,race,line 142,"Removed ""#pragma omp single"", so every thread writes threadsnum.",LLVM (latest)
+P11,P11.c,OpenMP,no race,,,LLVM tasking
+P12,P12.c,Pthreads,race,line 31 and line 67,Moved permits[i%NUM_THREADS] = 0 from line 29 to just after the unlock,SCTBench
+P13,P13.c,OpenMP,race,line 152,"Removed ""#pragma omp critical"" in the first parallel region, so all threads update sum at the same time.",LLVM (latest)
+P14,P14.c,OpenMP,race,line 142,"Removed the critical(c0) construct in case 0, so in those iterations all threads update sum unprotected.",LLVM (latest)
+P15,P15.c,OpenMP,race,line 8 and line 10,Line 16: removed depend(in: x) from the reader task,OpenMP Examples
+P16,P16.c,OpenMP,race,line 142 and line 146,"Removed the outer ""#pragma omp critical"", so counter++ in the outer team races with the other updates.",LLVM (latest)
+P17,P17.c,OpenMP,no race,,,LLVM tasking
+P18,P18.c,OpenMP,race,"line 142, line 152 and line 162","Removed lastprivate(i0), so i0 is shared and written by every section.",LLVM (latest)
+P19,P19.c,OpenMP,race,line 319,"private(i,j,k,m)  ->  private(i,j,k)",NAS
+P20,P20.c,OpenMP,no race,,,Archer
+P21,P21.c,OpenMP,race,line 805,"line 22: #pragma omp parallel for schedule(dynamic, 1000) default(none) shared(input, data) reduction(+:verification)  ->  #pragma omp parallel for schedule(dynamic, 1000) default(none) shared(input, data, verification)",Proxy
+P22,P22.c,OpenMP,race,line 38 and line 50,Line 28: depend(out : var) changed to depend(in : var),Archer tests
+P23,P23.c,OpenMP,no race,,,LLVM (latest)
+P24,P24.c,OpenMP,no race,,,OpenMP Examples
+P25,P25.c,OpenMP,race,lines 303 to 308 and lines 310 to 311,"#pragma omp for private (q, p, s)  ->  (removed)",PolyBench
+P26,P26.c,OpenMP,race,line 542,"line 45: #pragma omp parallel for schedule(dynamic,100) reduction(+:verification)  ->  #pragma omp parallel for schedule(dynamic,100)",Proxy
+P27,P27.c,OpenMP,no race,,,OpenMP Examples
+P28,P28.c,OpenMP,race,line 131 and line 152,"Removed the ""#pragma omp ordered"" construct inside the loop, so last_i and sum are updated by all threads at once.",LLVM (latest)
+P29,P29.c,Pthreads,race,line 14 and line 25,Deleted the lock/unlock around data+=5 in thread1 (original lines 16 and 18),SCTBench
+P30,P30.cpp,OpenMP,no race,,,Rodinia
+P31,P31.c,OpenMP,race,line 14,line 18: #pragma omp loop  ->  (line removed),OpenMP Examples
+P32,P32.c,OpenMP,no race,,,LLVM (latest)
+P33,P33.c,OpenMP,no race,,,OpenMP Examples
+P34,P34.c,OpenMP,no race,,,Archer tests
+P35,P35.c,OpenMP,race,line 7 and line 10,Line 17: removed depend(in: x) from the second task,OpenMP Examples
+P36,P36.c,OpenMP,race,lines 9 to 10,"#pragma omp for collapse(2) lastprivate(jlast, klast)  ->  #pragma omp for collapse(2)",OpenMP Examples
+P37,P37.c,OpenMP,no race,,,OpenMP Examples
+P38,P38.c,OpenMP,no race,,,OpenMP Examples
+P39,P39.c,OpenMP,race,line 140,"Removed firstprivate(sum1), so sum1 is shared by all threads.",LLVM (latest)
+P40,P40.c,OpenMP,race,line 136 and line 140,"Removed private(sum1), so sum1 is shared by all threads.",LLVM (latest)
+P41,P41.c,OpenMP,no race,,,LLVM (latest)
+P42,P42.c,OpenMP,no race,,,OpenMP Examples
+P43,P43.c,OpenMP,no race,,,OpenMP Examples
+P44,P44.c,OpenMP,race,line 144,"Removed lastprivate(i0), so i0 is shared and written by all threads.",LLVM (latest)
+P45,P45.c,OpenMP,no race,,,OpenMP Examples
+P46,P46.c,OpenMP,no race,,,OpenMP Examples
+P47,P47.c,OpenMP,race,line 336 and line 346,line 91: #pragma omp for  ->  #pragma omp for nowait,PolyBench
+P48,P48.c,OpenMP,race,line 142,"Removed ""#pragma omp critical"", so all threads update the shared sum at the same time.",LLVM (latest)
+P49,P49.c,OpenMP,no race,,,Archer tests
+P50,P50.c,OpenMP,race,line 141 and line 146,"Moved omp_unset_lock before ""result = result + nr_threads_in_single;"", so result is updated outside the lock.",LLVM (latest)
+P51,P51.c,OpenMP,race,line 13,if (omp_get_thread_num() == 1) { / var++; / }  ->  var++;,Archer
+P52,P52.c,OpenMP,race,lines 16 to 17,"#pragma omp parallel reduction(task, +:a) reduction(task, *:b)  ->  #pragma omp parallel
+#pragma omp task in_reduction(+: a) in_reduction(*: b)  ->  #pragma omp task",LLVM tasking
+P53,P53.c,OpenMP,race,line 358,"line 294: nqueens(n, j + 1, b,&csols[i],depth+1);  ->  nqueens(n, j + 1, b,solutions,depth+1);",BOTS
+P54,P54.c,OpenMP,no race,,,OpenMP Examples
+P55,P55.c,OpenMP,no race,,,OpenMP Examples
+P56,P56.c,OpenMP,race,line 130 and line 132,"Removed ""#pragma omp ordered"", so check_i_islarger updates the static last_i from all threads at once.",LLVM (latest)
+P57,P57.c,OpenMP,no race,,,PolyBench
+P58,P58.c,OpenMP,no race,,,OpenMP Examples
+P59,P59.c,Pthreads,race,line 272 and line 275,"int i,j, x_loc, y_loc, value;  ->  int i,j, x_loc, y_loc;
+void *matrixmult_map(void *args_in) / {  ->  int value; / void *matrixmult_map(void *args_in) / {",Phoenix
+P60,P60.c,OpenMP,race,"line 140, line 142, line 148 and line 156","Removed sum0 from private, so sum0 is shared by all sections.",LLVM (latest)
+P61,P61.c,OpenMP,race,line 151 and line 153,"Removed private(sum0), so sum0 is shared by all threads.",LLVM (latest)
+P62,P62.c,OpenMP,race,line 396,line 75: #pragma omp atomic  ->  (line removed),NAS
+P63,P63.c,OpenMP,no race,,,LLVM (latest)
+P64,P64.c,OpenMP,race,line 166 and line 170,"Removed ""#pragma omp barrier"", so thread 2 reads result2 while thread 1 may still write it.",LLVM (latest)
+P65,P65.c,OpenMP,no race,,,LLVM (latest)
+P66,P66.c,OpenMP,race,line 29,line 36: #pragma omp atomic  ->  (line removed),LLVM tasking
+P67,P67.c,OpenMP,no race,,,LLVM tasking
+P68,P68.c,OpenMP,no race,,,LLVM (latest)
+P69,P69.c,OpenMP,race,line 9,Line 25: removed reduction(+ : var),Archer tests
+P70,P70.c,OpenMP,no race,,,KASTORS
+P71,P71.c,OpenMP,no race,,,LLVM (latest)
+P72,P72.c,OpenMP,no race,,,OpenMP Examples
+P73,P73.cpp,OpenMP,no race,,,Proxy
+P74,P74.c,OpenMP,no race,,,LLVM (latest)
+P75,P75.cpp,OpenMP,no race,,,LLVM (latest)
+P76,P76.c,OpenMP,race,line 144,"Removed ""#pragma omp master"", so every thread writes executing_thread.",LLVM (latest)
+P77,P77.c,OpenMP,race,lines 183 to 184 and lines 186 to 187,"line 83: #pragma omp task untied shared(y) firstprivate(n)  ->  #pragma omp task untied shared(x) firstprivate(n)
+line 84: y = fib(n - 2,d+1);  ->  x += fib(n - 2,d+1);
+line 86: #pragma omp taskwait  ->  #pragma omp taskwait / y = 0;",BOTS
+P78,P78.c,OpenMP,race,line 145,"Removed ""#pragma omp single copyprivate(j)"", so every thread increments nr_iterations.",LLVM (latest)
+P79,P79.c,OpenMP,no race,,,OpenMP Examples
+P80,P80.c,OpenMP,race,line 306,"#pragma omp for private (j, k)  schedule(static)  ->  #pragma omp for private (j)  schedule(static)",PolyBench
+P81,P81.c,OpenMP,no race,,,LLVM (latest)
+P82,P82.c,OpenMP,no race,,,OpenMP Examples
+P83,P83.cpp,OpenMP,no race,,,LLVM (latest)
+P84,P84.c,OpenMP,no race,,,OpenMP Examples
+P85,P85.c,OpenMP,no race,,,LLVM tasking
+P86,P86.c,OpenMP,race,line 13,"#pragma omp parallel for simd reduction(inscan,+: x)  ->  #pragma omp parallel for simd
+#pragma omp scan inclusive(x)  ->  (removed)",OpenMP Examples
+P87,P87.c,OpenMP,race,line 375,"private(j, k, new_dw)  ->  private(j, k)",Rodinia
+P88,P88.c,OpenMP,no race,,,LLVM (latest)
+P89,P89.c,OpenMP,no race,,,LLVM tasking
+P90,P90.c,OpenMP,no race,,,LLVM tasking
+P91,P91.c,OpenMP,race,"line 138, line 143 and line 148","Removed ""#pragma omp critical"" in the second section, so its update of sum races with the other sections.",LLVM (latest)
+P92,P92.c,OpenMP,race,lines 293 to 296,"B[i][j] =  0.2 * A[i-1][j-1]  ->  A[i][j] =  0.2 * A[i-1][j-1]",PolyBench
+P93,P93.c,Pthreads,no race,,,SCTBench
+P94,P94.c,OpenMP,race,line 42,Line 50: removed depend(inout:M[i*N_COLS]),OpenMP Examples
+P95,P95.c,OpenMP,race,line 7 and line 14,Line 20: taskwait depend(in: x) changed to depend(in: y),OpenMP Examples
+P96,P96.c,OpenMP,no race,,,OpenMP Examples
+P97,P97.c,OpenMP,race,line 8 and line 11,Deleted the taskwait (line 18),OpenMP Examples
+P98,P98.c,OpenMP,no race,,,OpenMP Examples
+P99,P99.c,OpenMP,no race,,,Archer tests
+P100,P100.c,OpenMP,no race,,,LLVM tasking
+P101,P101.c,OpenMP,race,line 21 and line 28,Line 26: depend(inout: omp_all_memory) changed to depend(inout: a),OpenMP Examples
+P102,P102.c,OpenMP,no race,,,LLVM tasking
+P103,P103.c,Pthreads,race,line 18 and line 24,"num++; / printf(""producing ....\n""); / pthread_mutex_unlock(&m);  ->  printf(""producing ....\n""); / pthread_mutex_unlock(&m); / num++;",SCTBench
+P104,P104.c,OpenMP,race,line 141 and lines 143 to 145,"Removed ""#pragma omp single"", so every thread updates the shared counters.",LLVM (latest)
+P105,P105.c,OpenMP,no race,,,Archer tests
+P106,P106.c,OpenMP,no race,,,OpenMP Examples
+P107,P107.c,Pthreads,race,line 22 and line 36,"line 24: pthread_mutex_unlock(&m);  ->  pthread_mutex_unlock(&m); / num++;
+line 21: num++;  ->  ",SCTBench
+P108,P108.c,OpenMP,race,line 13 and line 19,#pragma omp sections firstprivate( section_count )  ->  #pragma omp sections,OpenMP Examples
+P109,P109.c,OpenMP,no race,,,OpenMP Examples
+P110,P110.c,Pthreads,no race,,,SCTBench
+P111,P111.c,OpenMP,no race,,,LLVM tasking
+P112,P112.c,OpenMP,race,line 165,"Removed ""#pragma omp atomic"" in the sum of integers test.",LLVM (latest)
+P113,P113.cpp,OpenMP,no race,,,LLVM (latest)
+P114,P114.c,OpenMP,race,line 145,"Removed private(i2), so i2 is shared by all threads.",LLVM (latest)
+P115,P115.c,Pthreads,no race,,,SCTBench
+P116,P116.c,OpenMP,race,line 145,"Removed ""#pragma omp atomic"" before nthreads += 1.",LLVM (latest)
+P117,P117.c,OpenMP,no race,,,LLVM tasking
+P118,P118.cpp,OpenMP,no race,,,LLVM (latest)
+P119,P119.c,OpenMP,no race,,,LLVM (latest)
+P120,P120.c,OpenMP,no race,,,LLVM tasking
+P121,P121.c,OpenMP,no race,,,Archer
+P122,P122.c,OpenMP,no race,,,LLVM tasking
+P123,P123.c,OpenMP,no race,,,OpenMP Examples
+P124,P124.c,OpenMP,no race,,,OpenMP Examples
+P125,P125.c,OpenMP,race,line 409,Line 512: removed reduction(+:sumWeights),Rodinia
+P126,P126.c,OpenMP,no race,,,OpenMP Examples
+P127,P127.c,Pthreads,no race,,,SCTBench
+P128,P128.c,OpenMP,no race,,,OpenMP Examples
+P129,P129.c,OpenMP,no race,,,OpenMP Examples
+P130,P130.c,OpenMP,no race,,,OpenMP Examples
+P131,P131.c,OpenMP,race,line 311 and line 315,#pragma omp for / for (i = 0; i < _PB_N; i++) / x[i] = x[i] + z[i];  ->  #pragma omp for nowait / for (i = 0; i < _PB_N; i++) / x[i] = x[i] + z[i];,PolyBench
+P132,P132.c,OpenMP,race,lines 244 to 251,"line 906: OptimizedStrassenMultiply_par(M5, S1, S5, QuadrantSize, QuadrantSize, QuadrantSize, QuadrantSize, Depth+1);  ->  OptimizedStrassenMultiply_par(M2, S1, S5, QuadrantSize, QuadrantSize, QuadrantSize, QuadrantSize, Depth+1);",BOTS
+P133,P133.c,OpenMP,race,line 135 and line 138,"Removed private(mysum), so mysum is shared (default(shared)).",LLVM (latest)
+P134,P134.c,OpenMP,no race,,,OpenMP Examples
+P135,P135.c,OpenMP,no race,,,Archer
+P136,P136.c,OpenMP,race,line 11 and line 17,if (i_iv * 4 + 3 < n) A[i_iv * 4 + 3] = i_iv * 4 + 3;  ->  if (i_iv * 4 + 4 < n) A[i_iv * 4 + 4] = i_iv * 4 + 4;,OpenMP Examples
+P137,P137.c,OpenMP,no race,,,NAS
+P138,P138.c,OpenMP,no race,,,BOTS
+P139,P139.c,OpenMP,no race,,,LLVM tasking
+P140,P140.c,OpenMP,race,line 163 and line 170,tids[myi] = omp_get_thread_num();  ->  tids[i] = omp_get_thread_num();,LLVM tasking
+P141,P141.c,OpenMP,no race,,,LLVM (latest)
+P142,P142.c,OpenMP,race,line 136 and lines 154 to 155,"Removed ""#pragma omp ordered"", so last_i, is_larger and sum are updated by all threads at once.",LLVM (latest)
+P143,P143.c,OpenMP,no race,,,OpenMP Examples
+P144,P144.cpp,OpenMP,no race,,,OpenMP Examples
+P145,P145.cpp,Pthreads,race,lines 197 to 198,int end = (tid+1)*chunksize;  ->  int end = (tid+1)*chunksize + 1;,PARSEC
+P146,P146.c,OpenMP,no race,,,OpenMP Examples
+P147,P147.c,OpenMP,race,lines 15 to 16,#pragma omp for linear(j:1)  ->  #pragma omp for,OpenMP Examples
+P148,P148.c,OpenMP,race,line 40 and line 47,#pragma omp barrier  ->  (removed),Archer
+P149,P149.c,OpenMP,no race,,,BOTS
+P150,P150.c,Pthreads,no race,,,SCTBench
+P151,P151.c,Pthreads,race,lines 16 to 17,"pthread_mutex_lock(&cas_mutex[h]);  ->  (removed)
+pthread_mutex_unlock(&cas_mutex[h]);  ->  (removed)",SCTBench
+P152,P152.cpp,OpenMP,no race,,,LLVM tasking
+P153,P153.c,Pthreads,race,lines 28 to 29,"line 44: pthread_mutex_unlock( &lockb[b] );  ->  (line removed)
+line 41: pthread_mutex_unlock( &lockb[b] );  ->  (line removed)
+line 35: pthread_mutex_lock( &lockb[b] );  ->  (line removed)",SCTBench
+P154,P154.c,OpenMP,race,line 384,line 474: #pragma omp for reduction(+:rho)  ->  #pragma omp for,NAS
+P155,P155.c,OpenMP,no race,,,OpenMP Examples
+P156,P156.c,OpenMP,race,lines 147 to 148,"Removed ""#pragma omp critical"", so sum and num_threads are updated by all threads at once.",LLVM (latest)
+P157,P157.c,OpenMP,race,line 13,#pragma omp for schedule(static) nowait reduction(+ : sum1)  ->  #pragma omp for schedule(static) nowait,Archer
+P158,P158.c,OpenMP,race,"line 266, line 269, line 282 and line 290",line 268: #pragma omp for  ->  #pragma omp for nowait,BOTS
+P159,P159.c,OpenMP,no race,,,LLVM tasking
+P160,P160.c,OpenMP,race,line 20,// compare and update val_max using another atomic form / #pragma omp atomic compare  ->  // compare and update val_max using another form,OpenMP Examples
+P161,P161.c,OpenMP,race,line 138,"Removed ""#pragma omp master"", so every thread writes executing_thread.",LLVM (latest)
+P162,P162.c,OpenMP,no race,,,OpenMP Examples
+P163,P163.c,OpenMP,race,"lines 210 to 211, lines 235 to 236, line 256, lines 260 to 261, line 265, line 277, line 281 and line 283",line 392: #pragma omp taskwait  ->  (line removed),BOTS
+P164,P164.c,OpenMP,no race,,,Archer tests
+P165,P165.c,OpenMP,race,line 302,"#pragma omp for private(j,k)  ->  #pragma omp for private(j)",PolyBench
+P166,P166.c,OpenMP,race,line 138,"Removed ""#pragma omp critical"", so all threads update sum at the same time.",LLVM (latest)
+P167,P167.c,OpenMP,no race,,,Archer tests
+P168,P168.c,OpenMP,race,line 11 and line 16,x = 10; / #pragma omp critical / { y = 1; }  ->  x = 10; / y = 1;,OpenMP Examples
+P169,P169.c,OpenMP,no race,,,LLVM tasking
+P170,P170.c,OpenMP,race,line 138 and line 141,"Changed if(control==0) to if(control==1), so the region runs in parallel while mysum is shared.",LLVM (latest)
+P171,P171.c,OpenMP,no race,,,LLVM tasking
+P172,P172.cpp,OpenMP,race,line 2554 and line 2578,if ( dtf < dtcourant_tmp ) { / dtcourant_tmp = dtf ;  ->  if ( dtf < dtcourant ) { / dtcourant = dtf ;,Proxy
+P173,P173.c,OpenMP,no race,,,Archer tests
+P174,P174.c,OpenMP,race,line 149,#pragma omp master / #pragma omp taskloop grainsize(grainsize)  ->  #pragma omp taskloop grainsize(grainsize),LLVM tasking
+P175,P175.c,OpenMP,no race,,,KASTORS
+P176,P176.c,OpenMP,race,line 140 and line 145,"Moved omp_unset_lock before ""result = result + nr_threads_in_single;"", so result is updated outside the lock.",LLVM (latest)
+P177,P177.c,OpenMP,no race,,,Archer tests
+P178,P178.c,OpenMP,race,lines 147 to 148,"Removed ""#pragma omp for"", so every thread runs the whole loop, writes all of tids[] and the shared loop variable i.",LLVM (latest)
+P179,P179.c,OpenMP,no race,,,OpenMP Examples
+P180,P180.c,OpenMP,no race,,,LLVM tasking
+P181,P181.c,OpenMP,race,line 214,#pragma omp atomic / q[i] += qq[i];  ->  q[i] += qq[i];,NAS
+P182,P182.c,OpenMP,race,line 14 and line 16,Lines 21 and 23: mutexinoutset changed to inoutset,OpenMP Examples
+P183,P183.c,OpenMP,race,line 310 and line 312,"Line 80: removed private (j, k)",PolyBench-ACC
+P184,P184.c,Pthreads,race,"line 188, line 196 and line 200",Deleted the first lock/unlock in calc_cov (original lines 161 and 164),Phoenix
+P185,P185.c,OpenMP,race,lines 262 to 263,"line 199: #pragma omp parallel for default(shared) private(i,j,k)  ->  #pragma omp parallel for default(shared) private(k)",NAS
+P186,P186.cpp,OpenMP,no race,,,LLVM (latest)
+P187,P187.c,OpenMP,race,lines 321 to 325 and line 332,Deleted the first #pragma omp for (line 86),PolyBench-ACC
+P188,P188.cpp,OpenMP,no race,,,LLVM tasking
+P189,P189.c,OpenMP,no race,,,LLVM tasking
+P190,P190.c,OpenMP,no race,,,OpenMP Examples
+P191,P191.c,OpenMP,race,lines 14 to 15,"Removed ""#pragma omp atomic compare"" in the signed loop, so threads compare and update xs without atomicity.",LLVM (latest)
+P192,P192.c,OpenMP,no race,,,OpenMP Examples
+P193,P193.c,OpenMP,race,line 67,"Removed ""#pragma omp atomic"" in the first worksharing loop.",LLVM (latest)
+P194,P194.c,OpenMP,race,line 39 and line 46,Deleted the taskgroup (line 28),Archer tests
+P195,P195.c,OpenMP,no race,,,LLVM (latest)
+P196,P196.c,OpenMP,race,line 147,"Removed ""#pragma omp atomic"" before a++.",LLVM (latest)
+P197,P197.c,OpenMP,no race,,,LLVM tasking
+P198,P198.c,OpenMP,no race,,,LLVM (latest)
+P199,P199.c,OpenMP,race,line 9,Line 23: removed firstprivate(var),Archer tests
+P200,P200.c,OpenMP,race,line 10,line 17: #pragma omp parallel for  ->  #pragma omp parallel,OpenMP Examples
+P201,P201.c,OpenMP,race,line 296 and line 300,#pragma omp parallel private (j)  ->  #pragma omp parallel,PolyBench
+P202,P202.cpp,OpenMP,no race,,,Rodinia
+P203,P203.c,OpenMP,race,line 12 and line 16,#pragma omp atomic write / x = 5;  ->  x = 5;,OpenMP Examples
+P204,P204.c,OpenMP,race,line 9,#pragma omp atomic / a++;  ->  a++;,LLVM tasking
+P205,P205.c,OpenMP,no race,,,OpenMP Examples
+P206,P206.c,OpenMP,no race,,,Archer
+P207,P207.c,OpenMP,no race,,,OpenMP Examples
+P208,P208.cpp,OpenMP,race,line 168,"private(i, j, k, D, cS, cN, cW, cE)  ->  private(i, j, k, cS, cN, cW, cE)",Rodinia
+P209,P209.c,OpenMP,race,line 442,"private(r2, u2, fs, vij, fxij, fyij, fzij, d)  ->  private(r2, u2, fs, fxij, fyij, fzij, d)",Rodinia
+P210,P210.c,OpenMP,no race,,,KASTORS
+P211,P211.c,OpenMP,no race,,,LLVM tasking
+P212,P212.c,OpenMP,race,"line 297, line 299 and line 306",#pragma omp for private (i)  ->  #pragma omp for private (i) nowait,PolyBench
+P213,P213.c,Pthreads,no race,,,SCTBench
+P214,P214.c,OpenMP,race,"line 405, line 409, line 414, line 416, line 422, line 445, line 447 and line 449",line 648: #pragma omp for schedule(static)  ->  #pragma omp for schedule(static) nowait,NAS
+P215,P215.c,OpenMP,no race,,,LLVM (latest)
+P216,P216.c,OpenMP,race,line 140 and lines 142 to 144,"Removed omp_set_nest_lock and omp_unset_nest_lock, so the counters are updated without the lock.",LLVM (latest)
+P217,P217.c,OpenMP,race,line 246,"line 74: float sum;  ->  
+line 70: private(chunk_idx) shared(size, chunks_per_inter, chunks_in_inter_row, offset, a)  ->  private(chunk_idx) shared(size, chunks_per_inter, chunks_in_inter_row, offset, a, sum)
+line 69: #pragma omp parallel for default(none) \  ->  float sum; / #pragma omp parallel for default(none) \",Rodinia
+P218,P218.c,OpenMP,race,line 37 and line 48,#pragma omp taskwait depend(in : x) // 1st taskwait  ->  (removed),Archer
+P219,P219.c,OpenMP,race,line 2718,#pragma omp parallel for reduction(+:ePot)  ->  #pragma omp parallel for,Proxy
+P220,P220.c,OpenMP,no race,,,PolyBench-ACC
+P221,P221.c,OpenMP,race,line 136,"Removed ""#pragma omp for"" in the first test, so every thread runs the whole loop and writes all of a[] (and the shared loop variable).",LLVM (latest)
+

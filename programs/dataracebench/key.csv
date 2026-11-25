@@ -1,0 +1,207 @@
+File,Label,Race location,Race pair (as written in DataRaceBench),Category (P-label),Description (DataRaceBench),GPU offload (target/teams)
+DRB001.c,race,line 64,a[i+1]@64:10:R vs. a[i]@64:5:W,Y1,Anti-dependence within a single loop,no
+DRB002.c,race,line 67,a[i+1]@67:10:R vs. a[i]@67:5:W,Y1,Anti-dependence within a single loop,no
+DRB003.c,race,line 67,a[i][j]@67:7:W vs. a[i+1][j]@67:18:R,Y1,Anti-dependence within a two-level loop nest,no
+DRB004.c,race,line 70,a[i][j]@70:7:W vs. a[i+1][j]@70:18:R,Y1,Anti-dependence within a two-level loop nest,no
+DRB005.c,race,lines 128 to 129,xa1[idx]@128:5:W vs. xa2[idx]@129:5:W,Y7,Indirect access with overlapped index array elements,no
+DRB006.c,race,lines 128 to 129,xa1[idx]@128:5:W vs. xa2[idx]@129:5:W,Y7,Overlapping index array elements when 36 or more threads are used,no
+DRB007.c,race,lines 128 to 129,xa1[idx]@128:5:W vs. xa2[idx]@129:5:W,Y7,Overlapping index array elements when 60 or more threads are used,no
+DRB008.c,race,lines 128 to 129,xa1[idx]@128:5:W vs. xa2[idx]@129:5:W,Y7,Overlapping index array elements when 180 or more threads are used,no
+DRB009.c,race,line 59,x@59:5:W vs. x@59:5:W,Y2,Data race due to a missing lastprivate() clause,no
+DRB010.c,race,line 63,x@63:5:W vs. x@63:5:W,Y2,Data race due to a missing lastprivate() clause,no
+DRB011.c,race,line 74,numNodes2@74:7:W vs. numNodes2@74:7:W,Y3,Unprotected decrement operation --,no
+DRB012.c,race,line 74,numNodes2@74:7:W vs. numNodes2@74:7:W,Y3,Unprotected decrement operation --,no
+DRB013.c,race,line 72 and line 75,a[i]@72:7:W vs. a[9]@75:13:R,Y3,Missing barrier due to a wrongfully used nowait,no
+DRB014.c,race,line 75,b[i][j]@75:7:W vs. b[i][j-1]@75:15:R,Y6,Out of bound access of the 2nd dimension of array,no
+DRB015.c,race,line 80,b[i][j]@80:7:W vs. b[i][j-1]@80:15:R,Y6,Out of bound access of the 2nd dimension of array,no
+DRB016.c,race,lines 73 to 74,1. x@73:12:R vs. x@74:5:W; 2. x@74:5:W vs. x@74:5:W,Y1,Output dependence and true dependence within a loop,no
+DRB017.c,race,lines 71 to 72,1. x@71:12:R vs. x@72:5:W; 2. x@72:5:W vs. x@72:5:W,Y1,Output dependence and true dependence within a loop,no
+DRB018.c,race,line 73,1. outLen@73:12:W vs. outLen@73:12:W; 2. output[]@73:5:W vs. output[]@73:5:W; output[outLen++]@73:5:W vs. output[outLen++]@73:5:W,Y1,increment operation ++ on array index variable,no
+DRB019.c,race,line 73,1. outLen@73:12:W vs. outLen@73:12:W; 2. output[]@73:5:W vs. output[]@73:5:W; output[outLen++]@73:5:W vs. output[outLen++]@73:5:W,Y1,increment operation ++ on array index variable,no
+DRB020.c,race,lines 65 to 66,tmp@65:5:W vs. tmp@66:12:R,Y2,Missing private() for a temp variable,no
+DRB021.c,race,line 70,sum@70:7:W vs. sum@70:7:W; sum@70:7:W vs. sum@70:13:R,Y2,Missing reduction() for a variable,no
+DRB022.c,race,line 72,sum@72:7:W vs. sum@72:7:W; sum@72:7:W vs. sum@72:13:R,Y2,Missing reduction() for a variable,no
+DRB023.c,race,line 58 and line 60,i@58:5:W vs. i@60:5:W,Y3,Unprotected data writes in parallel sections,no
+DRB024.c,race,line 66,a[i+1]@66:5:W vs. a[i]@66:12:R,"Y1,Y4",SIMD instruction level data races,no
+DRB025.c,race,line 68,a[i+1]@68:5:W vs. a[i]@68:12:R,"Y1,Y4",SIMD instruction level data races,no
+DRB026.c,race,line 64,a[i]@64:5:W vs. a[i+1]@64:10:R,"Y1,Y5",Data races in loops offloaded to accelerators,yes
+DRB027.c,race,line 61 and line 63,i@61:5:W vs. i@63:5:W,Y3,Unprotected data writes in two tasks,no
+DRB028.c,race,lines 65 to 66,tmp@65:5:W vs. tmp@66:12:R; tmp@65:5:W vs. tmp@65:5:W,Y2,Missing private() for a temp variable,no
+DRB029.c,race,line 64,a[i+1]@64:5:W vs. a[i]@64:12:R,Y1,True data dependence among multiple array elements within a single level loop,no
+DRB030.c,race,line 68,a[i+1]@68:5:W vs. a[i]@68:12:R,Y1,True data dependence among multiple array elements within a single level loop,no
+DRB031.c,race,line 66,b[i][j]@66:7:W vs. b[i-1][j-1]@66:15:R,Y1,True data dependence of first dimension for a 2-D array accesses,no
+DRB032.c,race,line 69,b[i][j]@69:7:W vs. b[i-1][j-1]@69:15:R,Y1,True data dependence of first dimension for a 2-D array accesses,no
+DRB033.c,race,line 64,a[2*i+1]@64:5:W vs. a[i]@64:14:R,Y1,Linear equation as array subscript,no
+DRB034.c,race,line 66,a[2*i+1]@66:5:W vs. a[i]@66:14:R,Y1,Linear equation as array subscript,no
+DRB035.c,race,lines 66 to 67,tmp@66:12:R vs. tmp@67:5:W,Y1,True data dependence due to scalar,no
+DRB036.c,race,lines 66 to 67,tmp@66:12:R vs. tmp@67:5:W; tmp@67:5:W vs. tmp@67:5:W,Y1,True data dependence due to scalar,no
+DRB037.c,race,line 63,b[i][j]@63:7:W vs. b[i][j-1]@63:15:R,Y1,True data dependence on 2nd dimension of a 2-D array accesses,no
+DRB038.c,race,line 65,b[i][j]@65:7:W vs. b[i][j-1]@65:15:R,Y1,True data dependence on 2nd dimension of a 2-D array accesses,no
+DRB039.c,race,line 62,a[i]@62:5:W vs. a[0]@62:15:R,Y1,True data dependence due to a single array element,no
+DRB040.c,race,line 63,a[i]@63:5:W vs. a[0]@63:15:R,Y1,True data dependence due to a single array element,no
+DRB041.c,no race,,,N2,"3-step matrix-matrix multiplication, non-optimized version",no
+DRB042.c,no race,,,"N2,N4","3-step matrix-matrix multiplication, with tiling and nested SIMD",no
+DRB043.c,no race,,,N2,"Alternating Direction Implicit solver, non-optimized version",no
+DRB044.c,no race,,,"N2,N4","Alternating Direction Implicit solver, with tiling and nested SIMD",no
+DRB045.c,no race,,,N1,Classic DOAll loop operating on a one dimensional array,no
+DRB046.c,no race,,,N1,Classic DOAll loop operating on a two dimensional array,no
+DRB047.c,no race,,,N1,Classic DOALL loop operating on a character array,no
+DRB048.c,no race,,,N2,Example use of firstprivate,no
+DRB049.c,no race,,,N6,Use of fprintf(),no
+DRB050.c,no race,,,N6,Arrays passed as function parameters,no
+DRB051.c,no race,,,N2,single thread execution using if (omp_get_thread_num()==0),no
+DRB052.c,no race,,,N7,Indirect array accesses using index arrays without overlapping,no
+DRB053.c,no race,,,N1,"Two-level nested loops, inner level is parallelizable. Anti dependence on outer level",no
+DRB054.c,no race,,,N1,"Two-level nested loops, inner level is parallelizable. True dependence on outer level",no
+DRB055.c,no race,,,N7,"Jacobi with array copying, no reduction, non-optimized version",no
+DRB056.c,no race,,,"N4,N7","Jacobi with array copying, no reduction, with tiling and nested SIMD",no
+DRB057.c,no race,,,N7,The array initialization parallel loop in Jacobi,no
+DRB058.c,no race,,,N7,Parallel Jacobi stencil computation kernel with array copying and reduction,no
+DRB059.c,no race,,,N2,Example use of lastprivate,no
+DRB060.c,no race,,,N7,Classic i-k-j order matrix multiplication using OpenMP,no
+DRB061.c,no race,,,N7,Matrix-vector multiplication parallelized at the outer level loop,no
+DRB062.c,no race,,,N7,Matrix-vector multiplication parallelized at the inner level loop with reduction,no
+DRB063.c,no race,,,N2,"Two-level nested loops, outer level is parallelizable. Anti dependence on inner level",no
+DRB064.c,no race,,,N2,"Two-level nested loops, outer level is parallelizable. True dependence on inner level",no
+DRB065.c,no race,,,N7,PI calculation using reduction,no
+DRB066.c,no race,,,N6,"Pointers assigned by different malloc calls, without aliasing",no
+DRB067.c,no race,,,N6,"C99 restrict pointers used for array initialization, no aliasing",no
+DRB068.c,no race,,,N6,"C99 restrict pointers used for array computation, no aliasing",no
+DRB069.c,no race,,,N3,OpenMP parallel sections with a lock to protect shared data writes,no
+DRB070.c,no race,,,"N1,N4",OpenMP SIMD directive to indicate vectorization of a loop,no
+DRB071.c,no race,,,"N1,N5",No data races in loops offloaded to accelerators,yes
+DRB072.c,no race,,,N3,OpenMP task with depend clauses to avoid data races,no
+DRB073.c,race,lines 61 to 62,"Write_set = {j@61:10, j@61:20}; Read_set = {j@62:20, j@62:12, j@61:14, j@61:20}",Y2,Missing private() for inner loop nest's loop index variable,no
+DRB074.c,race,line 60 and line 71,*q@60:3:W vs. i@71:11:R,Y2,"Reduction using a shared variable, extracted from an official OpenMP example",no
+DRB075.c,race,line 60 and line 64,numThreads@60:7:W vs. numThreads@64:33:R,Y1,Work sharing within one branch of a if statement,no
+DRB076.c,no race,,,N2,OpenMP private clause to avoid data races,no
+DRB077.c,no race,,,N1,OpenMP single directive to use only one thread for execution,no
+DRB078.c,no race,,,N3,OpenMP task depend clause to avoid data races,no
+DRB079.c,no race,,,N3,OpenMP task depend clause to avoid data races,no
+DRB080.c,race,line 59,*q@59:4:W vs. *q@59:4:W,Y6,"Function arguments passed by reference, inheriting shared attribute",no
+DRB081.c,no race,,,N6,"Function arguments passed by value, private",no
+DRB082.c,race,line 57,q@57:3:W vs. q@57:3:W,Y6,A variable declared within a function called by a parallel region,no
+DRB083.c,no race,,,N6,A variable declared within a function called by a parallel region,no
+DRB084.c,race,line 61,sum0@61:3:W vs. sum0@61:8:R; sum0@61:3:W vs. sum0@61:3:W,Y2,"Missing threadprivate for a global var, not referenced within a construct",no
+DRB085.c,no race,,,N2,"Use threadprivate to protect a file scope variable, not referenced within a construct",no
+DRB086.cpp,race,line 72,a.counter@72:6:W vs. a.counter@72:6:W,Y2,"Missing threadprivate for a static member, not referenced within a construct",no
+DRB087.cpp,race,line 74,a.counter@74:6:W vs. a.counter@74:6:W,Y2,"Missing threadprivate for a static member, referenced within a construct",no
+DRB088.c,race,line 63,*counter@63:6:W vs. *counter@63:6:W,Y2,"Data race for a dynamica storage variable, not referenced within a construct",no
+DRB089.c,race,line 73,*counter@73:7:W vs. *counter@73:7:W,Y2,"Data race for a dynamica storage variable, referenced within a construct",no
+DRB090.c,race,lines 73 to 74,tmp@73:7:W vs. tmp@73:7:W; tmp@73:7:W vs. tmp@74:14:R,Y2,Data race for a locally declared static variable,no
+DRB091.c,no race,,,N2,"Use threadprivate to protect a file scope variable, referenced within a construct",no
+DRB092.c,race,line 68,sum0@68:7:W vs. sum0@68:12:R; sum0@68:7:W vs. sum0@68:7:W,Y2,Missing threadprivate for a variable referenced within a construct,no
+DRB093.c,no race,,,N2,Use collapse(n) to control the number of associated loops of omp for,no
+DRB094.c,no race,,,N2,Use ordered(n) to control the number of associated loops of omp for,no
+DRB095.c,race,lines 69 to 70,"Write_set = {j@69:14, j@69:30, a[i][j]@70:11}; Read_set = {j@69:21, j@69:30, j@70:16, a[i][j]@70:11}",Y2,Missing protection for inner loop's loop variable,no
+DRB096.c,no race,,,N2,Use ordered(n) to control the number of associated loops of taskloop,no
+DRB097.c,no race,,,N2,Predetermined attribute rule for loop variable associated with distribute,yes
+DRB098.c,no race,,,"N1,N2",OpenMP SIMD directive to indicate vectorization of two nested loops,no
+DRB099.c,no race,,,"N1,N5",Loops offloaded to accelerators: array sections derived from pointer,yes
+DRB100.cpp,no race,,,N1,OpenMP 4.5 feature: orphaned task generating construct using pass-by-reference,no
+DRB101.cpp,no race,,,N1,"In a task generating construct, a variable without applicable rules is firstprivate",no
+DRB102.c,no race,,,N2,"threadprivate+copyprivate, a variable without applicable rules is firstprivate",no
+DRB103.c,no race,,,N1,master directive to ensure only one thread will execute data accesses,no
+DRB104.c,no race,,,N3,Use barrier to ensure correct order of initialization and assignment phases,no
+DRB105.c,no race,,,N3,Use taskwait to ensure correct order of tasks,no
+DRB106.c,race,"line 61, line 63 and line 65",i@61:5:W vs. i@65:14:R; j@63:5:W vs. j@65:16:R,Y3,Missing taskwait to ensure correct order of calculations,no
+DRB107.c,no race,,,N3,Use taskgroup to ensure correct order of tasks,no
+DRB108.c,no race,,,N3,Use atomic to protect shared accesses to a variable,no
+DRB109.c,race,line 56,x@56:5:W vs. x@56:5:W,Y3,"Missing the ordered clause, causing data races",no
+DRB110.c,no race,,,N3,Proper use of the ordered clause to avoid data races,no
+DRB111.c,race,lines 70 to 71,j@70:7:R vs. j@71:5:W; j@71:5:W vs. j@71:5:W; c[j]@70:5:W vs. c[j]@70:5:W,Y2,"Missing linear for a shared variable, causing data races",no
+DRB112.c,no race,,,N2,Use linear to privatize a variable,no
+DRB113.c,no race,,,N1,default(none) to enforce explicitly listing variables in data-sharing clauses,no
+DRB114.c,race,line 66,a[i+1]@66:5:W vs. a[i]@66:12:R,Y1,"True data dependence within a single level loop, with if() clause",no
+DRB115.c,race,line 66,a[i+1]@66:5:W vs. a[i]@66:12:R,"Y1,Y4",Both thread and instruction level data races due to omp loop simd,no
+DRB116.c,race,line 66,a[50]@66:5:W vs. a[50]@66:5:W,Y3,"Master threads of two teams do not have synchronization, causing data races",yes
+DRB117.c,race,line 47,sum@47:7:W vs. sum@47:7:W,Y3,"Thread encountering the taskwait is only waiting for the child task's completion, not the descendant tasks.",no
+DRB118.c,no race,,,N3,Use of omp_set_nest_lock to be able to lock several times. Extracted from an official OpenMP example,no
+DRB119.c,race,line 32,p->b@32:6:W vs. p->b@32:6:W,Y3,Missing omp_set_nest_lock() on a function called at multiple points.,no
+DRB120.c,no race,,,N3,Use barrier to ensure the correct order of increment ops.,no
+DRB121.c,no race,,,N2,Use reduction clause to get the correct sum within a parallel region.,no
+DRB122.c,no race,,,N6,Undeferred all the tasks using if(0),no
+DRB123.c,race,line 30,var@30:9:W vs. var@30:9:W,Y6,A single thread spawning multiple tasks due to missing if(0),no
+DRB124.c,race,line 33 and line 36,init@33:7:W vs. init@36:13:R,Y3,Master construct does not have an implicit barrier.,no
+DRB125.c,no race,,,N1,"Single construct usage to have implicit barrier, private.",no
+DRB126.c,no race,,,N1,Use of firstprivate and omp_set_num_threads() to ensure that the same thread executes both the sections.,no
+DRB127.c,no race,,,N1,Order execution is undefined. There is a race condition but no data race.,no
+DRB128.c,no race,,,N1,Restricting update to a threadprivate variable.,no
+DRB129.c,race,line 27,x@27:5:W vs. x@27:5:W,Y2,Created task will access different instances of a variable depending on the mergeable status. Missing shared clause.,no
+DRB130.c,no race,,,N2,Use of mergeable construct on a shared variable ensures that the outcome does not depend on task's merged status.,no
+DRB131.c,race,line 28 and line 34,Data Race at y@28:2:W vs. y@34:19:R,Y3,Accessing a variable before the completion of the operation. Missing taskwait.,no
+DRB132.c,no race,,,"N3,N1","Accessing a variable safely after taskwait directive, two variables. OpenMP 4.5 compliant.",no
+DRB133.c,no race,,,N3,"Accessing a variable safely after taskwait directive, single variable. OpenMP 4.5 compliant.",no
+DRB134.c,race,line 28 and line 34,y@28:2:W vs. y@34:19:R,Y1,"Operation depends on two variables, but the depend clause is mentioned only for one variable.",no
+DRB135.c,no race,,,N1,Use of mutexinoutset in depend clause to avoid data race.,no
+DRB136.c,race,line 36,d@36:7:W vs. d@36:7:W,"Y1,Y6",Missing mutexinoutset dependence type on a variable. Undefined execution order.,no
+DRB137.c,no race,,,N1,Use of safelen construct to avoid udnefined behavior.,no
+DRB138.c,race,lines 24 to 26,"The safelen(2) clause at safelen(2)@24:20 guarantees that the vector code is safe for vectors; up to 2 (inclusive). In the loop, m@25:12 can be 2 or more for the correct execution. If the; b[i]@26:5:W vs. b[i-m]@26:12:R",Y6,Parameter for safelen() clause having a value lesser than required for a defined execution.,no
+DRB139.c,no race,,,N1,Use of single directive inside a nested parallel region within a critical construct.,no
+DRB140.c,race,"line 25, line 27 and line 29",The assignment to a@25:7 is  not synchronized with the update of a@29:11 as a result of the; a@25:5:W vs. a@27:33:W,Y3,Asynchronous update by master directive and usage in reduction clause.,no
+DRB141.c,no race,,,N3,Addition of explicit barrier to ensure completion of initialization of a variable before encountering a parallel region.,no
+DRB142.c,race,line 34,x@34:9:W vs. x@34:9:W,Y3,Missing implicit flush after critical construct.,no
+DRB143.c,no race,,,N3,Use of flush after critical construct to avoid data race.,no
+DRB144.c,race,line 26,var@26:5:W vs. var@26:5:W,"Y5,Y3",Asynchronous update of a variable across teams due to improper critical and atomic construct usage.,yes
+DRB145.c,no race,,,"N5,N2",Use of reduction construct to synchronize across teams.,yes
+DRB146.c,no race,,,"N5,N3,N1",Use of atomic update construct to have synchronization across teams.,yes
+DRB147.c,no race,,,"N5,N1","To have synchronization across distribute parallel loop across teams, usage of atomic construct.",yes
+DRB148.c,race,lines 30 to 31 and lines 33 to 34,due to different locks addlock@30:26 and sublock@33:26 interleave each others operation.; var@31:5:W vs. var@34:5:W,"Y5,Y3","Due to different locks, addition and subtraction interleave.",yes
+DRB149.c,no race,,,N5,Classic i-k-j matrix multiplication on accelerator.,yes
+DRB150.c,race,line 30,var@30:5:W vs. var@30:5:W,"Y5,Y3",distribute parallel for directive executes across teams. omp_set_lock() ensures synchronization only within a team.,yes
+DRB151.c,race,line 26,var@26:5:W vs. var@26:5:W,"Y5,Y3",Missing synchronization in teams distribute parallel for construct among a team of threads.,yes
+DRB152.c,no race,,,"N5,N3",Use of omp_set_lock() to synchronize within a team.,yes
+DRB153.c,race,line 28,Concurrent access of var@28:5 in an intra region. Missing Lock leads to intra region data race.; var@28:5:W vs. var@28:5:W,"Y5,Y2",Concurrent access of a variable in an intra region with locks leading to intra region data race.,yes
+DRB154.c,no race,,,"N5,N3",Use omp_set_lock() and reduction construct to avoid atomicity violations across teams on accelerators.,yes
+DRB155.c,no race,,,"N5,N1","Proper use of the ordered clause to avoid data races, ensuring sequential consistency.",yes
+DRB156.c,race,line 28,var[i]@28:5:W vs. var[i-1]@28:12:R,"Y5,Y6",Execution on accelerators with missing ordered directive causes data race.,yes
+DRB157.c,race,line 33,var[i]@33:5:W vs. var[i-C]@33:12:R,"Y5,Y4",Missing synchronization on accelerator due to simd directive.,yes
+DRB158.c,no race,,,"N5,N1",Use of depend clause to ensure correct execution sequence.,yes
+DRB159.c,no race,,,"N5,N3",Vector addition and multiplication employing the same variable should have a barrier in between.,yes
+DRB160.c,race,line 42 and line 47,b[i]@42:19:R vs. b[i]@47:9:W,"Y5,Y3",Missing implicit barrier due to distribute directive.,yes
+DRB161.c,race,line 33,var[i]@33:7:W vs. var[i]@33:7:W,"Y5,Y3",Concurrent access on a counter with no lock with simd—atomicity Violation.,yes
+DRB162.c,no race,,,"N5,N4",Use reduction clause to avoid concurrent access on a variable due to exceeding permitted threads usage per warp limit.,yes
+DRB163.c,no race,,,"N5,N4",SIMD directive indicates vectorization of a loop on the accelerator; usage of reduction to ensure no data race.,yes
+DRB164.c,race,line 35,Concurrent access of var@35:7 without acquiring locks causes atomicity violation. Data race present.; var[i]@35:7:W vs. var[i]@35:7:W,"Y5,Y3",Concurrent access on a counter with no lock with simd across teams. Inter-region data race,yes
+DRB165.c,race,line 28 and line 33,Data Race at y@28:2:W vs. y@33:19:R,Y3,Missing taskwait. Accessing a variable before task completion.,no
+DRB166.c,no race,,,N1,Use of takwait to avoid data race due to access before decrement operation. OpenMP 5.0 compliant.,no
+DRB167.c,no race,,,N1,Dependency on two variables but defined only on one. Use of taskwait ensures no data race. OpenMP5.0 compliant.,no
+DRB168.c,race,line 28 and line 33,y@28:2:W vs. y@33:19:R,Y1,OpenMP depend clause for only one variable in a bivariate equation.,no
+DRB169.c,race,line 38,"Due to missing construct to write r1[k]@38:9 synchronously, there is a Data Race.; r1[k]@38:9:W vs. r1[k]@38:9:W",Y6,Missing parallell construct for write,no
+DRB170.c,no race,,,N2,Use of private clause to ensure no data race,no
+DRB171.c,no race,,,N1,example of a threadprivate var and update by TID==0 only,no
+DRB172.c,no race,,,"N2,N3",Use of private and explicit barrier tto ensure no data race.,no
+DRB173.c,race,line 30 and line 36,a@30:7:W vs. a@36:7:W,Y6,Non-sibling tasks with declared task dependency,no
+DRB174.c,no race,,,N3,Use of taskwait ensures no data race.,no
+DRB175.c,race,line 28,a@28:6:W vs. a@28:6:W,Y6,Non-sibling tasks with declared task dependency,no
+DRB176.c,no race,,,N3,Fibonacci code with proper task dependency.,no
+DRB177.c,race,line 25 and line 29,i@25:5:W vs. i@29:7:R,Y6,Race due to scale problem size by providing size argument,no
+DRB178.c,race,line 42 and line 45,A[0]@45:7:W vs. A[i]@42:5:W,Y1,Input dependence race,no
+DRB179.c,race,line 31 and line 34,A[0]@34:7:W vs. A[i]@31:5:W,Y6,Conflicting writes to same address,no
+DRB180.c,race,"line 52, line 60, lines 65 to 71 and line 75",in@60:43:R vs. in@52:43:W; work@65:19@W vs. work@65:19@W; bp->array@65:36@R vs. bp->array@75:19@W; bp->array@66:36@R vs. bp->array@75:19@W; bp->array@67:36@R vs. bp->array@75:19@W; bp->array@68:36@R vs. bp->array@75:19@W; bp->array@69:36@R vs. bp->array@75:19@W; bp->array@70:36@R vs. bp->array@75:19@W; bp->array@71:36@R vs. bp->array@75:19@W,Y6,Race by shared index variable,no
+DRB181.c,race,"line 173, line 177 and line 179",*maxPos@179:9:W vs. *maxPos@177:17:R; H[index]@173:5:W vs. H[*maxPos]@177:15:W,Y6,Race appears with larger data size,no
+DRB182.c,no race,,,N3,sync with busy wait loop using atomic,no
+DRB183.c,race,line 26 and line 34,s@26:7:W vs. s@34:16:R,Y3,Races because the write is not protected by atomic,no
+DRB184.c,no race,,,N3,"2-thread flag barrier using busy-wait loops and critical, no race",no
+DRB185.c,race,line 85 and line 92,x@85:9:W vs. x@92:9:W,Y3,"wrong 2-thread flag barrier using busy-waits, race [inline]",no
+DRB186.c,no race,,,N3,uses locks to create a barrier that is used once,no
+DRB187.c,race,line 39 and line 51,x@39:7:W vs. x@51:7:W,Y3,"each thread uses its own lock, which doesn't work",no
+DRB188.c,no race,,,N3,"implements 2-thread reuseable barrier using 3 locks, no race",no
+DRB189.c,race,line 104 and line 111,x@104:9:W vs. x@111:9:W,Y3,one synchronization missed [inline],no
+DRB190.c,no race,,,"N2,N3",single producer single consumer with critical sections,no
+DRB192.c,no race,,,"N2,N3",signal with busy wait loop using critical sections,no
+DRB193.c,race,"line 27, line 30, line 40 and line 44",x@27:7:W vs. x@44:7:W; s@30:9:W vs. s@40:15:R,Y3,has race due to different critical section names,no
+DRB194.c,no race,,,"N2,N3",signal with busy wait loop using critical sections,no
+DRB196.c,no race,,,N1,"similar to diffusion1, but two parts of one malloced object used",no
+DRB197.c,race,line 38,u[1 - p][i]@38:7:W vs. u[p][i - 1]@38:15:R; u[1 - p][i]@38:7:W vs. u[p][i + 1]@38:50:R,Y3,has race due to the missing of proper synchronization,no
+DRB198.c,no race,,,N1,"multiple producer, multiple consumer with critical sections",no
+DRB199.c,race,line 34 and line 45,size@34:11:W vs. size@45:11:W,Y3,races due to critical sections have different names,no
+DRB200.c,no race,,,N3,two threads sync using one lock,no
+DRB201.c,race,line 35 and line 42,size@35:7:W vs. size@42:7:W,Y3,t1 can set then unset while setting t0. Both are write operations.,no
+DRB202.c,race,line 30,a[i]@30:5:W vs. a[64]@30:19:R,,,no
+DRB203.c,no race,,,,,no
+DRB204.c,race,line 33,a[i + 64]@33:5:W vs. a[i * 2]@33:17:R,,,no
+DRB205.c,no race,,,,,no
+DRB206.c,race,line 33,a[i * 2]@33:5:W vs. a[i + 64]@33:17:R,,,no
+DRB207.c,race,line 34,a[i + 64]@34:5:W vs. a[i]@34:17:R,,,no
+DRB208.c,no race,,,,,no

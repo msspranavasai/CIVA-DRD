@@ -1,0 +1,26 @@
+#include <pthread.h>
+#include <stdio.h>
+
+int myglobal;
+pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
+
+void *t_fun(void *arg) {
+  pthread_mutex_lock(&mutex);
+  myglobal=myglobal+1;
+  pthread_mutex_unlock(&mutex);
+  return NULL;
+}
+
+int main(void) {
+  pthread_t id[10];
+  int i;
+  for (i=0; i<10; i++)
+    pthread_create(&id[i], NULL, t_fun, NULL);
+
+  myglobal=myglobal+1;
+
+  for (i=0; i<10; i++)
+    pthread_join(id[i], NULL);
+  myglobal=myglobal+1;
+  return 0;
+}

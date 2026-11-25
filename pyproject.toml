@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phasec-agentic-pipeline"
+version = "1.0.0"
+description = "CIVA: From Happens-Before to What Happens Next in Data Race Detection"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-adk>=2.13.0",
+    "google-genai>=2.34.0",
+    "pydantic>=2.0.0",
+    "PyYAML>=6.0",
+    "click>=8.0",
+    "pycparser>=3.0",
+    "python-dotenv>=1.0",
+    "aiosqlite>=0.20.0",
+]
+
+[project.scripts]
+phasec = "phasec.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["phasec*", "civa*"]
+

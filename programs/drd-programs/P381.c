@@ -1,0 +1,33 @@
+#include <pthread.h>
+#include <stdio.h>
+
+int myglobal;
+pthread_mutex_t A = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t B = PTHREAD_MUTEX_INITIALIZER;
+
+void *f1(void *arg) {
+  pthread_mutex_lock(&A);
+  myglobal=1;
+  pthread_mutex_unlock(&A);
+  pthread_mutex_lock(&B);
+  myglobal=2;
+  pthread_mutex_unlock(&B);
+  return NULL;
+}
+
+void *f2(void *arg) {
+  pthread_mutex_lock(&A);
+  myglobal=3;
+  pthread_mutex_unlock(&A);
+  pthread_mutex_lock(&B);
+  myglobal=4;
+  pthread_mutex_unlock(&B);
+  return NULL;
+}
+
+int main(void) {
+  pthread_t t1, t2;
+  pthread_create(&t1, NULL, f1, NULL);
+  pthread_create(&t2, NULL, f2, NULL);
+  pthread_join(t1, NULL); pthread_join(t2, NULL); return 0;
+}
