@@ -1,4 +1,4 @@
-# Phase C Multi-Agent OpenMP/Pthreads Data Race Detection Pipeline
+# CIVA: From Happens-Before to What Happens Next in Data Race Detection
 
 A hybrid **Google Agent Development Kit (ADK)** multi-agent and deterministic compiler/runtime pipeline for dynamic data race detection in **OpenMP** and **Pthreads** C/C++ programs.
 
@@ -27,7 +27,7 @@ The CIVA pipeline detects data races across three stages:
 ## 2. Project Layout
 
 ```text
-PhaseC-Agentic-Pipeline/
+CIVA-DRD/
 ├── agent.py                          # Top-level Google ADK root_agent export
 ├── civa/
 │   ├── __init__.py
@@ -136,7 +136,7 @@ make -C runtime/pri/src
 
 ### 3.6 Run the 221-Program `drd-programs` Benchmark Suite (`run_drd_benchmarks.py`)
 
-The repository includes the full 221-program ground-truth manifest at [`benchmarks/manifests/drd_programs_ground_truth.csv`](benchmarks/manifests/drd_programs_ground_truth.csv) (206 OpenMP and 15 Pthreads C/C++ programs across DataRaceBench, LLVM, SCTBench, Archer, PolyBench, Rodinia, NAS, BOTS, PARSEC, Phoenix, and OpenMP Examples) and the interactive/CLI runner [`run_drd_benchmarks.py`](run_drd_benchmarks.py).
+The repository includes the full 641-program ground-truth manifest at [`benchmarks/manifests/drd_programs_ground_truth.csv`](benchmarks/manifests/drd_programs_ground_truth.csv) (Programs across DataRaceBench, LLVM, SCTBench, Archer, PolyBench, Rodinia, NAS, BOTS, PARSEC, Phoenix, and OpenMP Examples) and the interactive/CLI runner [`run_drd_benchmarks.py`](run_drd_benchmarks.py).
 
 You can configure the default paths directly at the top of [`run_drd_benchmarks.py`](run_drd_benchmarks.py):
 - `DEFAULT_PROGRAMS_DIR = "/Users/pranava/Downloads/drd-programs"`
