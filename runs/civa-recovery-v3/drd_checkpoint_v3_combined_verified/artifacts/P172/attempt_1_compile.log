@@ -1,0 +1,8 @@
+COMMAND: /opt/homebrew/opt/llvm/bin/clang++ -g -O0 -fopenmp -fopenmp-version=60 -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs -Wno-return-type -Wno-deprecated-declarations -Wno-writable-strings -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_checkpoint_v3_combined_verified/checkpoints/P172 /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a1_uddhq_tm/P172.cpp /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so -L/opt/homebrew/opt/llvm/lib -Wl,-rpath,/opt/homebrew/opt/llvm/lib -Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build -lpthread -lm -o /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a1_uddhq_tm/P172.out
+RETURN_CODE: 0
+SUCCEEDED: True
+DURATION_SEC: 0.6942
+--- STDOUT ---
+
+--- STDERR ---
+

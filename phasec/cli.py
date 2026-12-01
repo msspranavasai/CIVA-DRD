@@ -269,13 +269,15 @@ def cmd_locate_races(experiment_id,select,config_file):
 @click.option("--experiment-id", required=True)
 @click.option("--select", default=None, help="Optional comma-separated program IDs.")
 @click.option("--repair", is_flag=True, help="Use LLM repairs only for programs still inconclusive after replay.")
+@click.option("--checkpoint-from", multiple=True, type=click.Path(exists=True, file_okay=False),
+              help="Explicit historical experiment folder to try if saved candidates fail validation/compilation. Repeatable; identical source/workload required.")
 @click.option("--config-file", type=click.Path(exists=True), default=None)
-def cmd_recover(audit_path, experiment_id, select, repair, config_file):
+def cmd_recover(audit_path, experiment_id, select, repair, checkpoint_from, config_file):
     from phasec.orchestration.recovery import recover_from_audit
     cfg = load_config(config_path=config_file, evaluation_mode="blind_evaluation")
     results, errors = recover_from_audit(
         audit_path, cfg, experiment_id, set(select.split(",")) if select else None, repair,
-        callback=lambda pid, verdict: click.echo(f"{pid}: {verdict}"))
+        callback=lambda pid, verdict: click.echo(f"{pid}: {verdict}"), checkpoint_from=checkpoint_from)
     click.echo(f"Recovered {sum(r.final_verdict.is_conclusive for r in results)}/{len(results)}; "
                f"checkpoint errors: {len(errors)}")
 

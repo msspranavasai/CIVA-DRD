@@ -96,7 +96,7 @@ def _private_only_coverage_findings(review, context, scope_corrected):
 
 
 def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
-                       select=None, repair=False, callback=None):
+                       select=None, repair=False, callback=None, checkpoint_from=()):
     audit = json.loads(Path(audit_path).read_text())
     storage = ExperimentStorageManager(experiment_id, config)
     if storage.results_jsonl_path.exists():
@@ -111,6 +111,7 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
     for row in rows:
         pid = row["program_id"]
         read = artifact_reader(row["provenance"])
+        checkpoint_rejections = []
         try:
             original = read(pid, "original_source.c")
             current = Path(row["source_path"]).read_text()
@@ -128,12 +129,14 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                     changes.append("Removed compiler-proven private access candidates.")
                 context = refined
             saved_attempts = {}
-            if config.source_context.deterministic_read_repairs:
+            if config.source_context.deterministic_read_repairs or checkpoint_from:
                 saved = json.loads(read(pid, "result.json"))
                 saved_attempts = {a["attempt_number"]: a for a in saved.get("attempts", [])}
             # Select by preservation/coverage checks, never by expected label.
             source = read(pid, "attempt_1_instrumented.c")
             selected_checkpoint = False
+            selected_provenance = row["provenance"]
+            selected_attempt = None
             # A failed first attempt may have been repaired legitimately later.
             order = range(1, config.retry_policy.max_total_attempts+1)
             if config.source_context.deterministic_read_repairs:
@@ -144,9 +147,17 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                     candidate = read(pid, f"attempt_{attempt}_instrumented.c")
                 except (KeyError, FileNotFoundError):
                     continue
+                review = saved_attempts.get(attempt, {}).get("review_report") or {}
+                if checkpoint_from and (
+                        "approved" not in review
+                        or (not config.source_context.deterministic_read_repairs and not review["approved"])
+                        or (review["approved"] and any(f.get("severity", "").lower() == "error"
+                                                       for f in review.get("findings", [])))):
+                    checkpoint_rejections.append({"checkpoint": row["provenance"], "attempt": attempt,
+                                                  "reason": "Missing approval or unresolved review errors."})
+                    continue
                 if config.source_context.deterministic_read_repairs:
                     from phasec.extensions.read_repairs import repair_scalar_reads
-                    review = saved_attempts.get(attempt, {}).get("review_report") or {}
                     repaired = repair_scalar_reads(phase_b, candidate, context,
                                                    review.get("suggested_fixes", []), config)
                     if review.get("approved") is False and (
@@ -158,9 +169,23 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                         changes.append("Inserted compiler-verified review-requested scalar reads.")
                 if run_pre_compile_validation(phase_b, candidate, context).passed:
                     source = normalize_atomic_read_placement(candidate)
+                    if checkpoint_from:
+                        from phasec.extensions.checkpoints import compile_error
+                        error = compile_error(source, config, row["source_path"])
+                        if error:
+                            checkpoint_rejections.append({"checkpoint": row["provenance"],
+                                                          "attempt": attempt, "reason": error})
+                            continue
                     selected_checkpoint = True
+                    selected_attempt = attempt
                     break
-            if config.source_context.deterministic_read_repairs and not selected_checkpoint:
+            if checkpoint_from and not selected_checkpoint:
+                from phasec.extensions.checkpoints import historical_checkpoint
+                phase_b, context, source, selected_provenance, selected_attempt = historical_checkpoint(
+                    row, read, config, checkpoint_from, checkpoint_rejections)
+                selected_checkpoint = True
+                changes = ["Reused an approved historical checkpoint after preservation, workload and compiler checks."]
+            if (config.source_context.deterministic_read_repairs or checkpoint_from) and not selected_checkpoint:
                 raise ValueError("No saved candidate has both valid instrumentation and a resolved review.")
             replay_cfg = config.model_copy(deep=True)
             replay_cfg.evaluation_mode = EvaluationMode.BLIND
@@ -180,6 +205,9 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                 "original_sha256": hashlib.sha256(original.encode()).hexdigest(),
                 "phase_b_sha256": hashlib.sha256(phase_b.encode()).hexdigest(),
                 "deterministic_repairs": changes,
+                "selected_checkpoint": selected_provenance,
+                "selected_attempt": selected_attempt,
+                "checkpoint_rejections": checkpoint_rejections,
                 "replay_only": True}, indent=2))
             entry = next((e for e in audit["retry_manifest"]["programs"] if e["program_id"] == pid), {})
             gt = GroundTruthLabel.model_validate(entry) if entry.get("expected_verdict") else None
@@ -221,7 +249,8 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                 callback(pid, result.final_verdict.value)
         except Exception as exc:
             # A bad checkpoint cannot abort recovery of unrelated programs.
-            recovery_notes.append({"program_id": pid, "error": f"{type(exc).__name__}: {exc}"})
+            recovery_notes.append({"program_id": pid, "error": f"{type(exc).__name__}: {exc}",
+                                   "checkpoint_rejections": checkpoint_rejections})
             entry = next((e for e in audit["retry_manifest"]["programs"] if e["program_id"] == pid), {})
             gt = GroundTruthLabel.model_validate(entry) if entry.get("expected_verdict") else None
             if (repair and isinstance(exc,(FileNotFoundError,KeyError,ValueError))

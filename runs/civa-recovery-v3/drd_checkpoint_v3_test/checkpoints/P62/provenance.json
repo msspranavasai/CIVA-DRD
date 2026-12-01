@@ -1,0 +1,13 @@
+{
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P62.c",
+  "historical_result": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435_inconclusive_v1/artifacts/P62/result.json",
+  "original_sha256": "680872206e1983d774ca729347dee19071ab7d05711511e281a9cf84802de391",
+  "phase_b_sha256": "79c4bb62b677ffaf92bea136eddecf99c8d552f8400edf22d72ca0c3fcde24a4",
+  "deterministic_repairs": [
+    "Inserted compiler-verified review-requested scalar reads."
+  ],
+  "selected_checkpoint": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435_inconclusive_v1/artifacts/P62/result.json",
+  "selected_attempt": 3,
+  "checkpoint_rejections": [],
+  "replay_only": true
+}

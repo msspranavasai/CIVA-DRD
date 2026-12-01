@@ -18,4 +18,5 @@ __pycache__/
 # Experiment outputs; only curated version snapshots are tracked
 runs/*
 !runs/civa-recovery-v2/
+!runs/civa-recovery-v3/
 backups/

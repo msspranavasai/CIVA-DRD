@@ -1,0 +1,10 @@
+# Explicit --checkpoint-from recovery; v1/v2 and the default pipeline are unchanged.
+pipeline_revision: checkpoint-recovery-v3
+compiler:
+  extra_cflags: ["-g", "-O0", "-fopenmp", "-fopenmp-version=60"]
+detector:
+  execution_timeout_sec: 45
+source_context:
+  enabled: true
+  compiler_private_scopes: true
+  deterministic_read_repairs: true
