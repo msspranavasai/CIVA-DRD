@@ -134,13 +134,13 @@ make -C runtime/pri/src
   --experiment-id smoke_blind_01
 ```
 
-### 3.6 Run the 221-Program `drd-programs` Benchmark Suite (`run_drd_benchmarks.py`)
+### 3.6 Run the Local `drd_programs` Benchmark Suite (`run_drd_benchmarks.py`)
 
 The repository includes the full 641-program ground-truth manifest at [`benchmarks/manifests/drd_programs_ground_truth.csv`](benchmarks/manifests/drd_programs_ground_truth.csv) (Programs across DataRaceBench, LLVM, SCTBench, Archer, PolyBench, Rodinia, NAS, BOTS, PARSEC, Phoenix, and OpenMP Examples) and the interactive/CLI runner [`run_drd_benchmarks.py`](run_drd_benchmarks.py).
 
 You can configure the default paths directly at the top of [`run_drd_benchmarks.py`](run_drd_benchmarks.py):
-- `DEFAULT_PROGRAMS_DIR = "/Users/pranava/Downloads/drd-programs"`
-- `DEFAULT_GROUND_TRUTH_CSV = "benchmarks/manifests/drd_programs_ground_truth.csv"`
+- `DEFAULT_PROGRAMS_DIR = PROJECT_ROOT / "programs" / "drd_programs"`
+- `DEFAULT_GROUND_TRUTH_CSV = DEFAULT_PROGRAMS_DIR / "key.csv"`
 
 #### A. Interactive Mode (Prompts for Single Program, Subset/Range/Filter, or All)
 
@@ -163,8 +163,8 @@ python run_drd_benchmarks.py --select pthreads --experiment-id drd_all_pthreads
 python run_drd_benchmarks.py --select SCTBench --experiment-id drd_sctbench
 python run_drd_benchmarks.py --select "pthreads+race" --experiment-id drd_pthreads_race
 
-# 4. Run all 221 programs (with --resume support)
-python run_drd_benchmarks.py --select all --experiment-id drd_full_221 --mode blind_evaluation
+# 4. Run all programs in the selected local key.csv (435 in this workspace)
+python run_drd_benchmarks.py --select all --experiment-id drd_upstream_blind_20261130 --mode blind_evaluation
 ```
 
 #### C. Generated Outputs & Summary Reports (`runs/<experiment_id>/`)
@@ -190,3 +190,111 @@ Each run executes **Phase A -> Phase B -> Phase C** and saves:
 .civa_env/bin/python -m unittest discover -s tests -v
 ```
 
+
+## Compatibility with the working repository
+
+The pipeline is based on GitHub commit
+`16e3ae8517ea2b39553765987c834032db9e0fdc`, with the small `native-teardown-v1`
+revision described below. Default execution retains the original agents,
+prompts, validators, and retry policy. `config/default.yaml` is unchanged: native
+runs retain the upstream 10-second timeout and no new total program budget.
+The original controller can still be imported as
+`phasec.orchestration.controller.PhaseCPipelineController`.
+
+`phasec/extensions/controller.py` delegates detection to that controller and adds
+original-source locations to saved reports. `summary_table.csv` includes
+`Detected_Original_Line_Pairs`, `Detected_Source_Files`, and
+`Location_Mapping_Status`. `race_locations.csv` has one row per race with numeric
+`Original_Line_1` and `Original_Line_2`, source excerpts, and the original Phase B
+callIDs in separate columns. Ambiguous mappings retain all candidate lines;
+unavailable mappings are marked explicitly.
+
+Start with a new experiment ID after the baseline restoration. Old experimental
+results remain intact; the runner prevents resuming them into a baseline run.
+
+```bash
+# Original detection settings, all local programs, sequential execution
+python run_drd_benchmarks.py --select all --experiment-id drd_upstream_blind_20261130
+
+# Optional: four independent program worker processes
+python run_drd_benchmarks.py --select all --workers 4 --omp-threads 4 \
+  --experiment-id drd_upstream_parallel_20261130
+
+# Resume only that new experiment, with the same options
+python run_drd_benchmarks.py --select all --workers 4 --omp-threads 4 \
+  --experiment-id drd_upstream_parallel_20261130 --resume
+```
+
+Each worker has its own ADK event loop and artifact directory; the parent writes
+aggregate results. `--workers` controls simultaneous programs. `--omp-threads`
+sets the native OpenMP thread default, which individual programs can override.
+
+Additional opt-ins are `--trim-lines` and `--large-source-context`. The latter
+uses bounded source windows only above `source_context.inline_max_chars`, visiting
+every window and applying exact-match edits. Embeddings retrieve supporting code;
+they do not replace examining the program. To enable semantic embeddings, pass
+`--config-file config/experiments/embedding_context.yaml`. This can incur model
+API calls. `config/experiments/optional_extensions.yaml` also opts into the ZIP's
+partial pthread join-group analysis. These options leave short-file agent prompts
+unchanged. Compatibility tests exercise source windows with a stub responder;
+they do not establish live-model accuracy for all large benchmarks.
+
+`--workload-profile bounded` changes inputs for selected heavy benchmarks. Keep
+those results in a separate experiment and use the same inputs for Archer when
+comparing tools. Longer native timeouts and total budgets require explicit
+`--execution-timeout SECONDS` and `--program-timeout SECONDS` options.
+
+The pre-restoration workspace is preserved in
+`reconcile/baseline_restore_20261130/workspace_before_restore.tar.gz`, with a
+patch, source hashes, and diagnostic comparisons alongside it. The compatibility
+tests check 51 unchanged upstream core files plus five explicitly documented
+hotfix paths in `tests/fixtures/native_teardown_v1.json`, and compare native outcomes:
+
+```bash
+.civa_env/bin/python -m unittest tests.integration.test_upstream_compatibility -v
+```
+
+### Targeted native and compiler fixes
+
+Revision `native-teardown-v1` avoids initializing libomp merely to obtain a
+Pthreads display ID and retains the initial-task context for late OMPT teardown
+callbacks. It also keeps Pthreads access history across source phase changes;
+existing create/join/lock ordering still decides whether accesses race. OpenMP
+task/region ordering is unchanged. Phase C now uses the same Darwin pthread
+initializer flags already used by Phase A. Phase B leaves OpenMP tile/unroll
+loop nests intact rather than inserting braces that break their association.
+Saved checkpoints are replayed without reformatting their line numbers.
+
+The explicit `config/experiments/compatibility_recovery.yaml` profile enables
+OpenMP 6.0 syntax, a 45-second native timeout, and the existing large-source
+window support. It leaves program source and workload arguments intact.
+
+For the completed `drd_all_435` run, a separate replay experiment
+`drd_native_compatibility_replay_v1` records 15 formerly inconclusive cases
+without LLM calls: 14 agree with their labels and P84 is a false positive. The
+original run remains intact. A manifest/audit for the 16 unresolved cases is in
+`reconcile/drd_all_435_failures/`; retry only those in a new experiment:
+
+```bash
+python -m phasec.cli recover \
+  --audit reconcile/drd_all_435_failures/remaining_audit.json \
+  --experiment-id drd_remaining_native_v1 \
+  --config-file config/experiments/compatibility_recovery.yaml --repair
+```
+
+`--repair` invokes the model only after checkpoint replay is inconclusive.
+The runner rejects resuming measurements from a different pipeline revision.
+
+To rerun the original experiment's inconclusive cases from scratch in parallel,
+use the same suite runner with `--retry-from`. Selection uses each saved
+program's latest verdict, excludes conclusive and unattempted programs, and
+preserves the source experiment. Ground-truth labels do not affect this selection.
+
+```bash
+python run_drd_benchmarks.py --select all --workers 4 --omp-threads 4 \
+  --mode blind_evaluation --retry-from drd_all_435 \
+  --experiment-id drd_all_435_inconclusive_v1 \
+  --config-file config/experiments/compatibility_recovery.yaml
+```
+
+Add `--resume` to the same command if this new experiment is interrupted.

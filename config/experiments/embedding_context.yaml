@@ -1,0 +1,8 @@
+# Verified against the live Gemini embeddings API. Large-file source windows
+# remain exhaustive; semantic retrieval supplies supporting code excerpts.
+source_context:
+  enabled: true
+  embedding_model: gemini-embedding-001
+  cache_completions: true
+model:
+  request_timeout_sec: 90

@@ -1,0 +1,8 @@
+# Explicit recovery settings; benchmark source and workload arguments stay intact.
+# Original defaults remain in config/default.yaml.
+compiler:
+  extra_cflags: ["-g", "-O0", "-fopenmp", "-fopenmp-version=60"]
+detector:
+  execution_timeout_sec: 45
+source_context:
+  enabled: true

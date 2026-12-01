@@ -18,6 +18,10 @@ struct DraceParallel {
 
 inline DraceCtx *ctx_of(ompt_data_t *d) { return d ? (DraceCtx *)d->ptr : nullptr; }
 
+// libomp's initial task_data may have expired before a Pthreads TLS destructor
+// reports its end. Contexts are retained by drace, so keep that pointer ourselves.
+thread_local DraceCtx *initial_ctx = nullptr;
+
 struct Locked {   // spin lock for the duration of a callback
     Locked() { drace_in_runtime++; Drace::lock(); }
     ~Locked() { Drace::unlock(); drace_in_runtime--; }
@@ -55,6 +59,7 @@ void on_implicit_task(ompt_scope_endpoint_t endpoint, ompt_data_t *parallel_data
         if (flags & ompt_task_initial) {
             // initial task: continue from this thread's earlier (pre-OpenMP) context
             c = drace_new_ctx(drace_thread_ctx);
+            initial_ctx = c;
         } else {
             DraceParallel *p = parallel_data ? (DraceParallel *)parallel_data->ptr : nullptr;
             c = drace_new_ctx(p ? &p->snap : nullptr);
@@ -65,7 +70,7 @@ void on_implicit_task(ompt_scope_endpoint_t endpoint, ompt_data_t *parallel_data
         task_data->ptr = c;
         drace_cur = c;
     } else {
-        DraceCtx *c = ctx_of(task_data);
+        DraceCtx *c = (flags & ompt_task_initial) ? initial_ctx : ctx_of(task_data);
         if (c) c->complete = true;
         drace_cur = nullptr;
     }

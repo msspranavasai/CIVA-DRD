@@ -1,0 +1,8 @@
+# Explicit opt-ins around the unchanged 16e3ae8 detection core.
+# Keep resulting experiments separate from standard upstream comparisons.
+source_context:
+  enabled: true
+phase_b:
+  trim_blank_lines: true
+  trim_trailing_whitespace: true
+  partial_join_groups: true

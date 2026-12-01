@@ -1,0 +1,4 @@
+# Supplemental FFT workload. Keep separate from original default-input results.
+# Use the same arguments when comparing with Archer.
+detector:
+  program_args: ["-n", "4096"]

@@ -1,0 +1,5 @@
+# Supplemental task-concurrency profile; compare Archer with identical inputs.
+evaluation_mode: blind_evaluation
+detector:
+  program_args: ["-n", "8", "-m", "8", "-i", "1"]
+  execution_timeout_sec: 45

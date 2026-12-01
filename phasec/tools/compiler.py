@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import List, Optional
 
 from phasec.integrations.detector_runtime import ensure_runtime_libraries_built
+from phasec.integrations.phase_b import platform_compat_flags
 from phasec.models.schemas import CompileResult, PipelineConfig
 
 _CPP_INDICATOR_RE = re.compile(
@@ -88,6 +89,7 @@ def compile_instrumented_source(
     cmd: List[str] = [
         compiler_bin,
         *config.compiler.extra_cflags,
+        *platform_compat_flags(source_code),
         *compat_warnings,
         f"-I{drace_inc}",
     ]

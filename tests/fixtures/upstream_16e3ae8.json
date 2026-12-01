@@ -1,0 +1,117 @@
+{
+  "commit": "16e3ae8517ea2b39553765987c834032db9e0fdc",
+  "protected_sha256": {
+    "config/default.yaml": "32e46ad8ec7cef37aac15615df39f73834ea28cc718931a504981adc4edfbbd8",
+    "phasec/__init__.py": "25ff8ecfffd9619082dc100ca3a97e39cf29d1195e28f0f7c6c511e43b09f7ad",
+    "phasec/agents/__init__.py": "920085691a84c93b1ef204acd69e89aef50711116ce29b2d51fb8449bbb3fd9d",
+    "phasec/agents/base.py": "da1373ab42b03ea8f9facc3dcb0ba6b398b83cc1fb154d2d8b0390ec51249b90",
+    "phasec/agents/context_agent.py": "50fbebe2b1a56d68b71d191f35bca6b339e2b52eeb254cb50558741e49a6c36b",
+    "phasec/agents/instrumentation_agent.py": "6fc61eee0df62a07d72497edd25fb2609f62f4d39cd5e8bbb42214c87247010c",
+    "phasec/agents/repair_agent.py": "f7b9e7265e05c82b3a2d59e3fdd6bb622ee9b1ea94ec605d5b035fb08ad111a0",
+    "phasec/agents/review_agent.py": "a5ce67bd1dc6060bcc8c8824fe677fa52e2b74c5196cf1cd3affea6a2499e697",
+    "phasec/config.py": "641c640c9209635144fdd0fd552dc423032279c06dd473485a4252e5dde81241",
+    "phasec/experiments/__init__.py": "5926f4b015194637014ddc057ebef12ba90b0a47b9e09f05e14d0913a2892957",
+    "phasec/experiments/manifests.py": "eacfe078518c189caa08fe80f93539aacc4972dee3cebd55f58cb19bded75088",
+    "phasec/experiments/metrics.py": "3152a3cff1f5f2e242fae932914004e7ff94d0c2f112daaef55df7acdc983e33",
+    "phasec/integrations/__init__.py": "2c21f88c04ae889d5ad704eb68d958d4fa0e8bb2f17245b5c7833f32c9919016",
+    "phasec/integrations/detector_runtime.py": "1f9a605f1e8262a7454756fa2bb06752f6dc216669641095ac7d917e2f8af25e",
+    "phasec/integrations/instrumentation_api.py": "a071327865be1f5faa2ec9a4bb5bb6fa876d726e881966d472e546eeaf0c8abe",
+    "phasec/integrations/phase_b.py": "21ff557207ec606df4c452e5452c3ecb131d53ba884f1289f2d8463f182d795a",
+    "phasec/models/__init__.py": "2af2f441dec97cf9209a4734547be6a86c59c3558314d9a9bbb7797e96869143",
+    "phasec/orchestration/__init__.py": "a0c5674e3feca563151c758ed218ec91f5a93e1eec7267ebcced0f079da1474d",
+    "phasec/orchestration/controller.py": "d4bbfa57eda58183c96c9683c1d61ae6011b545e4a8831c90e3c794646c43450",
+    "phasec/orchestration/retry_policy.py": "edcbf09af0a309506f04650d18130558de4d5d17052ce0febc93dc4d0c06025c",
+    "phasec/orchestration/state.py": "7a02e40170c0ab67e69699431f271d2f4757e3ae0f2d6c435536c6390790205a",
+    "phasec/prompts/__init__.py": "c80aff8c4fb2118e502ed7076ed21e3a8e005996dd65c2a1dfc502138015384c",
+    "phasec/prompts/context_agent.md": "ce6479d3bf88fed0f373c019149d071fb8c0da99a9ea788fdff79d0336dae588",
+    "phasec/prompts/instrumentation_agent.md": "46a310f03a3f42fc87a72c3b02a9f7844180439dbf779778233a7011eda0c177",
+    "phasec/prompts/legacy/DATARACE_DETECT": "f6a1240c517d8161f4bd17586ed4e94d581821bf2d26fd00156eb1d6ea0eeb21",
+    "phasec/prompts/legacy/TRACE_COMPILE_FIX": "55e0af6f89c5632e080ca5901340a5f926842809198c27953c628b1deb344b4e",
+    "phasec/prompts/repair_agent.md": "87e01cbe4e16e01256ab6e1c2c4b6f8e37ea6b965f321023ba14dcdafaa69bf5",
+    "phasec/prompts/review_agent.md": "7beddafeb046fc047f0565e68f705b86991bea42778b933fa4f80e090762cd29",
+    "phasec/tools/__init__.py": "83b5d8bcbb8a94ad1b60c78d86c26a785b472658c637652792c08010efbaaa66",
+    "phasec/tools/compiler.py": "0c187d707de2690d9fb67d8ac54c4290f51d47bb253f617218ae2df3ba619016",
+    "phasec/tools/detector_parser.py": "fab30f8a713475e2c1defd97f8bde35daedca2954fd8eca1340650006cdfd381",
+    "phasec/tools/executor.py": "fa87d00fb00e5e2bc22c960ee4611fcef116c46cb45d2539bb437f48fa8bf472",
+    "phasec/tools/source_inspection.py": "4257f64310ff0ef15095e19d3a2dd042bb63e3817b8b6512e5e0a6958fd6b93c",
+    "phasec/validation/__init__.py": "82e7e9ab0c1a8e42ac20b2a331540177d8a694495d7cdea179adc9c4157f86c3",
+    "phasec/validation/access_match.py": "9848cac5d6bcfac0ff7032e2f03b172af0aac7a60d2c26c8fc341fc918f82ec2",
+    "phasec/validation/coverage.py": "75ec9349dbc9afa7b87b69df5735d6508726e16a2e16564f57a14a2a81d7e4d8",
+    "phasec/validation/instrumentation.py": "9797ebf206b001feb10b5d325f05c7f67bdcf3e6bcf3fb088370146a81e8dcc0",
+    "phasec/validation/phase_ids.py": "a5788ad19f8191fa972913a2302b0010c76f0510ccc6c46427a8daf60e2073e0",
+    "phasec/validation/semantics.py": "36c7bd01ce265548e98ca4ace3330607ae4e6aa8901498d34b10f5527396a8ce",
+    "runtime/drace/build/libdrace.so": "42e8e755f616bfd3eece8398b95cc092a83f7f3ae2999542804e349ed893a75f",
+    "runtime/drace/src/Makefile": "64c2cf4075bc3243e62328db0eb6affb5f7066775fcf5012dcd4f09f041d54da",
+    "runtime/drace/src/drace.hpp": "b9e7ba0e0d47df4be42a55c9c5121d9e17409b10bd9b17c1ad50f48f27dfbd31",
+    "runtime/drace/src/drace_c.cpp": "ca2b710f40ed819f547e701045084963c5245a662f087e52a1dc9c4cbe49ebe8",
+    "runtime/drace/src/drace_c.h": "d4f81700cc3c80bd9ad476c1382816114ae4d36f43a4cd0605c64660e8c59907",
+    "runtime/drace/src/drace_ompt.cpp": "9b45471afe1f4b27750647cbc6daafb7c4dfffa170c7ddc220567f6ac0866caf",
+    "runtime/drace/src/malloc.h": "fd281dbb4a66b2052a8d0bec464b257525c46867dcd7a32a4461d25ee5a7b3d2",
+    "runtime/pri/build/pri.so": "6844b694331800d4b58a683bbe7bc1829689a3ccd32669c9a739e34112ed3218",
+    "runtime/pri/src/Makefile": "9e86581e6745510ac908d3ca2a8edb538395895c600bb37da3f2aee415019c5c",
+    "runtime/pri/src/ompt_callbacks.cpp": "c4dfcf8e5ff0c44abe382a42d90fb0855238d1a877b0c7c6f9c449a68e48d97d",
+    "runtime/pri/src/ompt_callbacks.hpp": "9395f6876be28edbf8115d0924139b90470082314505f8569bd78cde15ccaef7",
+    "runtime/pri/src/ompt_globals.cpp": "d367762df930be35ec5020381d1696cabd8acf99aba75862bfc07acc1b9b5a07",
+    "runtime/pri/src/ompt_globals.hpp": "5255080b7467108a21b46ad17397abbe48b81923dc6c29d38bda39ee43c7f11a",
+    "runtime/pri/src/ompt_init.cpp": "f769a15c95876bba24e8caff3bcb630abe044cf5cb4d5d155c8a96b4df3cbfa3",
+    "runtime/pri/src/ompt_util.cpp": "6040c27f046e63e79793dc14fee2b2e61043fb7d3f1ab52bb7cfce662e0ddd21",
+    "runtime/pri/src/ompt_util.hpp": "dc24a00596d5017b407ee52d7e39856e7d14b3129d07d06de490db74b230a986",
+    "runtime/pri/src/pthread_wrappers.cpp": "d63d656ca42cd13670b17975aed72eeefc8c76ff13c40a7c8fb6fb6183171f8d"
+  },
+  "defaults": {
+    "evaluation_mode": "blind_evaluation",
+    "model": {
+      "provider": "google_adk",
+      "model_name": "gemini-4-argon",
+      "temperature": 0.0,
+      "allow_deterministic_fallback": false,
+      "prompt_version": "v1.0"
+    },
+    "compiler": {
+      "c_compiler": "/opt/homebrew/opt/llvm/bin/clang",
+      "cxx_compiler": "/opt/homebrew/opt/llvm/bin/clang++",
+      "clang_format": "/opt/homebrew/opt/llvm/bin/clang-format",
+      "omp_include_dir": "/opt/homebrew/opt/llvm/lib/clang/22/include",
+      "omp_lib_dir": "/opt/homebrew/opt/llvm/lib",
+      "drace_include_dir": "runtime/drace/src",
+      "drace_lib_path": "runtime/drace/build/libdrace.so",
+      "pri_lib_path": "runtime/pri/build/pri.so",
+      "extra_cflags": [
+        "-g",
+        "-O0",
+        "-fopenmp"
+      ],
+      "extra_ldflags": [
+        "-lpthread"
+      ]
+    },
+    "detector": {
+      "runs_per_attempt": 2,
+      "execution_timeout_sec": 10.0,
+      "compilation_timeout_sec": 15.0,
+      "default_omp_num_threads": 4,
+      "race_exit_code": 80
+    },
+    "retry_policy": {
+      "max_total_attempts": 4,
+      "max_compile_repairs": 2,
+      "max_validation_repairs": 2,
+      "max_runtime_repairs": 2,
+      "max_oracle_refinements": 2,
+      "stop_on_repeated_identical_source": true
+    },
+    "phase_b": {
+      "auto_run_phase_a_if_unaugmented": true,
+      "clean_comments": true,
+      "preserve_phase_id_comments": true,
+      "format_with_braces": true
+    },
+    "storage": {
+      "runs_root_dir": "runs",
+      "save_intermediate_binaries": false
+    }
+  },
+  "context_json": "{\"program_id\":\"baseline\",\"concurrency_model\":\"serial\",\"detected_headers\":[],\"thread_id_expression\":\"drace_tid()\",\"phase_ids_present\":[],\"line_to_phase_map\":{},\"parallel_regions\":[],\"synchronization_constructs\":[],\"shared_variables\":[],\"private_variables\":[],\"candidate_accesses\":[],\"instrumentation_notes\":[]}",
+  "review_json": "{\"approved\":true,\"findings\":[],\"summary\":\"\",\"suggested_fixes\":[]}",
+  "instrumentation_prompt_sha256": "7a1c8a2fb1555b2ca639ce1f725ee4574b46abda4c385b8feefab546388d84ca"
+}

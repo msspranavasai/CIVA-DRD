@@ -1,0 +1,10 @@
+# Applied only to explicitly selected recovery programs. Workloads and inputs
+# remain unchanged; P111 intentionally sleeps for ten one-second iterations.
+evaluation_mode: blind_evaluation
+model:
+  allow_deterministic_fallback: false
+  prompt_version: v1.1-windowed
+  request_timeout_sec: 90
+detector:
+  execution_timeout_sec: 45.0
+  compilation_timeout_sec: 60.0

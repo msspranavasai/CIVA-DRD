@@ -19,7 +19,8 @@ from phasec.experiments import (
 from phasec.integrations.detector_runtime import validate_runtime_environment
 from phasec.integrations.phase_b import prepare_phase_b_input
 from phasec.models.schemas import EvaluationMode, GroundTruthLabel, RaceVerdict
-from phasec.orchestration import BatchExperimentRunner, PhaseCPipelineController
+from phasec.orchestration import BatchExperimentRunner
+from phasec.extensions.controller import ReportingController as PhaseCPipelineController
 
 
 @click.group(help="Phase C Multi-Agent OpenMP/Pthreads Data Race Detection Pipeline CLI.")
@@ -54,7 +55,8 @@ def cmd_inspect(source_path: str, config_file: Optional[str], offline_fallback: 
     cfg = load_config(config_path=config_file, allow_deterministic_fallback=offline_fallback)
     src = Path(source_path).read_text(encoding="utf-8")
     pb = prepare_phase_b_input(src, cfg, source_path=source_path)
-    agent = ProgramContextAgent(cfg)
+    from phasec.extensions.controller import ContextAdapter
+    agent = ContextAdapter(cfg) if cfg.source_context.enabled else ProgramContextAgent(cfg)
     report = agent.analyze(pb.cleaned_source, program_id=Path(source_path).stem)
     click.echo(report.model_dump_json(indent=2))
 
@@ -73,8 +75,11 @@ def cmd_instrument(
     cfg = load_config(config_path=config_file, allow_deterministic_fallback=offline_fallback)
     src = Path(source_path).read_text(encoding="utf-8")
     pb = prepare_phase_b_input(src, cfg, source_path=source_path)
-    ctx = ProgramContextAgent(cfg).analyze(pb.cleaned_source, program_id=Path(source_path).stem)
-    inst = InstrumentationAgent(cfg).instrument(pb.cleaned_source, ctx)
+    from phasec.extensions.controller import ContextAdapter,InstrumentationAdapter
+    context_agent=ContextAdapter(cfg) if cfg.source_context.enabled else ProgramContextAgent(cfg)
+    instrument_agent=InstrumentationAdapter(cfg) if cfg.source_context.enabled else InstrumentationAgent(cfg)
+    ctx = context_agent.analyze(pb.cleaned_source, program_id=Path(source_path).stem)
+    inst = instrument_agent.instrument(pb.cleaned_source, ctx)
     if output:
         Path(output).write_text(inst.instrumented_source, encoding="utf-8")
     click.echo(inst.instrumented_source, nl=False)
@@ -219,6 +224,60 @@ def cmd_summarize(experiment_id: str, config_file: Optional[str]) -> None:
 
 def main() -> None:
     cli()
+
+
+@cli.command("audit-runs", help="Audit all run folders and ZIPs and write a selective retry manifest.")
+@click.option("--runs-root", type=click.Path(exists=True), default="runs")
+@click.option("--programs-root", type=click.Path(exists=True), default="programs")
+@click.option("--output", type=click.Path(), default="reconcile/recovery")
+def cmd_audit_runs(runs_root, programs_root, output):
+    from phasec.experiments.audit import audit_runs, write_audit
+    report = audit_runs(runs_root, programs_root)
+    write_audit(report, output)
+    click.echo(json.dumps({"records": report["records"], "verdict_counts": report["verdict_counts"],
+                           "retry_count": len(report["retry_manifest"]["programs"])}))
+
+
+@cli.command("locate-races", help="Resolve saved race callIDs to original source without rerunning programs.")
+@click.option("--experiment-id",required=True)
+@click.option("--select",default=None,help="Optional comma-separated program IDs.")
+@click.option("--config-file",type=click.Path(exists=True),default=None)
+def cmd_locate_races(experiment_id,select,config_file):
+    from phasec.locations import write_location_report
+    cfg = load_config(config_path=config_file)
+    storage = ExperimentStorageManager(experiment_id,cfg)
+    if not storage.results_jsonl_path.is_file():
+        raise click.ClickException(f"No results found: {storage.results_jsonl_path}")
+    results = storage.load_existing_results()
+    selected = {s.strip() for s in select.split(",")} if select else set(results)
+    if selected-set(results):
+        raise click.ClickException("Unknown program IDs: "+", ".join(sorted(selected-set(results))))
+    records,errors = write_location_report([r for pid,r in results.items() if pid in selected],storage.experiment_dir)
+    for record in records:
+        from phasec.locations import format_race_pair
+        from phasec.models.schemas import DetectedRaceEvent
+        for event in record["races"]:
+            click.echo(record["program_id"]+": "+format_race_pair(DetectedRaceEvent.model_validate(event)))
+    mapped = sum(e["location_status"] == "mapped_original" for r in records for e in r["races"])
+    total = sum(len(r["races"]) for r in records)
+    click.echo(f"Saved {len(records)} race-program location reports; mapped events: {mapped}/{total}; source errors: {len(errors)}")
+    click.echo(str(storage.experiment_dir/"RACE_LOCATIONS.md"))
+
+
+@cli.command("recover", help="Replay only inconclusive programs from saved artifacts, in a new experiment.")
+@click.option("--audit", "audit_path", type=click.Path(exists=True), required=True)
+@click.option("--experiment-id", required=True)
+@click.option("--select", default=None, help="Optional comma-separated program IDs.")
+@click.option("--repair", is_flag=True, help="Use LLM repairs only for programs still inconclusive after replay.")
+@click.option("--config-file", type=click.Path(exists=True), default=None)
+def cmd_recover(audit_path, experiment_id, select, repair, config_file):
+    from phasec.orchestration.recovery import recover_from_audit
+    cfg = load_config(config_path=config_file, evaluation_mode="blind_evaluation")
+    results, errors = recover_from_audit(
+        audit_path, cfg, experiment_id, set(select.split(",")) if select else None, repair,
+        callback=lambda pid, verdict: click.echo(f"{pid}: {verdict}"))
+    click.echo(f"Recovered {sum(r.final_verdict.is_conclusive for r in results)}/{len(results)}; "
+               f"checkpoint errors: {len(errors)}")
 
 
 if __name__ == "__main__":

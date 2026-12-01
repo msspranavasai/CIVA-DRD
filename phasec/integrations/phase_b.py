@@ -121,6 +121,11 @@ def format_source_preserve_phase_ids(
     if has_phase_id_annotations(source_code):
         return "\n".join(line.rstrip() for line in source_code.splitlines()) + "\n"
 
+    # InsertBraces can break the loop association of OpenMP transformations
+    # (P83: tile + collapse). Keep these already-valid loop nests intact.
+    if re.search(r"^\s*#\s*pragma\s+omp\s+(?:tile|unroll)\b", source_code, re.MULTILINE):
+        return source_code
+
     if not os.path.isfile(clang_format_bin) or not os.access(clang_format_bin, os.X_OK):
         return source_code
 

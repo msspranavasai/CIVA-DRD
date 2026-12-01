@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
+import tempfile
 from typing import Dict, List, Optional
 
 from phasec.experiments.reporting import (
     generate_experiment_summary_csv,
     generate_experiment_summary_markdown,
+    generate_race_locations_csv,
 )
 from phasec.models.schemas import (
     AttemptRecord,
@@ -31,6 +34,8 @@ class ExperimentStorageManager:
         self.summary_json_path = self.experiment_dir / "summary.json"
         self.summary_md_path = self.experiment_dir / "SUMMARY_REPORT.md"
         self.summary_csv_path = self.experiment_dir / "summary_table.csv"
+        self.race_locations_csv_path = self.experiment_dir / "race_locations.csv"
+        self.run_progress_path = self.experiment_dir / "run_progress.json"
         self.config_snapshot_path = self.experiment_dir / "config_snapshot.json"
 
     def initialize(self) -> None:
@@ -89,7 +94,29 @@ class ExperimentStorageManager:
                 generate_experiment_summary_markdown(summary, results),
                 encoding="utf-8",
             )
-            self.summary_csv_path.write_text(
-                generate_experiment_summary_csv(results),
-                encoding="utf-8",
-            )
+            self.save_progress_tables(results)
+
+    def _atomic_text(self, path: Path, value: str) -> None:
+        self.experiment_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=self.experiment_dir,delete=False) as stream:
+            stream.write(value)
+            temporary = Path(stream.name)
+        temporary.replace(path)
+
+    def save_progress_tables(self, results: List[ProgramExperimentResult]) -> None:
+        self._atomic_text(self.summary_csv_path, generate_experiment_summary_csv(results))
+        self._atomic_text(self.race_locations_csv_path, generate_race_locations_csv(results))
+
+    def save_run_progress(self, results: List[ProgramExperimentResult], total: int,
+                          status: str, current_program_id: Optional[str] = None,
+                          completed_ids: Optional[set[str]] = None,
+                          active_program_ids: Optional[set[str]] = None) -> None:
+        self._atomic_text(self.run_progress_path,json.dumps(dict(
+            experiment_id=self.experiment_id,status=status,total_selected=total,
+            completed_selected=len(completed_ids) if completed_ids is not None else len(results),
+            recorded_programs=len(results),current_program_id=current_program_id,
+            workers=self.config.batch_workers,
+            active_program_ids=sorted(active_program_ids) if active_program_ids is not None else
+                               ([current_program_id] if current_program_id else []),
+            verdict_counts={verdict:sum(r.final_verdict.value==verdict for r in results)
+                            for verdict in sorted({r.final_verdict.value for r in results})}),indent=2))

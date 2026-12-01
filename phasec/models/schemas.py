@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Literal
 from pydantic import BaseModel, Field
 
 
@@ -77,6 +77,7 @@ class ProgramContextReport(BaseModel):
     synchronization_constructs: List[str] = Field(default_factory=list)
     shared_variables: List[str] = Field(default_factory=list)
     private_variables: List[str] = Field(default_factory=list)
+    line_private_variables: Dict[int, List[str]] = Field(default_factory=dict, exclude=True)
     candidate_accesses: List[MemoryAccessCandidate] = Field(default_factory=list)
     instrumentation_notes: List[str] = Field(default_factory=list)
 
@@ -101,6 +102,9 @@ class ReviewFinding(BaseModel):
 
 class ReviewReport(BaseModel):
     approved: bool
+    incomplete: bool = Field(default=False, exclude=True)
+    used_fallback: bool = Field(default=False, exclude=True)
+    agent_error: Optional[str] = Field(default=None, exclude=True)
     findings: List[ReviewFinding] = Field(default_factory=list)
     summary: str = ""
     suggested_fixes: List[str] = Field(default_factory=list)
@@ -149,6 +153,8 @@ class SingleRunExecution(BaseModel):
     crashed: bool = False
     signal_num: Optional[int] = None
     duration_sec: float = 0.0
+    output_limited: bool = False
+    program_args: List[str] = Field(default_factory=list)
 
 
 class ExecutionResult(BaseModel):
@@ -163,6 +169,14 @@ class DetectedRaceEvent(BaseModel):
     line1: int
     line2: int
     raw_message: str
+    source_path: Optional[str] = None
+    original_line1: Optional[int] = None
+    original_line2: Optional[int] = None
+    original_lines1: List[int] = Field(default_factory=list)
+    original_lines2: List[int] = Field(default_factory=list)
+    source_snippet1: str = ""
+    source_snippet2: str = ""
+    location_status: str = "phase_b_only"
 
 
 class DetectorResult(BaseModel):
@@ -226,6 +240,7 @@ class ProgramExperimentResult(BaseModel):
     prompt_version: str
     phase_a_executed: bool = False
     phase_b_source_path: Optional[str] = None
+    source_map_path: Optional[str] = None
     final_instrumented_source_path: Optional[str] = None
     first_attempt_verdict: RaceVerdict
     final_verdict: RaceVerdict
@@ -242,6 +257,7 @@ class ProgramExperimentResult(BaseModel):
     total_duration_sec: float = 0.0
     timestamp_utc: str = ""
     tags: List[str] = Field(default_factory=list)
+    agent_error: Optional[str] = None
 
 
 class ManifestProgramEntry(BaseModel):
@@ -256,6 +272,7 @@ class ManifestProgramEntry(BaseModel):
     what_changed: Optional[str] = None
     benchmark_suite: Optional[str] = None
     tags: List[str] = Field(default_factory=list)
+    program_args: Optional[List[str]] = None
 
 
 class BatchManifest(BaseModel):
@@ -312,6 +329,21 @@ class ModelConfig(BaseModel):
     temperature: float = 0.0
     allow_deterministic_fallback: bool = False
     prompt_version: str = "v1.0"
+    request_timeout_sec: float = Field(default=180.0, gt=0)
+    max_llm_calls: int = Field(default=12, ge=1)
+
+
+class SourceContextConfig(BaseModel):
+    enabled: bool = False
+    context_llm_budget_sec: float = Field(default=90.0, gt=0, allow_inf_nan=False)
+    # Character budgets are conservative, tokenizer-independent bounds.
+    inline_max_chars: int = Field(default=24000, ge=1000)
+    chunk_max_chars: int = Field(default=10000, ge=500)
+    overlap_lines: int = Field(default=8, ge=0, le=50)
+    retrieval_max_chars: int = Field(default=4000, ge=0)
+    embedding_model: Optional[str] = None
+    cache_dir: str = "runs/.source_index"
+    cache_completions: bool = True
 
 
 class CompilerConfig(BaseModel):
@@ -323,16 +355,20 @@ class CompilerConfig(BaseModel):
     drace_include_dir: str = "runtime/drace/src"
     drace_lib_path: str = "runtime/drace/build/libdrace.so"
     pri_lib_path: str = "runtime/pri/build/pri.so"
+    phase_a_compile_timeout_sec: float = Field(default=120,gt=0)
     extra_cflags: List[str] = Field(default_factory=lambda: ["-g", "-O0", "-fopenmp"])
     extra_ldflags: List[str] = Field(default_factory=lambda: ["-lpthread"])
 
 
 class DetectorConfig(BaseModel):
+    workload_profile: Literal["standard", "bounded"] = "standard"
     runs_per_attempt: int = 2
-    execution_timeout_sec: float = 10.0
+    execution_timeout_sec: float = Field(default=10.0, gt=0, allow_inf_nan=False)
     compilation_timeout_sec: float = 15.0
     default_omp_num_threads: int = 4
     race_exit_code: int = 80
+    max_output_bytes: int = Field(default=1048576, ge=1024)
+    program_args: Optional[List[str]] = None
 
 
 class RetryPolicyConfig(BaseModel):
@@ -340,6 +376,7 @@ class RetryPolicyConfig(BaseModel):
     max_compile_repairs: int = 2
     max_validation_repairs: int = 2
     max_runtime_repairs: int = 2
+    repair_timeouts_with_agent: bool = False
     max_oracle_refinements: int = 2
     stop_on_repeated_identical_source: bool = True
 
@@ -349,6 +386,9 @@ class PhaseBConfig(BaseModel):
     clean_comments: bool = True
     preserve_phase_id_comments: bool = True
     format_with_braces: bool = True
+    trim_blank_lines: bool = False
+    trim_trailing_whitespace: bool = False
+    partial_join_groups: bool = False
 
 
 class StorageConfig(BaseModel):
@@ -357,8 +397,13 @@ class StorageConfig(BaseModel):
 
 
 class PipelineConfig(BaseModel):
+    baseline_commit: str = "16e3ae8517ea2b39553765987c834032db9e0fdc"
+    pipeline_revision: str = "native-teardown-v1"
+    batch_workers: int = Field(default=1, ge=1)
+    program_timeout_sec: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
     evaluation_mode: EvaluationMode = EvaluationMode.BLIND
     model: ModelConfig = Field(default_factory=ModelConfig)
+    source_context: SourceContextConfig = Field(default_factory=SourceContextConfig)
     compiler: CompilerConfig = Field(default_factory=CompilerConfig)
     detector: DetectorConfig = Field(default_factory=DetectorConfig)
     retry_policy: RetryPolicyConfig = Field(default_factory=RetryPolicyConfig)

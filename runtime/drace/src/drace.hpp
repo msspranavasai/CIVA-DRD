@@ -110,8 +110,9 @@ inline thread_local int drace_if0_pending = 0;      // inside __kmpc_omp_task_be
 
 // thread id (kept for drace_tid(); the race check uses contexts)
 inline int drace_self_tid() {
-    if (omp_in_parallel && omp_get_thread_num && omp_in_parallel())
-        return omp_get_thread_num();
+    // Calling libomp here can initialize OMPT from a Pthreads worker and leave
+    // initial-task callbacks running during TLS teardown. Task identity comes
+    // from OMPT contexts; this display ID only needs to identify the thread.
     if (drace_own_tid < 0) drace_own_tid = drace_next_tid_v.fetch_add(1);
     return drace_own_tid;
 }
@@ -302,7 +303,9 @@ private:
         drace_note_stack_addr((uintptr_t)addr);
         accessRecord *&r = (*drace_table_p)[addr];
         if (!r) { r = new accessRecord(); r->pid = phase; }
-        if (r->pid != phase) { r->pid = phase; r->acc.clear(); }   // new phase: forget old accesses
+        // A Pthreads source phase can advance while another worker is still
+        // live. Preserve its accesses; create/join/lock HB decides their order.
+        if (drace_cur && r->pid != phase) { r->pid = phase; r->acc.clear(); }
         for (const DraceAccess &a : r->acc) {
             if ((a.write || isWrite) && !hb(a, cur) && !common(a.ls, held)) {
                 std::cout << "datarace detected at parallel region: " << phase

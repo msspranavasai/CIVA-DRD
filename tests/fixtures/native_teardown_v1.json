@@ -1,0 +1,26 @@
+{
+  "upstream_commit": "16e3ae8517ea2b39553765987c834032db9e0fdc",
+  "revision": "native-teardown-v1",
+  "files": {
+    "runtime/drace/src/drace.hpp": {
+      "sha256": "951d282bef8b7bafb59aa90a836dcc0becb27d9ddfde1c2fa851eb5abbbe6355",
+      "reason": "Avoid initializing libomp from Pthreads display IDs; retain Pthreads access history across source phases and use existing create/join/lock ordering."
+    },
+    "runtime/drace/src/drace_ompt.cpp": {
+      "sha256": "af58f5606e192ccdb47d9c337e09b8dfcd90536d9d43f2149a33c733d71ec5a8",
+      "reason": "Retain the initial-task context instead of dereferencing expired task_data at TLS teardown."
+    },
+    "runtime/drace/build/libdrace.so": {
+      "sha256": "126a20412b3e81bfbb7f5df92c8a3aa3ef997068b3a7c7e35cbe9a3add37687f",
+      "reason": "Rebuilt with documented teardown and Pthreads phase-history fixes; no changes to OpenMP task/region ordering."
+    },
+    "phasec/tools/compiler.py": {
+      "sha256": "1dc9681d0ceee5c3e5c9a9056eb70d7ceb41af6dee433e4eaf6981bb9ec8c4e0",
+      "reason": "Use existing Darwin pthread initializer compatibility flags in Phase C as well as Phase A."
+    },
+    "phasec/integrations/phase_b.py": {
+      "sha256": "cf558afb2d75a163447ccd85ebdc767b0736fa635a51b5680f7f7b2ed776454c",
+      "reason": "Do not insert braces into OpenMP tile/unroll loop transformations."
+    }
+  }
+}

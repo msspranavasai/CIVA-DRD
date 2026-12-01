@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import List, Optional
 
 from phasec.integrations.phase_b import PhaseBPreparationResult
+from phasec.locations import format_race_pair, format_race_location
 from phasec.models.schemas import (
     ExperimentSummary,
     ProgramContextReport,
@@ -75,21 +76,26 @@ def generate_program_summary_markdown(
             [
                 "### Detected Data Race Events (`libdrace.so`)",
                 "",
-                "| Phase ID | Line 1 | Line 2 | Raw Detector Output |",
-                "| :--- | :--- | :--- | :--- |",
+                "| Phase ID | Original Source Access 1 | Original Source Access 2 | Phase B CallIDs | Mapping |",
+                "| :--- | :--- | :--- | :--- | :--- |",
             ]
         )
         for ev in result.races_detected:
             lines.append(
-                f"| `{ev.phase_id}` | `{ev.line1}` | `{ev.line2}` | `{ev.raw_message}` |"
+                f"| `{ev.phase_id}` | `{format_race_location(ev,1)}` | `{format_race_location(ev,2)}` | `{ev.line1}, {ev.line2}` | `{ev.location_status}` |"
             )
         lines.append("")
+        for index,ev in enumerate(result.races_detected,1):
+            if ev.source_snippet1 or ev.source_snippet2:
+                lines.extend([f"#### Race {index} source excerpts", "", "```c",
+                              ev.source_snippet1,"```", "", "```c",ev.source_snippet2,"```", ""])
     else:
         lines.extend(
             [
                 "### Detected Data Race Events (`libdrace.so`)",
                 "",
-                "- None (`0` race events reported).",
+                ("- The runtime reported a race without parseable source coordinates."
+                 if result.final_verdict.value == "RACE" else "- None (`0` race events reported)."),
                 "",
             ]
         )
@@ -170,6 +176,7 @@ def generate_program_summary_markdown(
             "",
             f"- **Final Instrumented Source**: `{result.final_instrumented_source_path or 'N/A'}`",
             f"- **Phase B Augmented Source**: `{result.phase_b_source_path or 'N/A'}`",
+            f"- **Original Source Line Map**: `{result.source_map_path or 'N/A'}`",
             "",
         ]
     )
@@ -201,13 +208,17 @@ def generate_experiment_summary_csv(results: List[ProgramExperimentResult]) -> s
             "Total_Attempts",
             "Repairs_Used",
             "Duration_Sec",
+            "Detected_Phase_B_Locations",
+            "Location_Mapping_Status",
+            "Detected_Original_Line_Pairs",
+            "Detected_Source_Files",
         ]
     )
     for r in results:
         gt = r.ground_truth
         comp = r.final_comparison
         det_locs = "; ".join(
-            f"phase {ev.phase_id} (line {ev.line1} & line {ev.line2})"
+            format_race_pair(ev)
             for ev in r.races_detected
         )
         writer.writerow(
@@ -230,8 +241,36 @@ def generate_experiment_summary_csv(results: List[ProgramExperimentResult]) -> s
                 r.total_attempts,
                 r.repair_attempts_used,
                 f"{r.total_duration_sec:.4f}",
+                "; ".join(f"phase {e.phase_id} (line {e.line1} & line {e.line2})" for e in r.races_detected),
+                "; ".join(e.location_status for e in r.races_detected),
+                "; ".join(
+                    f"{','.join(map(str, e.original_lines1 or ([e.original_line1] if e.original_line1 is not None else [])))} & "
+                    f"{','.join(map(str, e.original_lines2 or ([e.original_line2] if e.original_line2 is not None else [])))}"
+                    for e in r.races_detected if e.original_lines1 or e.original_lines2
+                    or e.original_line1 is not None or e.original_line2 is not None),
+                "; ".join(dict.fromkeys(e.source_path for e in r.races_detected if e.source_path)),
             ]
         )
+    return buf.getvalue()
+
+
+def generate_race_locations_csv(results: List[ProgramExperimentResult]) -> str:
+    """One row per detected event, with original coordinates separate from callIDs."""
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["ID", "Predicted_Final", "Phase_ID", "Source_File", "Original_Line_1",
+                     "Original_Line_2", "Original_Lines_1", "Original_Lines_2", "Phase_B_CallID_1",
+                     "Phase_B_CallID_2", "Mapping_Status", "Source_Snippet_1", "Source_Snippet_2"])
+    for result in results:
+        for event in result.races_detected:
+            left = event.original_lines1 or ([event.original_line1] if event.original_line1 is not None else [])
+            right = event.original_lines2 or ([event.original_line2] if event.original_line2 is not None else [])
+            writer.writerow([result.program_id, result.final_verdict.value, event.phase_id,
+                             event.source_path or result.source_path,
+                             left[0] if len(left) == 1 else "", right[0] if len(right) == 1 else "",
+                             ",".join(map(str, left)), ",".join(map(str, right)),
+                             event.line1, event.line2, event.location_status,
+                             event.source_snippet1, event.source_snippet2])
     return buf.getvalue()
 
 
@@ -288,7 +327,7 @@ def generate_experiment_summary_markdown(
             else "N/A"
         )
         det_str = (
-            "; ".join(f"P{ev.phase_id}:L{ev.line1}/L{ev.line2}" for ev in r.races_detected)
+            "; ".join(format_race_pair(ev) for ev in r.races_detected)
             if r.races_detected
             else "-"
         )

@@ -1,0 +1,6 @@
+# Supplemental branch-coverage profile. Keep separate from historical default
+# workload results and use exactly these arguments when comparing Archer.
+evaluation_mode: blind_evaluation
+detector:
+  program_args: ["-m", "event", "-s", "small", "-l", "4000", "-t", "4"]
+  execution_timeout_sec: 45
