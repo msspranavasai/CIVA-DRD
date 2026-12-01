@@ -1,0 +1,13 @@
+{
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P55.c",
+  "historical_result": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435_inconclusive_v1/artifacts/P55/result.json",
+  "original_sha256": "87673e006106fe149ea715fb0c74f8fb892a0cf7b562e85ee4e4159110b7ffdf",
+  "phase_b_sha256": "df5df60b1681dde37561b34ec8e413491e5b7805c1cc76bc356a86c3b5728f8b",
+  "deterministic_repairs": [
+    "Added a compiler-proven AIO completion-value memory event."
+  ],
+  "selected_checkpoint": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435_inconclusive_v1/artifacts/P55/result.json",
+  "selected_attempt": 3,
+  "checkpoint_rejections": [],
+  "replay_only": true
+}

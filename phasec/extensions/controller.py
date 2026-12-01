@@ -51,15 +51,23 @@ class ContextAdapter(ProgramContextAgent):
         if self.config.source_context.compiler_private_scopes:
             from phasec.extensions.compiler_evidence import refine_firstprivate_context
             report=refine_firstprivate_context(source,report,self.config)
+        if self.config.source_context.native_compatibility:
+            from phasec.extensions.aio_events import aio_request_events
+            _,report,_=aio_request_events(source,'#include "drace_c.h"\n'+source,report,self.config)
         return report
 
 
 class InstrumentationAdapter(InstrumentationAgent):
     def instrument(self,source,context):
         if not _large(self.config,source):
-            return super().instrument(source,context)
-        from phasec.extensions.agents.instrumentation_agent import InstrumentationAgent as Windowed
-        return Windowed(self.config,self.llm_responder).instrument(source,context)
+            result=super().instrument(source,context)
+        else:
+            from phasec.extensions.agents.instrumentation_agent import InstrumentationAgent as Windowed
+            result=Windowed(self.config,self.llm_responder).instrument(source,context)
+        if self.config.source_context.native_compatibility:
+            from phasec.extensions.aio_events import aio_request_events
+            result.instrumented_source,_,_=aio_request_events(source,result.instrumented_source,context,self.config)
+        return result
 
 
 class ReviewAdapter(InstrumentationReviewAgent):
@@ -166,6 +174,9 @@ def _cancel_pending_adk():
 
 class ReportingController(UpstreamController):
     def __init__(self,config,context_agent=None,instrumentation_agent=None,review_agent=None,repair_agent=None):
+        if config.source_context.task_barrier_joins:
+            from phasec.extensions.native_v4 import native_runtime_config
+            config=native_runtime_config(config)
         if config.source_context.enabled:
             context_agent=context_agent or ContextAdapter(config)
             instrumentation_agent=instrumentation_agent or InstrumentationAdapter(config)
@@ -179,6 +190,7 @@ class ReportingController(UpstreamController):
         pid=program_id or Path(source_path).stem
         directory=Path(artifacts_dir)/pid if artifacts_dir else None
         attempts=[]
+        compatibility=[]
         def emit(event):
             if directory:
                 directory.mkdir(parents=True,exist_ok=True)
@@ -195,6 +207,9 @@ class ReportingController(UpstreamController):
             with ExitStack() as stack:
                 stack.enter_context(owned_subprocesses(self.config.batch_workers>1 or self.config.program_timeout_sec is not None))
                 stack.enter_context(optional_preparation(self.config,program_args))
+                if self.config.source_context.native_compatibility:
+                    from phasec.extensions.native_v4 import native_compatibility
+                    compatibility=stack.enter_context(native_compatibility(self.config,program_args))
                 if self.config.program_timeout_sec is not None:
                     stack.enter_context(program_budget(self.config.program_timeout_sec,emit))
                     progress("upstream pipeline")
@@ -214,6 +229,8 @@ class ReportingController(UpstreamController):
                 agent_error=f"{type(exc).__name__}: {exc}",tags=list(tags or [])+(["budget:exhausted"] if isinstance(exc,ProgramBudgetExceeded) else []),
                 total_duration_sec=round(time.monotonic()-started,4),timestamp_utc=datetime.now(timezone.utc).isoformat())
         if directory:
+            if self.config.source_context.native_compatibility:
+                (directory/"native_compatibility.json").write_text(json.dumps(compatibility,indent=2))
             prepared=directory/"phase_b_augmented.c"
             if prepared.exists():
                 try:
@@ -229,7 +246,10 @@ class ReportingController(UpstreamController):
                 selected=(bounded_arguments(Path(source_path).read_text()) if self.config.detector.workload_profile=="bounded" else None)
             if selected is None:
                 selected=infer_program_cli_args(Path(source_path).read_text())
-            (directory/"workload.json").write_text(json.dumps(dict(profile=self.config.detector.workload_profile,program_args=selected),indent=2))
+            workload=dict(profile=self.config.detector.workload_profile,program_args=selected)
+            if compatibility:
+                workload['execution_scenarios']=[event for event in compatibility if event['kind']=='native_input']
+            (directory/"workload.json").write_text(json.dumps(workload,indent=2))
             (directory/"result.json").write_text(result.model_dump_json(indent=2))
             from phasec.experiments.reporting import generate_program_summary_markdown
             report=generate_program_summary_markdown(result)

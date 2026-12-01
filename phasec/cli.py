@@ -275,9 +275,19 @@ def cmd_locate_races(experiment_id,select,config_file):
 def cmd_recover(audit_path, experiment_id, select, repair, checkpoint_from, config_file):
     from phasec.orchestration.recovery import recover_from_audit
     cfg = load_config(config_path=config_file, evaluation_mode="blind_evaluation")
+    import time
+    last_progress = {}
+    def progress(event):
+        pid = event['program_id']
+        now = time.monotonic()
+        if now - last_progress.get(pid, 0) >= 15:
+            click.echo(f"  {pid}: {event['stage']} | {event.get('elapsed_sec', 0):g}s elapsed", err=True)
+            last_progress[pid] = now
     results, errors = recover_from_audit(
-        audit_path, cfg, experiment_id, set(select.split(",")) if select else None, repair,
-        callback=lambda pid, verdict: click.echo(f"{pid}: {verdict}"), checkpoint_from=checkpoint_from)
+        audit_path, cfg, experiment_id,
+        (select.split(",") if cfg.source_context.native_compatibility else set(select.split(","))) if select else None, repair,
+        callback=lambda pid, verdict: click.echo(f"{pid}: {verdict}"), checkpoint_from=checkpoint_from,
+        progress_callback=progress if cfg.source_context.native_compatibility else None)
     click.echo(f"Recovered {sum(r.final_verdict.is_conclusive for r in results)}/{len(results)}; "
                f"checkpoint errors: {len(errors)}")
 

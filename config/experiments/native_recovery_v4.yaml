@@ -1,0 +1,17 @@
+# Opt-in native compatibility. Preserve base inputs; record added CLI cases.
+pipeline_revision: native-recovery-v4
+program_timeout_sec: 7500
+compiler:
+  extra_cflags: ["-g", "-O2", "-fopenmp", "-fopenmp-version=60"]
+detector:
+  execution_timeout_sec: 3600
+source_context:
+  enabled: true
+  compiler_private_scopes: true
+  deterministic_read_repairs: true
+  native_compatibility: true
+  task_barrier_joins: true
+  explore_cli_branches: true
+  intern_shadow_states: true
+  explore_pthread_schedules: true
+  batch_memory_events: true

@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "native_runtime",
+    "path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/.native_v4/6e069b4f0801685d5594de98d99a6a9feb5293dc91b836e755af8ddc68189d1d/libdrace-v4.so",
+    "sha256": "844b5d109750b69b0ea0f92aad6a9e87a1f605637a3ceed5a391ccb8621dcec4"
+  },
+  {
+    "kind": "leaf_transparent",
+    "line": 174,
+    "proof": "Direct atomic increment; no child tasks, callees or evaluated impex expression."
+  },
+  {
+    "kind": "leaf_transparent",
+    "line": 181,
+    "proof": "Direct atomic increment; no child tasks, callees or evaluated impex expression."
+  },
+  {
+    "kind": "leaf_transparent",
+    "line": 188,
+    "proof": "Direct atomic increment; no child tasks, callees or evaluated impex expression."
+  },
+  {
+    "kind": "leaf_transparent",
+    "line": 195,
+    "proof": "Direct atomic increment; no child tasks, callees or evaluated impex expression."
+  },
+  {
+    "kind": "leaf_transparent",
+    "line": 202,
+    "proof": "Direct atomic increment; no child tasks, callees or evaluated impex expression."
+  },
+  {
+    "kind": "build_source",
+    "input_sha256": "7bc09835f0c892b83ee6d1760f8d116ec454c3b1a7e340087d477e80c951c7ef",
+    "compiled_sha256": "6c3848adcef90f7d4e57654605d04aede9edfb363df1fba60acf67be12c40242"
+  },
+  {
+    "kind": "native_input",
+    "program_args": [],
+    "additional_input": false
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "profile": "standard",
+  "program_args": [
+    "-s",
+    "small",
+    "-l",
+    "100",
+    "-t",
+    "4"
+  ],
+  "execution_scenarios": [
+    {
+      "kind": "native_input",
+      "program_args": [
+        "-s",
+        "small",
+        "-l",
+        "100",
+        "-t",
+        "4"
+      ],
+      "additional_input": false
+    },
+    {
+      "kind": "native_input",
+      "program_args": [
+        "-m",
+        "event",
+        "-s",
+        "small",
+        "-l",
+        "4000",
+        "-t",
+        "4"
+      ],
+      "additional_input": true
+    }
+  ]
+}

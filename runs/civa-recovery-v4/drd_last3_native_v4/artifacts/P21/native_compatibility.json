@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "native_runtime",
+    "path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/.native_v4/6e069b4f0801685d5594de98d99a6a9feb5293dc91b836e755af8ddc68189d1d/libdrace-v4.so",
+    "sha256": "844b5d109750b69b0ea0f92aad6a9e87a1f605637a3ceed5a391ccb8621dcec4"
+  },
+  {
+    "kind": "batched_memory_events",
+    "line": 696,
+    "events": 2,
+    "proof": "Standalone non-atomic calls; only independent pure scalar arithmetic between events; unchanged addresses, event order and source lines."
+  },
+  {
+    "kind": "build_source",
+    "input_sha256": "9f9b3db9537ed8fc31eca92f8fe26e756666817b5378b8ae81234edb096c8793",
+    "compiled_sha256": "94ce50137d30d0d90217983aca6f43d1d27b547734f516dcf449b3b319b7c8a3"
+  },
+  {
+    "kind": "native_input",
+    "program_args": [
+      "-s",
+      "small",
+      "-l",
+      "100",
+      "-t",
+      "4"
+    ],
+    "additional_input": false
+  },
+  {
+    "kind": "native_input",
+    "program_args": [
+      "-m",
+      "event",
+      "-s",
+      "small",
+      "-l",
+      "4000",
+      "-t",
+      "4"
+    ],
+    "additional_input": true
+  }
+]

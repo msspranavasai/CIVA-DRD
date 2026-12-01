@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "native_runtime",
+    "path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/.native_v4/6e069b4f0801685d5594de98d99a6a9feb5293dc91b836e755af8ddc68189d1d/libdrace-v4.so",
+    "sha256": "844b5d109750b69b0ea0f92aad6a9e87a1f605637a3ceed5a391ccb8621dcec4"
+  },
+  {
+    "kind": "build_source",
+    "input_sha256": "8eea963f4c485246ad4a43db127f43d6fdf5d834f4839da6ee7fd1e4376906dc",
+    "compiled_sha256": "8eea963f4c485246ad4a43db127f43d6fdf5d834f4839da6ee7fd1e4376906dc"
+  },
+  {
+    "kind": "darwin_aio_signal",
+    "header": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/compat/aio_signal_darwin.h",
+    "proof": "Single AIO submission from main; restore completion metadata ignored by XNU."
+  },
+  {
+    "kind": "native_input",
+    "program_args": [],
+    "additional_input": false
+  }
+]

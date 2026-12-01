@@ -1,0 +1,30 @@
+{
+  "programs": [
+    {
+      "program_id": "P21",
+      "verdict": "RACE",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P21.c",
+      "races": [
+        {
+          "phase_id": 1,
+          "line1": 695,
+          "line2": 695,
+          "raw_message": "datarace detected at parallel region: 1 (line 695 and line 695)",
+          "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P21.c",
+          "original_line1": 805,
+          "original_line2": 805,
+          "original_lines1": [
+            805
+          ],
+          "original_lines2": [
+            805
+          ],
+          "source_snippet1": "805:     verification += max_idx + 1;",
+          "source_snippet2": "805:     verification += max_idx + 1;",
+          "location_status": "mapped_original"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,9 @@
+{
+  "program_id": "P138",
+  "status": "deferred_by_user",
+  "reason": "Exclude P138 for now; stop the current full-size trial.",
+  "timestamp_utc": "2026-12-01T16:40:04.311496+00:00",
+  "final_verdict": null,
+  "excluded_from_recovery_totals": true,
+  "original_fft_points": 33554432
+}

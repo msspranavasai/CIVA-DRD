@@ -337,6 +337,12 @@ class SourceContextConfig(BaseModel):
     enabled: bool = False
     compiler_private_scopes: bool = False
     deterministic_read_repairs: bool = False
+    native_compatibility: bool = False
+    task_barrier_joins: bool = False
+    explore_cli_branches: bool = False
+    intern_shadow_states: bool = False
+    explore_pthread_schedules: bool = False
+    batch_memory_events: bool = False
     context_llm_budget_sec: float = Field(default=90.0, gt=0, allow_inf_nan=False)
     # Character budgets are conservative, tokenizer-independent bounds.
     inline_max_chars: int = Field(default=24000, ge=1000)

@@ -96,8 +96,11 @@ def _private_only_coverage_findings(review, context, scope_corrected):
 
 
 def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
-                       select=None, repair=False, callback=None, checkpoint_from=()):
+                       select=None, repair=False, callback=None, checkpoint_from=(), progress_callback=None):
     audit = json.loads(Path(audit_path).read_text())
+    if config.source_context.task_barrier_joins:
+        from phasec.extensions.native_v4 import native_runtime_config
+        config = native_runtime_config(config)
     storage = ExperimentStorageManager(experiment_id, config)
     if storage.results_jsonl_path.exists():
         raise ValueError("Recovery needs a new experiment ID to preserve prior results.")
@@ -107,6 +110,9 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
             and (not select or r["program_id"] in select)]
     if select and set(select) - {r["program_id"] for r in rows}:
         raise ValueError("Selection contains IDs absent from the inconclusive blind audit results.")
+    if isinstance(select,(list,tuple)):
+        order = {pid:i for i,pid in enumerate(select)}
+        rows.sort(key=lambda row:order[row['program_id']])
     results, recovery_notes = [], []
     for row in rows:
         pid = row["program_id"]
@@ -147,6 +153,11 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                     candidate = read(pid, f"attempt_{attempt}_instrumented.c")
                 except (KeyError, FileNotFoundError):
                     continue
+                if config.source_context.native_compatibility:
+                    from phasec.extensions.aio_events import aio_request_events
+                    candidate, context, aio_notes = aio_request_events(phase_b, candidate, context, config)
+                    if aio_notes:
+                        changes.append('Added a compiler-proven AIO completion-value memory event.')
                 review = saved_attempts.get(attempt, {}).get("review_report") or {}
                 if checkpoint_from and (
                         "approved" not in review
@@ -222,7 +233,7 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
             result = controller.run_program(phase_path, program_id=pid, experiment_id=experiment_id,
                                             ground_truth=gt, artifacts_dir=storage.artifacts_dir,
                                             tags=["recovery:replay", f"previous:{row['verdict']}"],
-                                            attempt_callback=record_replay_attempt)
+                                            attempt_callback=record_replay_attempt, progress_callback=progress_callback)
             result.source_path = row["source_path"]
             localize_program_result(result,original,phase_b,row["source_path"],
                                     map_output=result_directory/"source_map.json")

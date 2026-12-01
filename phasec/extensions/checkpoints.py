@@ -1,6 +1,7 @@
 """Opt-in, compile-aware reuse of explicitly supplied historical checkpoints."""
 import json
 import tempfile
+from contextlib import nullcontext
 from pathlib import Path
 
 from phasec.extensions.preservation import _only_instrumentation_added
@@ -13,7 +14,12 @@ from phasec.validation import run_pre_compile_validation
 
 def compile_error(source, config, source_path):
     """Use the existing compiler, flags, timeout and linker without executing code."""
-    with tempfile.TemporaryDirectory(prefix="civa_checkpoint_") as tmp:
+    compatibility = nullcontext()
+    if config.source_context.native_compatibility:
+        from phasec.extensions.native_v4 import lower_leaf_transparent, native_compatibility
+        source, _ = lower_leaf_transparent(source)
+        compatibility = native_compatibility(config)
+    with tempfile.TemporaryDirectory(prefix="civa_checkpoint_") as tmp, compatibility:
         result = compile_instrumented_source(source, Path(tmp) / "program", config,
                                             source_file_path=Path(tmp) / ("source" + Path(source_path).suffix),
                                             extra_include_dirs=[str(Path(source_path).parent)])

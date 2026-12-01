@@ -1,0 +1,11 @@
+{
+  "profile": "standard",
+  "program_args": [],
+  "execution_scenarios": [
+    {
+      "kind": "native_input",
+      "program_args": [],
+      "additional_input": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+OUT: Executing work(1)
+OUT: Executing work(2)
+OUT: I/O completion signal received.
+
+OUT: Executing work(1)
+OUT: Executing work(2)
+OUT: I/O completion signal received.
+
+--- STDERR ---
+
