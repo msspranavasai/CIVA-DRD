@@ -1,0 +1,11 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 0 (line 125 and line 125)
+--- STDOUT ---
+datarace detected at parallel region: 0 (line 125 and line 125)
+
+--- STDERR ---
+Grainsize 1
+

@@ -1,0 +1,45 @@
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+int helper_nondet_int(void) { return 0; }
+extern int helper_nondet_int();
+
+#include <pthread.h>
+#include <stdio.h>
+
+int glob;
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+
+void *t_fun(void *arg) { //phase id:1
+  pthread_mutex_lock(&m); //phase id:1
+  glob++; //phase id:1
+  pthread_mutex_unlock(&m); //phase id:1
+  return NULL; //phase id:1
+} //phase id:1
+
+int main() { //phase id:0
+  int i = helper_nondet_int(); //phase id:0
+  pthread_t id; //phase id:0
+  pthread_create(&id, NULL, t_fun, NULL); //phase id:1
+
+  printf("Do the work? "); //phase id:1
+  if (i) { //phase id:1
+    pthread_mutex_lock(&m); //phase id:1
+  } //phase id:1
+  printf("Now we do the work..\n"); //phase id:1
+  i++; //phase id:1
+  if (i - 1) { //phase id:1
+    glob++; //phase id:1
+  } //phase id:1
+  printf("Work is completed..."); //phase id:1
+  i--; //phase id:1
+  if (i) { //phase id:1
+    pthread_mutex_unlock(&m); //phase id:1
+  } //phase id:1
+
+  pthread_join(id, NULL); //phase id:1
+  return 0; //phase id:2
+} //phase id:2

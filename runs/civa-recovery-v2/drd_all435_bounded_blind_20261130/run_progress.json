@@ -1,0 +1,18 @@
+{
+  "experiment_id": "drd_all435_bounded_blind_20261130",
+  "status": "interrupted",
+  "total_selected": 435,
+  "completed_selected": 61,
+  "recorded_programs": 61,
+  "current_program_id": null,
+  "workers": 4,
+  "active_program_ids": [],
+  "verdict_counts": {
+    "AGENT_ERROR": 2,
+    "COMPILE_ERROR": 5,
+    "NO_RACE": 19,
+    "RACE": 26,
+    "TIMEOUT": 4,
+    "VALIDATION_ERROR": 5
+  }
+}

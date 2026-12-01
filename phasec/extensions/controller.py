@@ -44,9 +44,14 @@ def _large(config, *sources):
 class ContextAdapter(ProgramContextAgent):
     def analyze(self,source,program_id="program"):
         if not _large(self.config,source):
-            return super().analyze(source,program_id)
-        from phasec.extensions.agents.context_agent import ProgramContextAgent as Windowed
-        return Windowed(self.config,self.llm_responder).analyze(source,program_id)
+            report=super().analyze(source,program_id)
+        else:
+            from phasec.extensions.agents.context_agent import ProgramContextAgent as Windowed
+            report=Windowed(self.config,self.llm_responder).analyze(source,program_id)
+        if self.config.source_context.compiler_private_scopes:
+            from phasec.extensions.compiler_evidence import refine_firstprivate_context
+            report=refine_firstprivate_context(source,report,self.config)
+        return report
 
 
 class InstrumentationAdapter(InstrumentationAgent):
@@ -71,6 +76,16 @@ class ReviewAdapter(InstrumentationReviewAgent):
 
 class RepairAdapter(RepairAgent):
     def repair(self,original_phase_b_source,failed_instrumented_source,context_report,trigger_reason,diagnostics):
+        if (self.config.source_context.deterministic_read_repairs
+                and trigger_reason.value=="validation_error"):
+            from phasec.extensions.read_repairs import repair_scalar_reads
+            from phasec.models.schemas import RepairOutput
+            repaired=repair_scalar_reads(original_phase_b_source,failed_instrumented_source,
+                                         context_report,diagnostics,self.config)
+            if repaired is not None:
+                return RepairOutput(repaired_source=repaired,trigger_reason=trigger_reason,
+                    root_cause_diagnosis="Review-requested scalar reads verified against Clang bindings and original source coordinates.",
+                    changes_made=["Inserted proven drace_read events; original program tokens unchanged."])
         if not _large(self.config,original_phase_b_source,failed_instrumented_source):
             return super().repair(original_phase_b_source,failed_instrumented_source,context_report,trigger_reason,diagnostics)
         from phasec.extensions.agents.repair_agent import RepairAgent as Windowed

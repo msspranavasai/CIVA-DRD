@@ -1,0 +1,12 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+sum1 = 9900, sum2 = 147015000
+
+sum1 = 9900, sum2 = 147015000
+
+--- STDERR ---
+

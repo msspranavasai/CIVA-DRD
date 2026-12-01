@@ -1,0 +1,53 @@
+COMMAND: /opt/homebrew/opt/llvm/bin/clang -g -O0 -fopenmp -Wno-return-type -Wno-int-conversion -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-implicit-int -Wno-deprecated-declarations -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so -L/opt/homebrew/opt/llvm/lib -Wl,-rpath,/opt/homebrew/opt/llvm/lib -Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build -lpthread -lm -o /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.out
+RETURN_CODE: 0
+SUCCEEDED: True
+DURATION_SEC: 0.2342
+--- STDOUT ---
+
+--- STDERR ---
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:878:22: warning: & has lower precedence than ==; == will be evaluated first [-Wparentheses]
+  878 |       if ((idx >> j) & 0x1 == 1) {
+      |                      ^~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:878:22: note: place parentheses around the '==' expression to silence this warning
+  878 |       if ((idx >> j) & 0x1 == 1) {
+      |                      ^         
+      |                        (       )
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:878:22: note: place parentheses around the & expression to evaluate it first
+  878 |       if ((idx >> j) & 0x1 == 1) {
+      |                      ^
+      |           (               )
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:937:29: warning: format specifies type 'char *' but the argument has type 'const char *' [-Wformat]
+  937 |           sscanf(pos, "%s", par->filename);
+      |                        ~~   ^~~~~~~~~~~~~
+      |                        %s
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:1360:17: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 1360 |     if (retCode = WriteViewToDiskCS(avp, avp->tree->root.left, &ordern)) {
+      |         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:1360:17: note: place parentheses around the assignment to silence this warning
+ 1360 |     if (retCode = WriteViewToDiskCS(avp, avp->tree->root.left, &ordern)) {
+      |                 ^                                                      
+      |         (                                                              )
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:1360:17: note: use '==' to turn this assignment into an equality comparison
+ 1360 |     if (retCode = WriteViewToDiskCS(avp, avp->tree->root.left, &ordern)) {
+      |                 ^
+      |                 ==
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:1968:27: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+ 1968 |   fprintf(adccntlp->logf, msg);
+      |                           ^~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:1968:27: note: treat the string as an argument to avoid this
+ 1968 |   fprintf(adccntlp->logf, msg);
+      |                           ^
+      |                           "%s", 
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:2018:17: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 2018 |     if (retCode = ComputeMemoryFittedView(adccntlp)) {
+      |         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:2018:17: note: place parentheses around the assignment to silence this warning
+ 2018 |     if (retCode = ComputeMemoryFittedView(adccntlp)) {
+      |                 ^                                  
+      |         (                                          )
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:2018:17: note: use '==' to turn this assignment into an equality comparison
+ 2018 |     if (retCode = ComputeMemoryFittedView(adccntlp)) {
+      |                 ^
+      |                 ==
+5 warnings generated.
+

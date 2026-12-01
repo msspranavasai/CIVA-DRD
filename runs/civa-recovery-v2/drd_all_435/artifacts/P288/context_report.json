@@ -1,0 +1,81 @@
+{
+  "program_id": "P288",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h",
+    "math.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 178,
+      "end_line": 184,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_default_firstprivate_task",
+      "clauses": [
+        "default(firstprivate)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "errors"
+  ],
+  "private_variables": [
+    "test_num",
+    "test_arr",
+    "sum",
+    "new_sum",
+    "wrong_sum",
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "test_num",
+      "expression": "test_num",
+      "access_type": "read",
+      "line_number": 180,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "test_num",
+      "expression": "test_num",
+      "access_type": "write",
+      "line_number": 180,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "test_arr",
+      "expression": "test_arr[i]",
+      "access_type": "write",
+      "line_number": 182,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "The task on line 178 uses default(firstprivate), so test_num and test_arr are privatized (firstprivate) inside the task and are not shared across threads."
+  ]
+}

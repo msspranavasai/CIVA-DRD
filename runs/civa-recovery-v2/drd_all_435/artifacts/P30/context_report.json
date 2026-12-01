@@ -1,0 +1,139 @@
+{
+  "program_id": "P30",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "assert.h",
+    "fstream",
+    "iostream",
+    "limits.h",
+    "math.h",
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "hooks.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 374,
+      "end_line": 386,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "pgain",
+      "clauses": [
+        "reduction(+ : cost_of_opening_x)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 435,
+      "end_line": 443,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "pgain",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_barrier",
+    "pthread_barrier_wait",
+    "pthread_mutex_lock",
+    "pthread_cond_wait",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "switch_membership",
+    "is_center",
+    "center_table",
+    "block",
+    "nproc",
+    "c",
+    "d",
+    "ompthreads",
+    "work_mem",
+    "gl_lower",
+    "lower_contrib",
+    "k1",
+    "k2",
+    "x"
+  ],
+  "private_variables": [
+    "i",
+    "x_cost",
+    "current_cost",
+    "assign",
+    "close_center",
+    "cost_of_opening_x"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "k1",
+      "expression": "k1",
+      "access_type": "read",
+      "line_number": 375,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "pgain"
+    },
+    {
+      "variable": "k2",
+      "expression": "k2",
+      "access_type": "read",
+      "line_number": 375,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "pgain"
+    },
+    {
+      "variable": "k1",
+      "expression": "k1",
+      "access_type": "read",
+      "line_number": 436,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "pgain"
+    },
+    {
+      "variable": "k2",
+      "expression": "k2",
+      "access_type": "read",
+      "line_number": 436,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "pgain"
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 441,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "pgain"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp (ENABLE_THREADS is not defined, nproc is set to 1, and omp_set_num_threads(ompthreads) enables OpenMP parallelism in pgain).",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1."
+  ]
+}

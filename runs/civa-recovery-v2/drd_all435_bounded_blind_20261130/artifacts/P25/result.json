@@ -1,0 +1,434 @@
+{
+  "experiment_id": "drd_all435_bounded_blind_20261130",
+  "program_id": "P25",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P25.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.1-windowed",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P25/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P25/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P25/attempt_3_instrumented.c",
+  "first_attempt_verdict": "VALIDATION_ERROR",
+  "final_verdict": "VALIDATION_ERROR",
+  "total_attempts": 3,
+  "repair_attempts_used": 2,
+  "compile_succeeded": false,
+  "validation_passed": false,
+  "runtime_succeeded": false,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "PolyBench"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "VALIDATION_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "VALIDATION_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all435_bounded_blind_20261130",
+      "program_id": "P25",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "866ea049155d695f",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P25/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "incomplete": false,
+        "used_fallback": false,
+        "agent_error": null,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "These shared accesses have no `drace_*` call for that location and line: &(polybench_papi_eventlist[k]) (write, line 444), &polybench_papi_eventset (write, line 436), &polybench_papi_eventset (write, line 462), _polybench_papi_eventlist[k] (read, line 441), _polybench_papi_eventlist[k] (read, line 443), p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r (write, line 276), r (write, line 278), r (write, line 282), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+          },
+          {
+            "severity": "warning",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "Secondary shared variable candidates ['cs', 'np', 'nq', 'nr', 'val'] were not instrumented."
+          }
+        ],
+        "summary": "Found 1 validation error(s): These shared accesses have no `drace_*` call for that location and line: &(polybench_papi_eventlist[k]) (write, line 444), &polybench_papi_eventset (write, line 436), &polybench_papi_eventset (write, line 462), _polybench_papi_eventlist[k] (read, line 441), _polybench_papi_eventlist[k] (read, line 443), p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r (write, line 276), r (write, line 278), r (write, line 282), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions.",
+        "suggested_fixes": [
+          "These shared accesses have no `drace_*` call for that location and line: &(polybench_papi_eventlist[k]) (write, line 444), &polybench_papi_eventset (write, line 436), &polybench_papi_eventset (write, line 462), _polybench_papi_eventlist[k] (read, line 441), _polybench_papi_eventlist[k] (read, line 443), p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r (write, line 276), r (write, line 278), r (write, line 282), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 69,
+              "memory_event_calls": 69
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 7,
+                "master": 1,
+                "barrier": 6
+              },
+              "instrumented_pragmas": {
+                "parallel": 7,
+                "master": 1,
+                "barrier": 6
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "These shared accesses have no `drace_*` call for that location and line: &(polybench_papi_eventlist[k]) (write, line 444), &polybench_papi_eventset (write, line 436), &polybench_papi_eventset (write, line 462), _polybench_papi_eventlist[k] (read, line 441), _polybench_papi_eventlist[k] (read, line 443), p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r (write, line 276), r (write, line 278), r (write, line 282), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+            ],
+            "warnings": [
+              "Secondary shared variable candidates ['cs', 'np', 'nq', 'nr', 'val'] were not instrumented."
+            ],
+            "metadata": {
+              "candidate_access_count": 82,
+              "inserted_memory_calls_count": 69
+            }
+          }
+        },
+        "all_errors": [
+          "These shared accesses have no `drace_*` call for that location and line: &(polybench_papi_eventlist[k]) (write, line 444), &polybench_papi_eventset (write, line 436), &polybench_papi_eventset (write, line 462), _polybench_papi_eventlist[k] (read, line 441), _polybench_papi_eventlist[k] (read, line 443), p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r (write, line 276), r (write, line 278), r (write, line 282), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+        ],
+        "all_warnings": [
+          "Secondary shared variable candidates ['cs', 'np', 'nq', 'nr', 'val'] were not instrumented."
+        ]
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0712
+    },
+    {
+      "experiment_id": "drd_all435_bounded_blind_20261130",
+      "program_id": "P25",
+      "attempt_number": 2,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "11debc5059686f14",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P25/attempt_2_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "incomplete": false,
+        "used_fallback": false,
+        "agent_error": null,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+          },
+          {
+            "severity": "warning",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "Secondary shared variable candidates ['cs', 'np', 'nq', 'nr', 'val'] were not instrumented."
+          }
+        ],
+        "summary": "Found 1 validation error(s): These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions.",
+        "suggested_fixes": [
+          "These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 82,
+              "memory_event_calls": 82
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 7,
+                "master": 1,
+                "barrier": 6
+              },
+              "instrumented_pragmas": {
+                "parallel": 7,
+                "master": 1,
+                "barrier": 6
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+            ],
+            "warnings": [
+              "Secondary shared variable candidates ['cs', 'np', 'nq', 'nr', 'val'] were not instrumented."
+            ],
+            "metadata": {
+              "candidate_access_count": 82,
+              "inserted_memory_calls_count": 82
+            }
+          }
+        },
+        "all_errors": [
+          "These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+        ],
+        "all_warnings": [
+          "Secondary shared variable candidates ['cs', 'np', 'nq', 'nr', 'val'] were not instrumented."
+        ]
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.075
+    },
+    {
+      "experiment_id": "drd_all435_bounded_blind_20261130",
+      "program_id": "P25",
+      "attempt_number": 3,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "ae38b73e9f5e44ed",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P25/attempt_3_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "incomplete": false,
+        "used_fallback": false,
+        "agent_error": null,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "semantic_preservation",
+            "line_number": null,
+            "message": "Original program statements were deleted or mutated during instrumentation: ['for (r = 0; r < _PB_NR; r++) {', 'for (q = 0; q < _PB_NQ; q++) {', 'for (p = 0; p < _PB_NP; p++) {', 'for (s = 0; s < _PB_NP; s++) {', 'for (p = 0; p < _PB_NR; p++) {']"
+          },
+          {
+            "severity": "error",
+            "category": "semantic_preservation",
+            "line_number": null,
+            "message": "Instrumentation changed, reordered, or added program tokens beyond drace calls, the header, and body braces."
+          },
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+          },
+          {
+            "severity": "warning",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "Secondary shared variable candidates ['cs', 'np', 'nq', 'nr', 'val'] were not instrumented."
+          }
+        ],
+        "summary": "Found 3 validation error(s): Original program statements were deleted or mutated during instrumentation: ['for (r = 0; r < _PB_NR; r++) {', 'for (q = 0; q < _PB_NQ; q++) {', 'for (p = 0; p < _PB_NP; p++) {', 'for (s = 0; s < _PB_NP; s++) {', 'for (p = 0; p < _PB_NR; p++) {']; Instrumentation changed, reordered, or added program tokens beyond drace calls, the header, and body braces.; These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions.",
+        "suggested_fixes": [
+          "Original program statements were deleted or mutated during instrumentation: ['for (r = 0; r < _PB_NR; r++) {', 'for (q = 0; q < _PB_NQ; q++) {', 'for (p = 0; p < _PB_NP; p++) {', 'for (s = 0; s < _PB_NP; s++) {', 'for (p = 0; p < _PB_NR; p++) {']",
+          "Instrumentation changed, reordered, or added program tokens beyond drace calls, the header, and body braces.",
+          "These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 82,
+              "memory_event_calls": 82
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": false,
+            "errors": [
+              "Original program statements were deleted or mutated during instrumentation: ['for (r = 0; r < _PB_NR; r++) {', 'for (q = 0; q < _PB_NQ; q++) {', 'for (p = 0; p < _PB_NP; p++) {', 'for (s = 0; s < _PB_NP; s++) {', 'for (p = 0; p < _PB_NR; p++) {']",
+              "Instrumentation changed, reordered, or added program tokens beyond drace calls, the header, and body braces."
+            ],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 7,
+                "master": 1,
+                "barrier": 6
+              },
+              "instrumented_pragmas": {
+                "parallel": 7,
+                "master": 1,
+                "barrier": 6
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+            ],
+            "warnings": [
+              "Secondary shared variable candidates ['cs', 'np', 'nq', 'nr', 'val'] were not instrumented."
+            ],
+            "metadata": {
+              "candidate_access_count": 82,
+              "inserted_memory_calls_count": 82
+            }
+          }
+        },
+        "all_errors": [
+          "Original program statements were deleted or mutated during instrumentation: ['for (r = 0; r < _PB_NR; r++) {', 'for (q = 0; q < _PB_NQ; q++) {', 'for (p = 0; p < _PB_NP; p++) {', 'for (s = 0; s < _PB_NP; s++) {', 'for (p = 0; p < _PB_NR; p++) {']",
+          "Instrumentation changed, reordered, or added program tokens beyond drace calls, the header, and body braces.",
+          "These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+        ],
+        "all_warnings": [
+          "Secondary shared variable candidates ['cs', 'np', 'nq', 'nr', 'val'] were not instrumented."
+        ]
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0695
+    }
+  ],
+  "total_duration_sec": 214.9676,
+  "timestamp_utc": "2026-11-30T17:15:07.155193+00:00",
+  "tags": [
+    "openmp",
+    "race",
+    "PolyBench",
+    "c",
+    "workload:bounded",
+    "phase_a:EMPTY_TRACE"
+  ],
+  "agent_error": null
+}

@@ -1,0 +1,6 @@
+{
+  "program_id": "P19",
+  "stage": "budget_exhausted",
+  "elapsed_sec": 300.0,
+  "diagnostic": "ProgramBudgetExceeded: Program exceeded its 300s total budget during instrumentation."
+}

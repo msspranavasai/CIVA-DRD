@@ -1,0 +1,959 @@
+{
+  "program_id": "P13",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "omp.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "line_to_phase_map": {
+    "122": 0,
+    "123": 0,
+    "125": 1,
+    "126": 1,
+    "127": 1,
+    "128": 1,
+    "129": 1,
+    "130": 1,
+    "131": 1,
+    "138": 2,
+    "140": 2,
+    "141": 2,
+    "142": 2,
+    "143": 2,
+    "144": 2,
+    "149": 3,
+    "150": 3,
+    "151": 3,
+    "152": 3,
+    "153": 3,
+    "155": 4,
+    "156": 4,
+    "157": 4,
+    "158": 4,
+    "159": 4,
+    "160": 4,
+    "161": 4,
+    "162": 4
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 121,
+      "end_line": 131,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_threadprivate",
+      "clauses": [
+        "private(i)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 137,
+      "end_line": 144,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "test_omp_threadprivate",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 148,
+      "end_line": 153,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "test_omp_threadprivate",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 154,
+      "end_line": 162,
+      "phase_ids": [
+        4
+      ],
+      "function_name": "test_omp_threadprivate",
+      "clauses": [
+        "reduction(+ : num_failed)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_for",
+    "omp_master"
+  ],
+  "shared_variables": [
+    "sum",
+    "known_sum",
+    "iter",
+    "data",
+    "size",
+    "num_failed",
+    "my_random"
+  ],
+  "private_variables": [
+    "sum0",
+    "myvalue",
+    "i",
+    "rank"
+  ],
+  "line_private_variables": {
+    "1": [
+      "myvalue",
+      "sum0"
+    ],
+    "2": [
+      "myvalue",
+      "sum0"
+    ],
+    "3": [
+      "myvalue",
+      "sum0"
+    ],
+    "4": [
+      "myvalue",
+      "sum0"
+    ],
+    "5": [
+      "myvalue",
+      "sum0"
+    ],
+    "6": [
+      "myvalue",
+      "sum0"
+    ],
+    "7": [
+      "myvalue",
+      "sum0"
+    ],
+    "8": [
+      "myvalue",
+      "sum0"
+    ],
+    "9": [
+      "myvalue",
+      "sum0"
+    ],
+    "10": [
+      "myvalue",
+      "sum0"
+    ],
+    "11": [
+      "myvalue",
+      "sum0"
+    ],
+    "12": [
+      "myvalue",
+      "sum0"
+    ],
+    "13": [
+      "myvalue",
+      "sum0"
+    ],
+    "14": [
+      "myvalue",
+      "sum0"
+    ],
+    "15": [
+      "myvalue",
+      "sum0"
+    ],
+    "16": [
+      "myvalue",
+      "sum0"
+    ],
+    "17": [
+      "myvalue",
+      "sum0"
+    ],
+    "18": [
+      "myvalue",
+      "sum0"
+    ],
+    "19": [
+      "myvalue",
+      "sum0"
+    ],
+    "20": [
+      "myvalue",
+      "sum0"
+    ],
+    "21": [
+      "myvalue",
+      "sum0"
+    ],
+    "22": [
+      "myvalue",
+      "sum0"
+    ],
+    "23": [
+      "myvalue",
+      "sum0"
+    ],
+    "24": [
+      "myvalue",
+      "sum0"
+    ],
+    "25": [
+      "myvalue",
+      "sum0"
+    ],
+    "26": [
+      "myvalue",
+      "sum0"
+    ],
+    "27": [
+      "myvalue",
+      "sum0"
+    ],
+    "28": [
+      "myvalue",
+      "sum0"
+    ],
+    "29": [
+      "myvalue",
+      "sum0"
+    ],
+    "30": [
+      "myvalue",
+      "sum0"
+    ],
+    "31": [
+      "myvalue",
+      "sum0"
+    ],
+    "32": [
+      "myvalue",
+      "sum0"
+    ],
+    "33": [
+      "myvalue",
+      "sum0"
+    ],
+    "34": [
+      "myvalue",
+      "sum0"
+    ],
+    "35": [
+      "myvalue",
+      "sum0"
+    ],
+    "36": [
+      "myvalue",
+      "sum0"
+    ],
+    "37": [
+      "myvalue",
+      "sum0"
+    ],
+    "38": [
+      "myvalue",
+      "sum0"
+    ],
+    "39": [
+      "myvalue",
+      "sum0"
+    ],
+    "40": [
+      "myvalue",
+      "sum0"
+    ],
+    "41": [
+      "myvalue",
+      "sum0"
+    ],
+    "42": [
+      "myvalue",
+      "sum0"
+    ],
+    "43": [
+      "myvalue",
+      "sum0"
+    ],
+    "44": [
+      "myvalue",
+      "sum0"
+    ],
+    "45": [
+      "myvalue",
+      "sum0"
+    ],
+    "46": [
+      "myvalue",
+      "sum0"
+    ],
+    "47": [
+      "myvalue",
+      "sum0"
+    ],
+    "48": [
+      "myvalue",
+      "sum0"
+    ],
+    "49": [
+      "myvalue",
+      "sum0"
+    ],
+    "50": [
+      "myvalue",
+      "sum0"
+    ],
+    "51": [
+      "myvalue",
+      "sum0"
+    ],
+    "52": [
+      "myvalue",
+      "sum0"
+    ],
+    "53": [
+      "myvalue",
+      "sum0"
+    ],
+    "54": [
+      "myvalue",
+      "sum0"
+    ],
+    "55": [
+      "myvalue",
+      "sum0"
+    ],
+    "56": [
+      "myvalue",
+      "sum0"
+    ],
+    "57": [
+      "myvalue",
+      "sum0"
+    ],
+    "58": [
+      "myvalue",
+      "sum0"
+    ],
+    "59": [
+      "myvalue",
+      "sum0"
+    ],
+    "60": [
+      "myvalue",
+      "sum0"
+    ],
+    "61": [
+      "myvalue",
+      "sum0"
+    ],
+    "62": [
+      "myvalue",
+      "sum0"
+    ],
+    "63": [
+      "myvalue",
+      "sum0"
+    ],
+    "64": [
+      "myvalue",
+      "sum0"
+    ],
+    "65": [
+      "myvalue",
+      "sum0"
+    ],
+    "66": [
+      "myvalue",
+      "sum0"
+    ],
+    "67": [
+      "myvalue",
+      "sum0"
+    ],
+    "68": [
+      "myvalue",
+      "sum0"
+    ],
+    "69": [
+      "myvalue",
+      "sum0"
+    ],
+    "70": [
+      "myvalue",
+      "sum0"
+    ],
+    "71": [
+      "myvalue",
+      "sum0"
+    ],
+    "72": [
+      "myvalue",
+      "sum0"
+    ],
+    "73": [
+      "myvalue",
+      "sum0"
+    ],
+    "74": [
+      "myvalue",
+      "sum0"
+    ],
+    "75": [
+      "myvalue",
+      "sum0"
+    ],
+    "76": [
+      "myvalue",
+      "sum0"
+    ],
+    "77": [
+      "myvalue",
+      "sum0"
+    ],
+    "78": [
+      "myvalue",
+      "sum0"
+    ],
+    "79": [
+      "myvalue",
+      "sum0"
+    ],
+    "80": [
+      "myvalue",
+      "sum0"
+    ],
+    "81": [
+      "myvalue",
+      "sum0"
+    ],
+    "82": [
+      "myvalue",
+      "sum0"
+    ],
+    "83": [
+      "myvalue",
+      "sum0"
+    ],
+    "84": [
+      "myvalue",
+      "sum0"
+    ],
+    "85": [
+      "myvalue",
+      "sum0"
+    ],
+    "86": [
+      "myvalue",
+      "sum0"
+    ],
+    "87": [
+      "myvalue",
+      "sum0"
+    ],
+    "88": [
+      "myvalue",
+      "sum0"
+    ],
+    "89": [
+      "myvalue",
+      "sum0"
+    ],
+    "90": [
+      "myvalue",
+      "sum0"
+    ],
+    "91": [
+      "myvalue",
+      "sum0"
+    ],
+    "92": [
+      "myvalue",
+      "sum0"
+    ],
+    "93": [
+      "myvalue",
+      "sum0"
+    ],
+    "94": [
+      "myvalue",
+      "sum0"
+    ],
+    "95": [
+      "myvalue",
+      "sum0"
+    ],
+    "96": [
+      "myvalue",
+      "sum0"
+    ],
+    "97": [
+      "myvalue",
+      "sum0"
+    ],
+    "98": [
+      "myvalue",
+      "sum0"
+    ],
+    "99": [
+      "myvalue",
+      "sum0"
+    ],
+    "100": [
+      "myvalue",
+      "sum0"
+    ],
+    "101": [
+      "myvalue",
+      "sum0"
+    ],
+    "102": [
+      "myvalue",
+      "sum0"
+    ],
+    "103": [
+      "myvalue",
+      "sum0"
+    ],
+    "104": [
+      "myvalue",
+      "sum0"
+    ],
+    "105": [
+      "myvalue",
+      "sum0"
+    ],
+    "106": [
+      "myvalue",
+      "sum0"
+    ],
+    "107": [
+      "myvalue",
+      "sum0"
+    ],
+    "108": [
+      "myvalue",
+      "sum0"
+    ],
+    "109": [
+      "myvalue",
+      "sum0"
+    ],
+    "110": [
+      "myvalue",
+      "sum0"
+    ],
+    "111": [
+      "myvalue",
+      "sum0"
+    ],
+    "112": [
+      "myvalue",
+      "sum0"
+    ],
+    "113": [
+      "myvalue",
+      "sum0"
+    ],
+    "114": [
+      "myvalue",
+      "sum0"
+    ],
+    "115": [
+      "myvalue",
+      "sum0"
+    ],
+    "116": [
+      "myvalue",
+      "sum0"
+    ],
+    "117": [
+      "myvalue",
+      "sum0"
+    ],
+    "118": [
+      "myvalue",
+      "sum0"
+    ],
+    "119": [
+      "myvalue",
+      "sum0"
+    ],
+    "120": [
+      "myvalue",
+      "sum0"
+    ],
+    "121": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "122": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "123": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "124": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "125": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "126": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "127": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "128": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "129": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "130": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "131": [
+      "i",
+      "myvalue",
+      "sum0"
+    ],
+    "132": [
+      "myvalue",
+      "sum0"
+    ],
+    "133": [
+      "myvalue",
+      "sum0"
+    ],
+    "134": [
+      "myvalue",
+      "sum0"
+    ],
+    "135": [
+      "myvalue",
+      "sum0"
+    ],
+    "136": [
+      "myvalue",
+      "sum0"
+    ],
+    "137": [
+      "myvalue",
+      "sum0"
+    ],
+    "138": [
+      "myvalue",
+      "sum0"
+    ],
+    "139": [
+      "myvalue",
+      "sum0"
+    ],
+    "140": [
+      "myvalue",
+      "sum0"
+    ],
+    "141": [
+      "myvalue",
+      "sum0"
+    ],
+    "142": [
+      "myvalue",
+      "sum0"
+    ],
+    "143": [
+      "myvalue",
+      "sum0"
+    ],
+    "144": [
+      "myvalue",
+      "sum0"
+    ],
+    "145": [
+      "myvalue",
+      "sum0"
+    ],
+    "146": [
+      "myvalue",
+      "sum0"
+    ],
+    "147": [
+      "myvalue",
+      "sum0"
+    ],
+    "148": [
+      "myvalue",
+      "sum0"
+    ],
+    "149": [
+      "myvalue",
+      "sum0"
+    ],
+    "150": [
+      "myvalue",
+      "sum0"
+    ],
+    "151": [
+      "myvalue",
+      "sum0"
+    ],
+    "152": [
+      "myvalue",
+      "sum0"
+    ],
+    "153": [
+      "myvalue",
+      "sum0"
+    ],
+    "154": [
+      "myvalue",
+      "num_failed",
+      "sum0"
+    ],
+    "155": [
+      "myvalue",
+      "num_failed",
+      "sum0"
+    ],
+    "156": [
+      "myvalue",
+      "num_failed",
+      "sum0"
+    ],
+    "157": [
+      "myvalue",
+      "num_failed",
+      "sum0"
+    ],
+    "158": [
+      "myvalue",
+      "num_failed",
+      "sum0"
+    ],
+    "159": [
+      "myvalue",
+      "num_failed",
+      "sum0"
+    ],
+    "160": [
+      "myvalue",
+      "num_failed",
+      "sum0"
+    ],
+    "161": [
+      "myvalue",
+      "num_failed",
+      "sum0"
+    ],
+    "162": [
+      "myvalue",
+      "num_failed",
+      "sum0"
+    ],
+    "163": [
+      "myvalue",
+      "sum0"
+    ],
+    "164": [
+      "myvalue",
+      "sum0"
+    ],
+    "165": [
+      "myvalue",
+      "sum0"
+    ],
+    "166": [
+      "myvalue",
+      "sum0"
+    ],
+    "167": [
+      "myvalue",
+      "sum0"
+    ],
+    "168": [
+      "myvalue",
+      "sum0"
+    ],
+    "169": [
+      "myvalue",
+      "sum0"
+    ],
+    "170": [
+      "myvalue",
+      "sum0"
+    ],
+    "171": [
+      "myvalue",
+      "sum0"
+    ],
+    "172": [
+      "myvalue",
+      "sum0"
+    ],
+    "173": [
+      "myvalue",
+      "sum0"
+    ],
+    "174": [
+      "myvalue",
+      "sum0"
+    ],
+    "175": [
+      "myvalue",
+      "sum0"
+    ],
+    "176": [
+      "myvalue",
+      "sum0"
+    ]
+  },
+  "candidate_accesses": [
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 129,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "write",
+      "line_number": 129,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate"
+    },
+    {
+      "variable": "size",
+      "expression": "size",
+      "access_type": "write",
+      "line_number": 141,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate"
+    },
+    {
+      "variable": "size",
+      "expression": "size",
+      "access_type": "read",
+      "line_number": 142,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate"
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "write",
+      "line_number": 142,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate"
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 152,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate"
+    },
+    {
+      "variable": "my_random",
+      "expression": "my_random",
+      "access_type": "read",
+      "line_number": 152,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate"
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 158,
+      "phase_id": 4,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate"
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 159,
+      "phase_id": 4,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate"
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 160,
+      "phase_id": 4,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Variables sum0 and myvalue are declared threadprivate (#pragma omp threadprivate) and excluded from shared candidate_accesses.",
+    "Explicit phase IDs present on source lines: [0, 1, 2, 3, 4]"
+  ]
+}

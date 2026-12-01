@@ -1,0 +1,9 @@
+{
+  "tests": 55,
+  "failures": [
+    "tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_compile_error_triggers_repair_agent_and_recovers",
+    "tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_validation_error_triggers_repair_agent_and_recovers"
+  ],
+  "errors": [],
+  "additional_failures": []
+}

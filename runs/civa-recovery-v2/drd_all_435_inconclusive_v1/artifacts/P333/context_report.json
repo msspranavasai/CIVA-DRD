@@ -1,0 +1,111 @@
+{
+  "program_id": "P333",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "27": 0,
+    "28": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "32": 0,
+    "33": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0,
+    "37": 1,
+    "38": 1,
+    "39": 1,
+    "40": 1,
+    "41": 1,
+    "42": 2,
+    "43": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 15,
+      "end_line": 20,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t_fun",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_init",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "A",
+    "B",
+    "A.datum",
+    "B.datum",
+    "*p"
+  ],
+  "private_variables": [
+    "arg",
+    "p",
+    "x",
+    "id",
+    "s",
+    "d",
+    "m"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "A.datum",
+      "expression": "A.datum = 5",
+      "access_type": "write",
+      "line_number": 17,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "*p",
+      "expression": "*p = 8",
+      "access_type": "write",
+      "line_number": 21,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "Global structs A and B have member datum accessed directly via A.datum in t_fun (line 17) and indirectly via pointer *p in update (line 21, called from main on line 39 with d = &s->datum)."
+  ]
+}

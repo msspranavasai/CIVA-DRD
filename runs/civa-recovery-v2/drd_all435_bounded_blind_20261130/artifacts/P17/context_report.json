@@ -1,0 +1,202 @@
+{
+  "program_id": "P17",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "math.h",
+    "stdlib.h",
+    "omp.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "114": 0,
+    "116": 1,
+    "117": 1,
+    "119": 1,
+    "120": 1,
+    "121": 1,
+    "122": 1,
+    "124": 1,
+    "125": 1,
+    "126": 1,
+    "128": 1,
+    "129": 1,
+    "130": 1,
+    "131": 1,
+    "132": 1,
+    "133": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 113,
+      "end_line": 133,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_task_private",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 118,
+      "end_line": 130,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_omp_task_private",
+      "clauses": [
+        "private(sum)",
+        "shared(result, known_sum)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_task",
+    "omp_flush",
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "i",
+    "known_sum",
+    "result"
+  ],
+  "private_variables": [
+    "sum",
+    "j"
+  ],
+  "line_private_variables": {
+    "118": [
+      "sum"
+    ],
+    "119": [
+      "sum"
+    ],
+    "120": [
+      "sum"
+    ],
+    "121": [
+      "sum"
+    ],
+    "122": [
+      "sum"
+    ],
+    "123": [
+      "sum"
+    ],
+    "124": [
+      "sum"
+    ],
+    "125": [
+      "sum"
+    ],
+    "126": [
+      "sum"
+    ],
+    "127": [
+      "sum"
+    ],
+    "128": [
+      "sum"
+    ],
+    "129": [
+      "sum"
+    ],
+    "130": [
+      "sum"
+    ]
+  },
+  "candidate_accesses": [
+    {
+      "variable": "i",
+      "expression": "i = 0",
+      "access_type": "write",
+      "line_number": 117,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_private"
+    },
+    {
+      "variable": "i",
+      "expression": "i < NUM_TASKS",
+      "access_type": "read",
+      "line_number": 117,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_private"
+    },
+    {
+      "variable": "i",
+      "expression": "i++",
+      "access_type": "read",
+      "line_number": 117,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_private"
+    },
+    {
+      "variable": "i",
+      "expression": "i++",
+      "access_type": "write",
+      "line_number": 117,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_private"
+    },
+    {
+      "variable": "known_sum",
+      "expression": "known_sum",
+      "access_type": "read",
+      "line_number": 126,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_private"
+    },
+    {
+      "variable": "result",
+      "expression": "result++",
+      "access_type": "read",
+      "line_number": 128,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_private"
+    },
+    {
+      "variable": "result",
+      "expression": "result++",
+      "access_type": "write",
+      "line_number": 128,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_private"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Variable `sum` is privatized inside `#pragma omp task private(sum)` and excluded from shared candidate accesses.",
+    "Explicit phase IDs present on source lines: [0, 1]"
+  ]
+}

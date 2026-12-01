@@ -1,0 +1,14 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 1 (line 299 and line 299)
+--- STDOUT ---
+Random number generator seed: 7
+Input layer size : 64
+Starting training kernel
+Performing CPU computation
+datarace detected at parallel region: 1 (line 299 and line 299)
+
+--- STDERR ---
+

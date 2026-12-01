@@ -1,0 +1,98 @@
+{
+  "program_id": "P53",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "alloca.h",
+    "memory.h",
+    "stdio.h",
+    "stdlib.h",
+    "omp.h",
+    "libgen.h",
+    "math.h",
+    "stddef.h",
+    "string.h",
+    "sys/time.h",
+    "sys/resource.h",
+    "sys/utsname.h",
+    "time.h",
+    "unistd.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 305,
+      "end_line": 316,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "nqueens",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 383,
+      "end_line": 399,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "find_queens",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_taskwait",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "total_count",
+    "bots_cutoff_value"
+  ],
+  "private_variables": [
+    "n",
+    "j",
+    "a",
+    "depth",
+    "csols",
+    "i",
+    "b",
+    "res",
+    "p",
+    "q",
+    "size"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "bots_cutoff_value",
+      "expression": "depth < bots_cutoff_value",
+      "access_type": "read",
+      "line_number": 303,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "nqueens"
+    },
+    {
+      "variable": "total_count",
+      "expression": "nqueens(size, 0, a, &total_count, 0)",
+      "access_type": "read",
+      "line_number": 390,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "find_queens"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "MANUAL_CUTOFF is defined and FORCE_TIED_TASKS is not defined. In the MANUAL_CUTOFF branch of nqueens(), tasks pass the shared pointer `solutions` (which points to `total_count`) instead of `&csols[i]` on line 312, causing concurrent tasks to read and write `*solutions` at lines 291, 298, and 328."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "program_id": "P88",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "float.h",
+    "math.h",
+    "stdio.h",
+    "stdlib.h",
+    "time.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [],
+  "synchronization_constructs": [
+    "omp_ordered"
+  ],
+  "shared_variables": [
+    "X",
+    "Y",
+    "totalErrors_simd"
+  ],
+  "private_variables": [
+    "x1",
+    "x2",
+    "scalar",
+    "diff",
+    "l",
+    "max",
+    "r",
+    "c",
+    "k"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "X",
+      "expression": "X[r][k]",
+      "access_type": "write",
+      "line_number": 36,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "X",
+      "expression": "X[r][k - 2]",
+      "access_type": "read",
+      "line_number": 36,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1.",
+    "Program uses `#pragma omp simd` with `#pragma omp ordered simd` inside single-threaded execution (no multi-thread `#pragma omp parallel` region)."
+  ]
+}

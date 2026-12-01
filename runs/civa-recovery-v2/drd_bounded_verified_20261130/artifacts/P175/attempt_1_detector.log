@@ -1,0 +1,20 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+#Output follows this header :
+##Progname Size Submatrix_size Iterations Threads Time(Mean,sec) startTime endTime Stddev
+P175.out 8 8 1 4 0.148442 1 8686895320 nan
+#Experience summarry : avg : 0.148442 :: std : nan :: min : 0.148442 :: max : 0.148442 :: median : 0.148442
+
+
+#Output follows this header :
+##Progname Size Submatrix_size Iterations Threads Time(Mean,sec) startTime endTime Stddev
+P175.out 8 8 1 4 0.155279 1 8686895320 nan
+#Experience summarry : avg : 0.155279 :: std : nan :: min : 0.155279 :: max : 0.155279 :: median : 0.155279
+
+
+--- STDERR ---
+

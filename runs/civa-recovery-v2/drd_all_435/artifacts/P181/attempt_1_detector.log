@@ -1,0 +1,17 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 3 (line 183 and line 183)
+--- STDOUT ---
+
+
+ NAS Parallel Benchmarks (NPB3.3-OMP-C) - EP Benchmark
+
+ Number of random numbers generated:        33554432
+
+ Number of available threads:                      4
+datarace detected at parallel region: 3 (line 183 and line 183)
+
+--- STDERR ---
+

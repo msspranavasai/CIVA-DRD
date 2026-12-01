@@ -1,0 +1,327 @@
+{
+  "program_id": "P158",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "libgen.h",
+    "math.h",
+    "stdint.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "memory.h",
+    "stddef.h",
+    "sys/time.h",
+    "omp.h",
+    "sys/resource.h",
+    "sys/utsname.h",
+    "time.h",
+    "unistd.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "312": 0,
+    "313": 0,
+    "315": 1,
+    "317": 1,
+    "318": 1,
+    "320": 1,
+    "321": 1,
+    "322": 1,
+    "323": 1,
+    "325": 1,
+    "326": 1,
+    "328": 1,
+    "329": 1,
+    "330": 1,
+    "331": 1,
+    "333": 2,
+    "334": 2,
+    "335": 2,
+    "336": 2,
+    "338": 2,
+    "339": 2,
+    "340": 2,
+    "341": 2,
+    "342": 2,
+    "343": 2,
+    "344": 2,
+    "345": 2,
+    "346": 2,
+    "347": 2,
+    "348": 2,
+    "349": 2,
+    "350": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 311,
+      "end_line": 350,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "sparselu_par_call",
+      "clauses": [
+        "private(kk)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 319,
+      "end_line": 322,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "sparselu_par_call",
+      "clauses": [
+        "untied",
+        "firstprivate(kk, jj)",
+        "shared(BENCH)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 327,
+      "end_line": 330,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "sparselu_par_call",
+      "clauses": [
+        "untied",
+        "firstprivate(kk, ii)",
+        "shared(BENCH)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 337,
+      "end_line": 345,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "sparselu_par_call",
+      "clauses": [
+        "untied",
+        "firstprivate(kk, jj, ii)",
+        "shared(BENCH)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_for",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "bots_arg_size",
+    "bots_arg_size_1"
+  ],
+  "private_variables": [
+    "kk",
+    "jj",
+    "ii"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 313,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 315,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 317,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 318,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 321,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 325,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 326,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 329,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 333,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 334,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 335,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 336,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 339,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 340,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 342,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 343,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    },
+    {
+      "variable": "bots_arg_size",
+      "expression": "bots_arg_size",
+      "access_type": "read",
+      "line_number": 344,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sparselu_par_call"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "Helper functions lu0, fwd, bdiv, and bmod modify blocks pointed to by BENCH elements via tasks spawned inside sparselu_par_call."
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "program_id": "P202",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "limits.h",
+    "math.h",
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "sys/time.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "118": 0,
+    "119": 0,
+    "120": 0,
+    "121": 0,
+    "122": 0,
+    "123": 0,
+    "125": 0,
+    "126": 0,
+    "127": 0,
+    "128": 0,
+    "129": 0,
+    "130": 0,
+    "131": 0,
+    "133": 0,
+    "134": 0,
+    "135": 0,
+    "136": 0,
+    "137": 0,
+    "138": 0,
+    "139": 0,
+    "140": 0,
+    "141": 0,
+    "142": 0,
+    "143": 0,
+    "144": 0,
+    "145": 0,
+    "146": 0,
+    "147": 0,
+    "148": 0,
+    "150": 0,
+    "151": 0,
+    "152": 0,
+    "153": 0,
+    "154": 0,
+    "155": 0,
+    "156": 0,
+    "167": 1,
+    "168": 1,
+    "169": 1,
+    "170": 1,
+    "171": 1,
+    "172": 1,
+    "173": 1,
+    "175": 1,
+    "176": 1,
+    "177": 1,
+    "178": 1,
+    "179": 1,
+    "180": 1,
+    "181": 1,
+    "183": 1,
+    "184": 1,
+    "185": 1,
+    "186": 1,
+    "187": 1,
+    "188": 1,
+    "189": 1,
+    "190": 1,
+    "191": 1,
+    "192": 1,
+    "193": 1,
+    "194": 1,
+    "195": 1,
+    "196": 1,
+    "197": 1,
+    "198": 1,
+    "200": 1,
+    "201": 1,
+    "202": 1,
+    "203": 1,
+    "204": 1,
+    "205": 1,
+    "206": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 115,
+      "end_line": 156,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "nw_optimized",
+      "clauses": [
+        "schedule(static)",
+        "shared(input_itemsets, referrence)",
+        "firstprivate(blk, max_rows, max_cols, penalty)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 164,
+      "end_line": 206,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "nw_optimized",
+      "clauses": [
+        "schedule(static)",
+        "shared(input_itemsets, referrence)",
+        "firstprivate(blk, max_rows, max_cols, penalty)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "input_itemsets",
+    "output_itemsets",
+    "referrence"
+  ],
+  "private_variables": [
+    "blk",
+    "max_rows",
+    "max_cols",
+    "penalty",
+    "b_index_x",
+    "b_index_y",
+    "input_itemsets_l",
+    "reference_l",
+    "i",
+    "j"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "referrence",
+      "expression": "referrence[max_cols * (b_index_y * BLOCK_SIZE + i + 1) + b_index_x * BLOCK_SIZE + j + 1]",
+      "access_type": "read",
+      "line_number": 127,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "input_itemsets",
+      "expression": "input_itemsets[max_cols * (b_index_y * BLOCK_SIZE + i) + b_index_x * BLOCK_SIZE + j]",
+      "access_type": "read",
+      "line_number": 135,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "input_itemsets",
+      "expression": "input_itemsets[max_cols * (b_index_y * BLOCK_SIZE + i + 1) + b_index_x * BLOCK_SIZE + j + 1]",
+      "access_type": "write",
+      "line_number": 151,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "referrence",
+      "expression": "referrence[max_cols * (b_index_y * BLOCK_SIZE + i + 1) + b_index_x * BLOCK_SIZE + j + 1]",
+      "access_type": "read",
+      "line_number": 177,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "input_itemsets",
+      "expression": "input_itemsets[max_cols * (b_index_y * BLOCK_SIZE + i) + b_index_x * BLOCK_SIZE + j]",
+      "access_type": "read",
+      "line_number": 185,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "input_itemsets",
+      "expression": "input_itemsets[max_cols * (b_index_y * BLOCK_SIZE + i + 1) + b_index_x * BLOCK_SIZE + j + 1]",
+      "access_type": "write",
+      "line_number": 201,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Local arrays input_itemsets_l and reference_l are declared inside the parallel loop body and are thread-private; shared memory accesses occur on heap arrays input_itemsets and referrence."
+  ]
+}

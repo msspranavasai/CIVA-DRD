@@ -1,0 +1,19 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+Inner: max_act_lev=8, num_thds=3, max_thds=4
+Inner: max_act_lev=8, num_thds=3, max_thds=4
+Outer: max_act_lev=8, num_thds=2, max_thds=3
+
+Inner: max_act_lev=8, num_thds=3, max_thds=4
+Inner: max_act_lev=8, num_thds=3, max_thds=4
+Outer: max_act_lev=8, num_thds=2, max_thds=3
+
+--- STDERR ---
+OMP: Info #276: omp_set_nested routine deprecated, please use omp_set_max_active_levels instead.
+
+OMP: Info #276: omp_set_nested routine deprecated, please use omp_set_max_active_levels instead.
+

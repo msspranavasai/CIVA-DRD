@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
@@ -67,6 +68,33 @@ class _Review:
                             summary="Full deterministic validation of saved instrumentation.")
 
 
+def _only_resolved_scalar_findings(review, original, candidate):
+    """A saved rejected review cannot silently become an approved replay."""
+    from phasec.integrations.instrumentation_api import extract_drace_calls
+    calls = extract_drace_calls("\n".join(review.get("suggested_fixes", [])))
+    errors = [f for f in review.get("findings", []) if f.get("severity", "").lower() == "error"]
+    source_lines, lines = original.splitlines(), candidate.splitlines()
+    for finding in errors:
+        match = re.match(r"Missing drace_read instrumentation for shared variable ['`]?([A-Za-z_]\w*)",
+                         finding.get("message", ""))
+        line = finding.get("line_number")
+        if (finding.get("category") not in {"coverage", "instrumentation_coverage"}
+                or not match or not line or not 0 < line <= len(lines)):
+            return False
+        if not any(len(c.args) == 4 and c.args[0].replace(" ", "") == "&"+match[1]
+                   and c.args[3].isdigit() and 0 < int(c.args[3]) <= len(source_lines)
+                   and lines[line-1].strip() == source_lines[int(c.args[3])-1].strip() for c in calls):
+            return False
+    return bool(errors)
+
+
+def _private_only_coverage_findings(review, context, scope_corrected):
+    errors = [f for f in review.get("findings", []) if f.get("severity", "").lower() == "error"]
+    return bool(scope_corrected and not context.candidate_accesses and errors and all(
+        f.get("category") == "instrumentation_coverage" and
+        f.get("message", "").startswith("Zero `drace_*` memory event calls found") for f in errors))
+
+
 def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                        select=None, repair=False, callback=None):
     audit = json.loads(Path(audit_path).read_text())
@@ -90,17 +118,50 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                 raise ValueError("Saved original differs from current source; checkpoint reuse refused.")
             phase_b = read(pid, "phase_b_augmented.c")
             context = ProgramContextReport.model_validate_json(read(pid, "context_report.json"))
+            changes = []
+            scope_corrected = False
+            if config.source_context.compiler_private_scopes:
+                from phasec.extensions.compiler_evidence import refine_firstprivate_context
+                refined = refine_firstprivate_context(phase_b, context, config)
+                if len(refined.candidate_accesses) != len(context.candidate_accesses):
+                    scope_corrected = True
+                    changes.append("Removed compiler-proven private access candidates.")
+                context = refined
+            saved_attempts = {}
+            if config.source_context.deterministic_read_repairs:
+                saved = json.loads(read(pid, "result.json"))
+                saved_attempts = {a["attempt_number"]: a for a in saved.get("attempts", [])}
             # Select by preservation/coverage checks, never by expected label.
             source = read(pid, "attempt_1_instrumented.c")
+            selected_checkpoint = False
             # A failed first attempt may have been repaired legitimately later.
-            for attempt in range(1, config.retry_policy.max_total_attempts+1):
+            order = range(1, config.retry_policy.max_total_attempts+1)
+            if config.source_context.deterministic_read_repairs:
+                # Use the latest checkpoint, never select by label or verdict.
+                order = reversed(order)
+            for attempt in order:
                 try:
                     candidate = read(pid, f"attempt_{attempt}_instrumented.c")
                 except (KeyError, FileNotFoundError):
                     continue
+                if config.source_context.deterministic_read_repairs:
+                    from phasec.extensions.read_repairs import repair_scalar_reads
+                    review = saved_attempts.get(attempt, {}).get("review_report") or {}
+                    repaired = repair_scalar_reads(phase_b, candidate, context,
+                                                   review.get("suggested_fixes", []), config)
+                    if review.get("approved") is False and (
+                            not _private_only_coverage_findings(review, context, scope_corrected) and
+                            (repaired is None or not _only_resolved_scalar_findings(review, phase_b, candidate))):
+                        continue
+                    if repaired is not None:
+                        candidate = repaired
+                        changes.append("Inserted compiler-verified review-requested scalar reads.")
                 if run_pre_compile_validation(phase_b, candidate, context).passed:
                     source = normalize_atomic_read_placement(candidate)
+                    selected_checkpoint = True
                     break
+            if config.source_context.deterministic_read_repairs and not selected_checkpoint:
+                raise ValueError("No saved candidate has both valid instrumentation and a resolved review.")
             replay_cfg = config.model_copy(deep=True)
             replay_cfg.evaluation_mode = EvaluationMode.BLIND
             replay_cfg.phase_b.auto_run_phase_a_if_unaugmented = False
@@ -118,6 +179,7 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                 "source_path": row["source_path"], "historical_result": row["provenance"],
                 "original_sha256": hashlib.sha256(original.encode()).hexdigest(),
                 "phase_b_sha256": hashlib.sha256(phase_b.encode()).hexdigest(),
+                "deterministic_repairs": changes,
                 "replay_only": True}, indent=2))
             entry = next((e for e in audit["retry_manifest"]["programs"] if e["program_id"] == pid), {})
             gt = GroundTruthLabel.model_validate(entry) if entry.get("expected_verdict") else None

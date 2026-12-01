@@ -1,0 +1,107 @@
+{
+  "program_id": "P323",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "26": 1,
+    "27": 1,
+    "28": 1,
+    "29": 1,
+    "30": 1,
+    "31": 0,
+    "32": 1,
+    "33": 1,
+    "34": 1,
+    "35": 1,
+    "36": 1,
+    "37": 1,
+    "38": 2,
+    "39": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 6,
+      "end_line": 9,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t1_grand_child_fun",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 10,
+      "end_line": 14,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t1_child_fun",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 15,
+      "end_line": 21,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t1_fun",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 22,
+      "end_line": 25,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "tmain_grand_child_fun",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 26,
+      "end_line": 30,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "tmain_child_fun",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock"
+  ],
+  "shared_variables": [
+    "global"
+  ],
+  "private_variables": [
+    "arg"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]",
+    "Nested pthread workers t1_grand_child_fun and tmain_grand_child_fun execute during phase 1 and access shared variable global."
+  ]
+}

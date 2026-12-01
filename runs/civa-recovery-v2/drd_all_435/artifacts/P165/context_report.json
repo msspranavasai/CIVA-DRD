@@ -1,0 +1,86 @@
+{
+  "program_id": "P165",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "string.h",
+    "unistd.h",
+    "stdlib.h",
+    "assert.h",
+    "sched.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "time.h",
+    "omp.h",
+    "papi.h",
+    "papi_counters.list"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "261": 0,
+    "263": 1,
+    "264": 1,
+    "265": 1,
+    "266": 1,
+    "267": 1,
+    "269": 2,
+    "270": 2,
+    "271": 2,
+    "272": 2,
+    "273": 2,
+    "274": 2,
+    "275": 2,
+    "276": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 260,
+      "end_line": 276,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "kernel_syrk",
+      "clauses": [
+        "private(j)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "nj"
+  ],
+  "private_variables": [
+    "i",
+    "j"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "nj",
+      "expression": "k < _PB_NJ",
+      "access_type": "read",
+      "line_number": 271,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_syrk"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "In kernel_syrk, loop index i is implicitly private due to #pragma omp for, j is explicitly private via private(j), while k is shared across threads in phase 2."
+  ]
+}

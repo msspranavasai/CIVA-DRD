@@ -1,0 +1,80 @@
+{
+  "program_id": "P267",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h",
+    "stdio.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1
+  ],
+  "line_to_phase_map": {
+    "177": 1,
+    "178": 1,
+    "179": 1,
+    "180": 1,
+    "181": 1,
+    "182": 1
+  },
+  "parallel_regions": [],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "_test_conditionEval",
+    "_test_isSharedEnv",
+    "SKIPPED_EXIT_CODE",
+    "a",
+    "share",
+    "errors",
+    "num_teams"
+  ],
+  "private_variables": [
+    "x",
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "num_teams",
+      "expression": "num_teams",
+      "access_type": "write",
+      "line_number": 179,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "share",
+      "expression": "share",
+      "access_type": "read",
+      "line_number": 181,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "share",
+      "expression": "share",
+      "access_type": "write",
+      "line_number": 181,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1]"
+  ]
+}

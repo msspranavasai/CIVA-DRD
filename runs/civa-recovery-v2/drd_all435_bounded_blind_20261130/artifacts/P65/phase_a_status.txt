@@ -1,0 +1,2 @@
+STATUS: NO_PHASES
+WARNING: Phase A failed (NO_PHASES: trace parsed but no create/join or parallel-region events matched). No //phase id:N annotations were produced; defaulting unannotated regions to phase 1 (OpenMP) or phase 0 (Pthreads).

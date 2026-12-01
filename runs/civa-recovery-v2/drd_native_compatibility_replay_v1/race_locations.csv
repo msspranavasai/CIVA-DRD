@@ -1,0 +1,5 @@
+ID,Predicted_Final,Phase_ID,Source_File,Original_Line_1,Original_Line_2,Original_Lines_1,Original_Lines_2,Phase_B_CallID_1,Phase_B_CallID_2,Mapping_Status,Source_Snippet_1,Source_Snippet_2
+P196,RACE,2,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P196.c,147,147,147,147,122,122,mapped_original,147:       a++;,147:       a++;
+P293,RACE,1,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P293.c,27,40,27,40,18,28,mapped_original,27:   g = 1;,40:   g = 2;
+P316,RACE,1,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P316.c,18,31,18,31,12,22,mapped_original,18:   g = 1;,31:   g = 2;
+P84,RACE,1,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P84.c,10,10,10,10,9,9,mapped_original,10:     d[i] = exp((M_PI - my_pi) * i);,10:     d[i] = exp((M_PI - my_pi) * i);

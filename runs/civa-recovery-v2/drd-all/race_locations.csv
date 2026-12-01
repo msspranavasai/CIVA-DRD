@@ -1,0 +1,2 @@
+ID,Predicted_Final,Phase_ID,Source_File,Original_Line_1,Original_Line_2,Original_Lines_1,Original_Lines_2,Phase_B_CallID_1,Phase_B_CallID_2,Mapping_Status,Source_Snippet_1,Source_Snippet_2
+P4,RACE,0,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P4.c,41,49,41,49,35,41,mapped_original,41:           var++;,49:     var++;

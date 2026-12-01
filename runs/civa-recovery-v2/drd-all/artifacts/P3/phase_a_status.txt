@@ -1,0 +1,2 @@
+STATUS: EXECUTION_TIMEOUT
+WARNING: Phase A failed (EXECUTION_TIMEOUT: Phase A execution exceeded its time/output budget.). No //phase id:N annotations were produced; defaulting unannotated regions to phase 1 (OpenMP) or phase 0 (Pthreads).

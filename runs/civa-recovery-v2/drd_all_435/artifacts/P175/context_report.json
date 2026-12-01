@@ -1,0 +1,174 @@
+{
+  "program_id": "P175",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "libgen.h",
+    "stdint.h",
+    "stdlib.h",
+    "string.h",
+    "math.h",
+    "stdio.h",
+    "time.h",
+    "sys/time.h",
+    "omp_ext.h",
+    "float.h",
+    "unistd.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 22,
+      "end_line": 71,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "sparselu_par_call",
+      "clauses": [
+        "private(kk, ii, jj)",
+        "shared(BENCH)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 26,
+      "end_line": 29,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "sparselu_par_call",
+      "clauses": [
+        "firstprivate(kk)",
+        "shared(BENCH)",
+        "depend(inout : BENCH[kk * matrix_size + kk : submatrix_size * submatrix_size])"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 32,
+      "end_line": 37,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "sparselu_par_call",
+      "clauses": [
+        "firstprivate(kk, jj)",
+        "shared(BENCH)",
+        "depend(in : BENCH[kk * matrix_size + kk : submatrix_size * submatrix_size])",
+        "depend(inout : BENCH[kk * matrix_size + jj : submatrix_size * submatrix_size])"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 42,
+      "end_line": 47,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "sparselu_par_call",
+      "clauses": [
+        "firstprivate(kk, ii)",
+        "shared(BENCH)",
+        "depend(in : BENCH[kk * matrix_size + kk : submatrix_size * submatrix_size])",
+        "depend(inout : BENCH[ii * matrix_size + kk : submatrix_size * submatrix_size])"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 58,
+      "end_line": 64,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "sparselu_par_call",
+      "clauses": [
+        "firstprivate(kk, jj, ii)",
+        "shared(BENCH)",
+        "depend(in : BENCH[ii * matrix_size + kk : submatrix_size * submatrix_size], BENCH[kk * matrix_size + jj : submatrix_size * submatrix_size])",
+        "depend(inout : BENCH[ii * matrix_size + jj : submatrix_size * submatrix_size])"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 142,
+      "end_line": 184,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "genmat",
+      "clauses": [
+        "shared(M)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 329,
+      "end_line": 331,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "run",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 531,
+      "end_line": 533,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_task",
+    "omp_taskwait",
+    "omp_master"
+  ],
+  "shared_variables": [
+    "num_threads"
+  ],
+  "private_variables": [
+    "ii",
+    "jj",
+    "kk",
+    "matrix_size",
+    "submatrix_size",
+    "null_entry",
+    "init_val",
+    "i",
+    "j",
+    "k",
+    "p",
+    "q",
+    "diag",
+    "row",
+    "col",
+    "inner"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "num_threads",
+      "expression": "num_threads",
+      "access_type": "write",
+      "line_number": 533,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1.",
+    "In genmat(), local variables null_entry, init_val, i, j, ii, jj are implicitly firstprivate in the #pragma omp task at line 142 because they are not shared in an enclosing construct and not listed in shared(M).",
+    "In sparselu_par_call(), tasks synchronize via OpenMP task depend clauses on submatrix blocks of BENCH."
+  ]
+}

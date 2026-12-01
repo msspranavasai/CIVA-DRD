@@ -1,0 +1,648 @@
+{
+  "program_id": "P138",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h",
+    "libgen.h",
+    "memory.h",
+    "stddef.h",
+    "sys/time.h",
+    "sys/resource.h",
+    "sys/utsname.h",
+    "time.h",
+    "unistd.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1,
+    3
+  ],
+  "line_to_phase_map": {
+    "4847": 1,
+    "4858": 3
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 195,
+      "end_line": 196,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "compute_w_coefficients",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 197,
+      "end_line": 198,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "compute_w_coefficients",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 273,
+      "end_line": 274,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "unshuffle",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 275,
+      "end_line": 276,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "unshuffle",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 337,
+      "end_line": 338,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_gen",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 341,
+      "end_line": 342,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_gen",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 343,
+      "end_line": 344,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_gen",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 397,
+      "end_line": 398,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_2",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 399,
+      "end_line": 400,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_2",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 449,
+      "end_line": 450,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_unshuffle_2",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 451,
+      "end_line": 452,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_unshuffle_2",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 573,
+      "end_line": 574,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_4",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 575,
+      "end_line": 576,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_4",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 663,
+      "end_line": 664,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_unshuffle_4",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 665,
+      "end_line": 666,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_unshuffle_4",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 946,
+      "end_line": 947,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_8",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 948,
+      "end_line": 949,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_8",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1128,
+      "end_line": 1129,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_unshuffle_8",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1130,
+      "end_line": 1131,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_unshuffle_8",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1787,
+      "end_line": 1788,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_16",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1789,
+      "end_line": 1790,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_16",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 2185,
+      "end_line": 2186,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_unshuffle_16",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 2187,
+      "end_line": 2188,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_unshuffle_16",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 3724,
+      "end_line": 3725,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_32",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 3726,
+      "end_line": 3727,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_twiddle_32",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4618,
+      "end_line": 4619,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_unshuffle_32",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4620,
+      "end_line": 4621,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_unshuffle_32",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4731,
+      "end_line": 4732,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4734,
+      "end_line": 4735,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4737,
+      "end_line": 4738,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4740,
+      "end_line": 4741,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4743,
+      "end_line": 4744,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4750,
+      "end_line": 4751,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4756,
+      "end_line": 4757,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4759,
+      "end_line": 4760,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4762,
+      "end_line": 4763,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4765,
+      "end_line": 4766,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4768,
+      "end_line": 4769,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4771,
+      "end_line": 4772,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft_aux",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 4844,
+      "end_line": 4847,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "fft",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4846,
+      "end_line": 4847,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "fft",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 4855,
+      "end_line": 4858,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4857,
+      "end_line": 4858,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "fft",
+      "clauses": [
+        "untied"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_taskwait",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "i",
+    "j",
+    "k",
+    "l1",
+    "l0",
+    "factors",
+    "d",
+    "bots_sequential_flag",
+    "bots_check_flag",
+    "bots_result",
+    "bots_output_format",
+    "bots_print_header",
+    "bots_name",
+    "bots_execname",
+    "bots_parameters",
+    "bots_model",
+    "bots_resources",
+    "bots_exec_date",
+    "bots_exec_message",
+    "bots_comp_date",
+    "bots_comp_message",
+    "bots_cc",
+    "bots_cflags",
+    "bots_ld",
+    "bots_ldflags",
+    "bots_cutoff",
+    "bots_time_program",
+    "bots_time_sequential",
+    "bots_arg_size",
+    "bots_arg_size_1",
+    "bots_arg_size_2",
+    "bots_arg_repetitions",
+    "bots_arg_file",
+    "bots_arg_block",
+    "bots_app_cutoff_value",
+    "bots_app_cutoff_value_1",
+    "bots_app_cutoff_value_2",
+    "bots_cutoff_value",
+    "bots_t_start",
+    "bots_t_end",
+    "loadavg",
+    "str_name",
+    "str_parameters",
+    "str_model",
+    "str_resources",
+    "str_result",
+    "str_time_program",
+    "str_time_sequential",
+    "str_speed_up",
+    "str_number_of_tasks",
+    "str_number_of_tasks_per_second",
+    "str_exec_date",
+    "str_exec_message",
+    "str_architecture",
+    "str_load_avg",
+    "str_comp_date",
+    "str_comp_message",
+    "str_cc",
+    "str_cflags",
+    "str_ld",
+    "str_ldflags",
+    "str_cutoff"
+  ],
+  "private_variables": [
+    "a",
+    "b",
+    "ab",
+    "k",
+    "i",
+    "j",
+    "r",
+    "m",
+    "nW",
+    "nWdn",
+    "l1",
+    "l0",
+    "jp",
+    "kp",
+    "ip",
+    "p",
+    "l"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "factors",
+      "expression": "factors",
+      "access_type": "read",
+      "line_number": 4858,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1, 3]"
+  ]
+}

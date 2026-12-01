@@ -1,0 +1,11 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 1 (line 9 and line 9)
+--- STDOUT ---
+d[N-1] =     1.00000000000311
+datarace detected at parallel region: 1 (line 9 and line 9)
+
+--- STDERR ---
+

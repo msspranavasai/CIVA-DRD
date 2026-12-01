@@ -1,0 +1,9 @@
+{
+  "profile": "standard",
+  "program_args": [
+    "-cores",
+    "4",
+    "-boxes1d",
+    "2"
+  ]
+}

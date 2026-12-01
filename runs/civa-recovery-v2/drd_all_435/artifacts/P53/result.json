@@ -1,0 +1,391 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P53",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P53.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P53/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P53/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P53/attempt_2_instrumented.c",
+  "first_attempt_verdict": "VALIDATION_ERROR",
+  "final_verdict": "RACE",
+  "total_attempts": 2,
+  "repair_attempts_used": 1,
+  "compile_succeeded": true,
+  "validation_passed": true,
+  "runtime_succeeded": true,
+  "races_detected": [
+    {
+      "phase_id": 1,
+      "line1": 299,
+      "line2": 299,
+      "raw_message": "datarace detected at parallel region: 1 (line 299 and line 299)",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P53.c",
+      "original_line1": 358,
+      "original_line2": 358,
+      "original_lines1": [
+        358
+      ],
+      "original_lines2": [
+        358
+      ],
+      "source_snippet1": "358:   *solutions = 0;",
+      "source_snippet2": "358:   *solutions = 0;",
+      "location_status": "mapped_original"
+    }
+  ],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "BOTS"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "VALIDATION_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [
+      1
+    ],
+    "phase_matches": null,
+    "classification": "TP",
+    "discrepancy_feedback": null
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P53",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "7e86da364c5f6b8c",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P53/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "These shared accesses have no `drace_*` call for that location and line: nqueens(size, 0, a, &total_count, 0) (line 390). Instrument every listed access, including accesses inside locked regions."
+          }
+        ],
+        "summary": "Found 1 validation error(s): These shared accesses have no `drace_*` call for that location and line: nqueens(size, 0, a, &total_count, 0) (line 390). Instrument every listed access, including accesses inside locked regions.",
+        "suggested_fixes": [
+          "These shared accesses have no `drace_*` call for that location and line: nqueens(size, 0, a, &total_count, 0) (line 390). Instrument every listed access, including accesses inside locked regions."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 24,
+              "memory_event_calls": 24
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "threadprivate": 1,
+                "task": 4,
+                "taskwait": 4,
+                "parallel": 1,
+                "single": 1,
+                "atomic": 1
+              },
+              "instrumented_pragmas": {
+                "threadprivate": 1,
+                "task": 4,
+                "taskwait": 4,
+                "parallel": 1,
+                "single": 1,
+                "atomic": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "These shared accesses have no `drace_*` call for that location and line: nqueens(size, 0, a, &total_count, 0) (line 390). Instrument every listed access, including accesses inside locked regions."
+            ],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 2,
+              "inserted_memory_calls_count": 24
+            }
+          }
+        },
+        "all_errors": [
+          "These shared accesses have no `drace_*` call for that location and line: nqueens(size, 0, a, &total_count, 0) (line 390). Instrument every listed access, including accesses inside locked regions."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0312
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P53",
+      "attempt_number": 2,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "f48f586202e0a2e0",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P53/attempt_2_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": true,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 25,
+              "memory_event_calls": 25
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "threadprivate": 1,
+                "task": 4,
+                "taskwait": 4,
+                "parallel": 1,
+                "single": 1,
+                "atomic": 1
+              },
+              "instrumented_pragmas": {
+                "threadprivate": 1,
+                "task": 4,
+                "taskwait": 4,
+                "parallel": 1,
+                "single": 1,
+                "atomic": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 2,
+              "inserted_memory_calls_count": 25
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                80
+              ],
+              "verdict": "RACE"
+            }
+          }
+        },
+        "all_errors": [],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P53_a2_s9zo9fca/P53.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P53_a2_s9zo9fca/P53.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P53_a2_s9zo9fca/P53.out",
+        "duration_sec": 0.2037,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": 80,
+            "stdout": "Computing N-Queens algorithm (n=14) datarace detected at parallel region: 1 (line 299 and line 299)\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.1053,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": false,
+        "total_duration_sec": 0.1058
+      },
+      "detector_result": {
+        "verdict": "RACE",
+        "races_detected": [
+          {
+            "phase_id": 1,
+            "line1": 299,
+            "line2": 299,
+            "raw_message": "datarace detected at parallel region: 1 (line 299 and line 299)",
+            "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P53.c",
+            "original_line1": 358,
+            "original_line2": 358,
+            "original_lines1": [
+              358
+            ],
+            "original_lines2": [
+              358
+            ],
+            "source_snippet1": "358:   *solutions = 0;",
+            "source_snippet2": "358:   *solutions = 0;",
+            "location_status": "mapped_original"
+          }
+        ],
+        "raw_stdout": "Computing N-Queens algorithm (n=14) datarace detected at parallel region: 1 (line 299 and line 299)\n",
+        "raw_stderr": "",
+        "exit_codes": [
+          80
+        ],
+        "error_reason": null
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "RACE",
+        "verdict_matches": true,
+        "expected_phase": null,
+        "detected_phases": [
+          1
+        ],
+        "phase_matches": null,
+        "classification": "TP",
+        "discrepancy_feedback": null
+      },
+      "verdict": "RACE",
+      "duration_sec": 0.3462
+    }
+  ],
+  "total_duration_sec": 237.3361,
+  "timestamp_utc": "2026-11-30T18:39:02.944908+00:00",
+  "tags": [
+    "openmp",
+    "race",
+    "BOTS",
+    "c",
+    "phase_a:EXECUTION_TIMEOUT"
+  ],
+  "agent_error": null
+}

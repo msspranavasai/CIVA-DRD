@@ -1,0 +1,154 @@
+{
+  "program_id": "P87",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "sys/time.h",
+    "fcntl.h",
+    "omp.h",
+    "unistd.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "250": 0,
+    "251": 0,
+    "252": 0,
+    "253": 0,
+    "254": 0,
+    "255": 0,
+    "256": 0,
+    "297": 1,
+    "298": 1,
+    "299": 1,
+    "300": 1,
+    "301": 1,
+    "302": 1,
+    "303": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 247,
+      "end_line": 256,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "bpnn_layerforward",
+      "clauses": [
+        "shared(conn, n1, n2, l1)",
+        "private(k, j)",
+        "reduction(+ : sum)",
+        "schedule(static)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 294,
+      "end_line": 303,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "bpnn_adjust_weights",
+      "clauses": [
+        "shared(oldw, w, delta)",
+        "private(j, k)",
+        "firstprivate(ndelta, nly)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "delta",
+    "oldw",
+    "new_dw",
+    "layer_size"
+  ],
+  "private_variables": [
+    "j",
+    "k",
+    "sum",
+    "ndelta",
+    "nly"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "delta",
+      "expression": "delta[j]",
+      "access_type": "read",
+      "line_number": 299,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "bpnn_adjust_weights"
+    },
+    {
+      "variable": "oldw",
+      "expression": "oldw[k][j]",
+      "access_type": "read",
+      "line_number": 299,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "bpnn_adjust_weights"
+    },
+    {
+      "variable": "new_dw",
+      "expression": "new_dw",
+      "access_type": "write",
+      "line_number": 299,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "bpnn_adjust_weights"
+    },
+    {
+      "variable": "new_dw",
+      "expression": "new_dw",
+      "access_type": "read",
+      "line_number": 300,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "bpnn_adjust_weights"
+    },
+    {
+      "variable": "new_dw",
+      "expression": "new_dw",
+      "access_type": "read",
+      "line_number": 301,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "bpnn_adjust_weights"
+    },
+    {
+      "variable": "oldw",
+      "expression": "oldw[k][j]",
+      "access_type": "write",
+      "line_number": 301,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "bpnn_adjust_weights"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "In bpnn_adjust_weights (phase 1), new_dw is declared outside the parallel loop and omitted from private(...), making it shared across threads."
+  ]
+}

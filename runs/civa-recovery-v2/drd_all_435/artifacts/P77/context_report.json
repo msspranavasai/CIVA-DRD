@@ -1,0 +1,87 @@
+{
+  "program_id": "P77",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "libgen.h",
+    "math.h",
+    "memory.h",
+    "stddef.h",
+    "string.h",
+    "sys/time.h",
+    "omp.h",
+    "sys/resource.h",
+    "sys/utsname.h",
+    "time.h",
+    "unistd.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1
+  ],
+  "line_to_phase_map": {
+    "180": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 149,
+      "end_line": 150,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "fib",
+      "clauses": [
+        "untied",
+        "shared(x)",
+        "firstprivate(n)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 151,
+      "end_line": 152,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "fib",
+      "clauses": [
+        "untied",
+        "shared(x)",
+        "firstprivate(n)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 177,
+      "end_line": 180,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "fib0",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_taskwait",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "x",
+    "bots_cutoff_value"
+  ],
+  "private_variables": [
+    "n",
+    "d",
+    "y"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1]",
+    "MANUAL_CUTOFF is defined: two sibling untied tasks in fib() both declare shared(x) and access x concurrently at lines 150 and 152 under phase 1 initiated at line 180."
+  ]
+}

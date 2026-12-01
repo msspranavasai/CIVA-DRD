@@ -1,0 +1,178 @@
+{
+  "program_id": "P133",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "114": 0,
+    "115": 0,
+    "117": 1,
+    "118": 1,
+    "119": 1,
+    "121": 1,
+    "122": 1,
+    "123": 1,
+    "124": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 15,
+      "end_line": 19,
+      "phase_ids": [],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 23,
+      "end_line": 27,
+      "phase_ids": [],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 31,
+      "end_line": 35,
+      "phase_ids": [],
+      "function_name": "go_parallel_spread",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 39,
+      "end_line": 43,
+      "phase_ids": [],
+      "function_name": "go_parallel_close",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 47,
+      "end_line": 51,
+      "phase_ids": [],
+      "function_name": "go_parallel_master",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 113,
+      "end_line": 124,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_parallel_default",
+      "clauses": [
+        "default(shared)",
+        "private(i)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_for",
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "sum",
+    "mysum",
+    "known_sum"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "mysum",
+      "expression": "mysum",
+      "access_type": "write",
+      "line_number": 115,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_default"
+    },
+    {
+      "variable": "mysum",
+      "expression": "mysum",
+      "access_type": "read",
+      "line_number": 118,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_default"
+    },
+    {
+      "variable": "mysum",
+      "expression": "mysum",
+      "access_type": "write",
+      "line_number": 118,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_default"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 122,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_default"
+    },
+    {
+      "variable": "mysum",
+      "expression": "mysum",
+      "access_type": "read",
+      "line_number": 122,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_default"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "write",
+      "line_number": 122,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_default"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "In test_omp_parallel_default, mysum is shared due to default(shared) and omitted from private(i)."
+  ]
+}

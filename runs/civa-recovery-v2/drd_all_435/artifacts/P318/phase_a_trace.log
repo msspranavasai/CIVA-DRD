@@ -1,0 +1,22 @@
+COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_ref7e0hy/prog.c:197:20: error: unexpected OpenMP clause 'no_openmp_constructs' in directive '#pragma omp assume'
+  197 | #pragma omp assume no_openmp_constructs(cannot_assume)
+      |                    ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_ref7e0hy/prog.c:197:40: warning: extra tokens at the end of '#pragma omp assume' are ignored [-Wextra-tokens]
+  197 | #pragma omp assume no_openmp_constructs(cannot_assume)
+      |                                        ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_ref7e0hy/prog.c:216:20: error: unexpected OpenMP clause 'no_openmp_constructs' in directive '#pragma omp assume'
+  216 | #pragma omp assume no_openmp_constructs(can_assume)
+      |                    ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_ref7e0hy/prog.c:216:40: warning: extra tokens at the end of '#pragma omp assume' are ignored [-Wextra-tokens]
+  216 | #pragma omp assume no_openmp_constructs(can_assume)
+      |                                        ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_ref7e0hy/prog.c:233:20: error: unexpected OpenMP clause 'no_openmp_constructs' in directive '#pragma omp assume'
+  233 | #pragma omp assume no_openmp_constructs(can_assume)
+      |                    ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_ref7e0hy/prog.c:233:40: warning: extra tokens at the end of '#pragma omp assume' are ignored [-Wextra-tokens]
+  233 | #pragma omp assume no_openmp_constructs(can_assume)
+      |                                        ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_ref7e0hy/prog.c:253:20: error: unexpected OpenMP clause 'no_openmp_constructs' in directive '#pragma omp assume'
+  253 | #pragma omp assume no_openmp_constructs
+      |                    ^
+3 warnings and 4 errors generated.

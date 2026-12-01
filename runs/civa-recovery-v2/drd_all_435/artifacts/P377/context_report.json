@@ -1,0 +1,150 @@
+{
+  "program_id": "P377",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "181": 0,
+    "183": 1,
+    "184": 1,
+    "185": 1,
+    "186": 1,
+    "187": 1,
+    "188": 1,
+    "189": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 180,
+      "end_line": 189,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_add",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "n",
+    "errors",
+    "f",
+    "d",
+    "c",
+    "exp_n",
+    "exp_f",
+    "exp_d",
+    "exp_c"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "n",
+      "expression": "n",
+      "access_type": "read",
+      "line_number": 184,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_add"
+    },
+    {
+      "variable": "n",
+      "expression": "n",
+      "access_type": "write",
+      "line_number": 184,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_add"
+    },
+    {
+      "variable": "f",
+      "expression": "f",
+      "access_type": "read",
+      "line_number": 185,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_add"
+    },
+    {
+      "variable": "f",
+      "expression": "f",
+      "access_type": "write",
+      "line_number": 185,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_add"
+    },
+    {
+      "variable": "d",
+      "expression": "d",
+      "access_type": "read",
+      "line_number": 186,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_add"
+    },
+    {
+      "variable": "d",
+      "expression": "d",
+      "access_type": "write",
+      "line_number": 186,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_add"
+    },
+    {
+      "variable": "c",
+      "expression": "c",
+      "access_type": "read",
+      "line_number": 187,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_add"
+    },
+    {
+      "variable": "c",
+      "expression": "c",
+      "access_type": "write",
+      "line_number": 187,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_add"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "In test_add(), #pragma omp loop distributes iterations of the loop across threads in the parallel region without reduction or synchronization on shared variables n, f, d, and c."
+  ]
+}

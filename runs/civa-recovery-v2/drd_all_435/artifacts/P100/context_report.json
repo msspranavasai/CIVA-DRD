@@ -1,0 +1,249 @@
+{
+  "program_id": "P100",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "errno.h",
+    "time.h",
+    "windows.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "28": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "32": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0,
+    "37": 0,
+    "38": 0,
+    "39": 0,
+    "40": 0,
+    "41": 0,
+    "42": 0,
+    "43": 0,
+    "45": 0,
+    "46": 0,
+    "53": 0,
+    "54": 0,
+    "55": 0,
+    "57": 0,
+    "59": 0,
+    "60": 0,
+    "61": 0,
+    "62": 0,
+    "63": 0,
+    "65": 0,
+    "66": 0,
+    "67": 0,
+    "69": 0,
+    "70": 0,
+    "71": 0,
+    "73": 0,
+    "74": 0,
+    "75": 0,
+    "77": 0,
+    "78": 0,
+    "79": 0,
+    "81": 0,
+    "82": 0,
+    "84": 0,
+    "85": 0,
+    "87": 0,
+    "88": 0,
+    "90": 0,
+    "91": 0,
+    "92": 0,
+    "93": 0,
+    "94": 0,
+    "95": 0,
+    "96": 0,
+    "97": 1,
+    "98": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 52,
+      "end_line": 98,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "shared"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 58,
+      "end_line": 62,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 64,
+      "end_line": 66,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "if",
+        "depend"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 68,
+      "end_line": 74,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "depend"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 76,
+      "end_line": 78,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "if",
+        "depend"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 80,
+      "end_line": 85,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "shared",
+        "depend"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 86,
+      "end_line": 88,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "if",
+        "depend"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_single",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "a",
+    "b",
+    "task_grabbed",
+    "task_can_proceed",
+    "task2_grabbed",
+    "task2_can_proceed"
+  ],
+  "private_variables": [
+    "sleeptime",
+    "flag",
+    "flag_value",
+    "timelimit",
+    "secs",
+    "argc",
+    "argv",
+    "num_threads",
+    "a_value"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "b",
+      "expression": "b++",
+      "access_type": "atomic_read",
+      "line_number": 73,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "b",
+      "expression": "b++",
+      "access_type": "atomic_write",
+      "line_number": 73,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "a",
+      "expression": "a++",
+      "access_type": "atomic_read",
+      "line_number": 84,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "a",
+      "expression": "a++",
+      "access_type": "atomic_write",
+      "line_number": 84,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "a",
+      "expression": "a",
+      "access_type": "atomic_read",
+      "line_number": 90,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Local variables `flag_value`, `timelimit`, and `secs` inside `wait_on_flag` are thread-local stack variables and not shared candidates; pointer dereferences `*flag` on lines 34 and 45 access global shared flags."
+  ]
+}

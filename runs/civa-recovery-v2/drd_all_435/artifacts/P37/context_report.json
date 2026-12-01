@@ -1,0 +1,60 @@
+{
+  "program_id": "P37",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "12": 0,
+    "13": 0,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 8,
+      "end_line": 28,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 11,
+      "end_line": 20,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_barrier"
+  ],
+  "shared_variables": [],
+  "private_variables": [],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "No user-defined shared or private variables accessed in parallel regions."
+  ]
+}

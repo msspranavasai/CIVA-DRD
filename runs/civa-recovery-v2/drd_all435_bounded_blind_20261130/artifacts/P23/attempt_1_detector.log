@@ -1,0 +1,50 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+allocator large created: 0x0
+th 0, ptr 0x75ad400080
+th 3, ptr 0x75ad904080
+th 2, ptr 0x75ada08080
+th 1, ptr 0x75ad800080
+th 7, ptr 0x75ad608080
+th 4, ptr 0x75ad504080
+th 6, ptr 0x75adc00080
+th 5, ptr 0x75add04080
+allocator large aligned 128 created: 0x0
+allocator large aligned 64 created: 0x0
+th 0, ptr 0x75adc00080
+th 3, ptr 0x75add04080
+th 2, ptr 0x75ade08080
+th 1, ptr 0x75ad904080
+th 6, ptr 0x75ad400080
+th 4, ptr 0x75ad800080
+th 5, ptr 0x75ad504080
+th 7, ptr 0x75ada08080
+passed
+
+allocator large created: 0x0
+th 3, ptr 0x7ac7504080
+th 2, ptr 0x7ac7904080
+th 0, ptr 0x7ac7800080
+th 1, ptr 0x7ac7400080
+th 4, ptr 0x7ac7608080
+th 7, ptr 0x7ac7a08080
+th 6, ptr 0x7ac7d04080
+th 5, ptr 0x7ac7c00080
+allocator large aligned 128 created: 0x0
+allocator large aligned 64 created: 0x0
+th 3, ptr 0x7ac7c00080
+th 0, ptr 0x7ac7d04080
+th 7, ptr 0x7ac7800080
+th 1, ptr 0x7ac7400080
+th 4, ptr 0x7ac7904080
+th 5, ptr 0x7ac7504080
+th 2, ptr 0x7ac7e08080
+th 6, ptr 0x7ac7a08080
+passed
+
+--- STDERR ---
+

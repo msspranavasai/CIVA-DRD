@@ -1,0 +1,361 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P288",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P288.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P288/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P288/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P288/attempt_3_instrumented.c",
+  "first_attempt_verdict": "VALIDATION_ERROR",
+  "final_verdict": "VALIDATION_ERROR",
+  "total_attempts": 3,
+  "repair_attempts_used": 2,
+  "compile_succeeded": false,
+  "validation_passed": false,
+  "runtime_succeeded": false,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "NO_RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "OpenMP V&V"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "VALIDATION_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `NO_RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "VALIDATION_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `NO_RACE`."
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P288",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "6678c6d22fb6fbf6",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P288/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "Zero `drace_*` memory event calls found in instrumented source, but 3 shared memory access candidates were identified."
+          }
+        ],
+        "summary": "Found 1 validation error(s): Zero `drace_*` memory event calls found in instrumented source, but 3 shared memory access candidates were identified.",
+        "suggested_fixes": [
+          "Zero `drace_*` memory event calls found in instrumented source, but 3 shared memory access candidates were identified."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 0,
+              "memory_event_calls": 0
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": []
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "task": 1
+              },
+              "instrumented_pragmas": {
+                "task": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "Zero `drace_*` memory event calls found in instrumented source, but 3 shared memory access candidates were identified."
+            ],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 3,
+              "inserted_memory_calls_count": 0
+            }
+          }
+        },
+        "all_errors": [
+          "Zero `drace_*` memory event calls found in instrumented source, but 3 shared memory access candidates were identified."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "NO_RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `NO_RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0085
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P288",
+      "attempt_number": 2,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "0015128dfbff1e50",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P288/attempt_2_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "These shared accesses have no `drace_*` call for that location and line: test_arr[i] (line 182), test_num (line 180). Instrument every listed access, including accesses inside locked regions."
+          }
+        ],
+        "summary": "Found 1 validation error(s): These shared accesses have no `drace_*` call for that location and line: test_arr[i] (line 182), test_num (line 180). Instrument every listed access, including accesses inside locked regions.",
+        "suggested_fixes": [
+          "These shared accesses have no `drace_*` call for that location and line: test_arr[i] (line 182), test_num (line 180). Instrument every listed access, including accesses inside locked regions."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 3,
+              "memory_event_calls": 3
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "task": 1
+              },
+              "instrumented_pragmas": {
+                "task": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "These shared accesses have no `drace_*` call for that location and line: test_arr[i] (line 182), test_num (line 180). Instrument every listed access, including accesses inside locked regions."
+            ],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 3,
+              "inserted_memory_calls_count": 3
+            }
+          }
+        },
+        "all_errors": [
+          "These shared accesses have no `drace_*` call for that location and line: test_arr[i] (line 182), test_num (line 180). Instrument every listed access, including accesses inside locked regions."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "NO_RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `NO_RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0057
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P288",
+      "attempt_number": 3,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "a88d0efc086de181",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P288/attempt_3_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "These shared accesses have no `drace_*` call for that location and line: test_arr[i] (line 182), test_num (line 180). Instrument every listed access, including accesses inside locked regions."
+          }
+        ],
+        "summary": "Found 1 validation error(s): These shared accesses have no `drace_*` call for that location and line: test_arr[i] (line 182), test_num (line 180). Instrument every listed access, including accesses inside locked regions.",
+        "suggested_fixes": [
+          "These shared accesses have no `drace_*` call for that location and line: test_arr[i] (line 182), test_num (line 180). Instrument every listed access, including accesses inside locked regions."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 6,
+              "memory_event_calls": 6
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "task": 1
+              },
+              "instrumented_pragmas": {
+                "task": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "These shared accesses have no `drace_*` call for that location and line: test_arr[i] (line 182), test_num (line 180). Instrument every listed access, including accesses inside locked regions."
+            ],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 3,
+              "inserted_memory_calls_count": 6
+            }
+          }
+        },
+        "all_errors": [
+          "These shared accesses have no `drace_*` call for that location and line: test_arr[i] (line 182), test_num (line 180). Instrument every listed access, including accesses inside locked regions."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "NO_RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `NO_RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0086
+    }
+  ],
+  "total_duration_sec": 90.1844,
+  "timestamp_utc": "2026-11-30T20:03:55.327282+00:00",
+  "tags": [
+    "openmp",
+    "no_race",
+    "OpenMP V&V",
+    "c",
+    "phase_a:EMPTY_TRACE"
+  ],
+  "agent_error": null
+}

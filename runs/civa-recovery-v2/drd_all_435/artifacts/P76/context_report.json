@@ -1,0 +1,145 @@
+{
+  "program_id": "P76",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "113": 0,
+    "114": 0,
+    "115": 0,
+    "116": 0,
+    "118": 0,
+    "119": 0,
+    "120": 0,
+    "121": 0,
+    "123": 0,
+    "124": 0,
+    "125": 0,
+    "126": 0,
+    "127": 0,
+    "128": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 15,
+      "end_line": 19,
+      "phase_ids": [],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 23,
+      "end_line": 27,
+      "phase_ids": [],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 31,
+      "end_line": 35,
+      "phase_ids": [],
+      "function_name": "go_parallel_spread",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 39,
+      "end_line": 43,
+      "phase_ids": [],
+      "function_name": "go_parallel_close",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 47,
+      "end_line": 51,
+      "phase_ids": [],
+      "function_name": "go_parallel_master",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 112,
+      "end_line": 128,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_omp_master_3",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "executing_thread",
+    "tid_result"
+  ],
+  "private_variables": [
+    "tid",
+    "i",
+    "num_failed"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "tid_result",
+      "expression": "tid_result",
+      "access_type": "read",
+      "line_number": 119,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_master_3"
+    },
+    {
+      "variable": "tid_result",
+      "expression": "tid_result",
+      "access_type": "write",
+      "line_number": 119,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_master_3"
+    },
+    {
+      "variable": "executing_thread",
+      "expression": "executing_thread",
+      "access_type": "write",
+      "line_number": 126,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_master_3"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "In test_omp_master_3(), tid_result and nthreads are incremented inside #pragma omp critical, while executing_thread is written on line 126 by all threads without synchronization or a #pragma omp master directive."
+  ]
+}

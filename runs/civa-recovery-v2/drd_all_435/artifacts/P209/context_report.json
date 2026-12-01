@@ -1,0 +1,149 @@
+{
+  "program_id": "P209",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "limits.h",
+    "stdbool.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "time.h",
+    "sys/time.h",
+    "math.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "304": 0,
+    "305": 0,
+    "306": 0,
+    "307": 0,
+    "308": 0,
+    "309": 0,
+    "310": 0,
+    "311": 0,
+    "312": 0,
+    "313": 0,
+    "314": 0,
+    "315": 0,
+    "316": 0,
+    "317": 0,
+    "318": 0,
+    "319": 0,
+    "320": 0,
+    "321": 0,
+    "322": 0,
+    "323": 0,
+    "324": 0,
+    "325": 0,
+    "326": 0,
+    "327": 0,
+    "328": 0,
+    "329": 0,
+    "330": 0,
+    "331": 0,
+    "332": 0,
+    "333": 0,
+    "334": 0,
+    "335": 0,
+    "336": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 302,
+      "end_line": 336,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "kernel_cpu",
+      "clauses": [
+        "private(i, j, k)",
+        "private(first_i, rA, fA)",
+        "private(pointer, first_j, rB, qB)",
+        "private(r2, u2, fs, fxij, fyij, fzij, d)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "alpha",
+    "a2",
+    "vij"
+  ],
+  "private_variables": [
+    "l",
+    "i",
+    "j",
+    "k",
+    "first_i",
+    "rA",
+    "fA",
+    "pointer",
+    "first_j",
+    "rB",
+    "qB",
+    "r2",
+    "u2",
+    "fs",
+    "fxij",
+    "fyij",
+    "fzij",
+    "d"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "a2",
+      "expression": "a2",
+      "access_type": "read",
+      "line_number": 320,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_cpu"
+    },
+    {
+      "variable": "vij",
+      "expression": "vij",
+      "access_type": "write",
+      "line_number": 321,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_cpu"
+    },
+    {
+      "variable": "vij",
+      "expression": "vij",
+      "access_type": "read",
+      "line_number": 322,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_cpu"
+    },
+    {
+      "variable": "vij",
+      "expression": "vij",
+      "access_type": "read",
+      "line_number": 329,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_cpu"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Variable vij in kernel_cpu is omitted from the private(...) clauses on lines 302-303 and is therefore shared across threads; private pointers rA, fA, rB, qB dereference shared heap arrays rv, fv, qv."
+  ]
+}

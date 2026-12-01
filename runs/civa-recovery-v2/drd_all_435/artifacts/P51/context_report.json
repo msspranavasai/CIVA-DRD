@@ -1,0 +1,86 @@
+{
+  "program_id": "P51",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "6": 0,
+    "7": 0,
+    "10": 1,
+    "11": 1,
+    "12": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 5,
+      "end_line": 7,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 9,
+      "end_line": 12,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_threads",
+        "shared"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "var"
+  ],
+  "private_variables": [
+    "argc",
+    "argv",
+    "error"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "var",
+      "expression": "var++",
+      "access_type": "read",
+      "line_number": 11,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "var",
+      "expression": "var++",
+      "access_type": "write",
+      "line_number": 11,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Shared variable 'var' is incremented without synchronization inside phase 1 (line 11)."
+  ]
+}

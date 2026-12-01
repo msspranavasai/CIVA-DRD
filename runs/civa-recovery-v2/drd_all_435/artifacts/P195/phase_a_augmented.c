@@ -1,0 +1,28 @@
+#include <omp.h>
+#include <stdio.h>
+
+#define N 200
+#define C 20
+int main() {
+  int i, l0 = 0, l1 = 0;
+#pragma omp parallel num_threads(8)
+  { //phase id:0
+#pragma omp for schedule(nonmonotonic : dynamic, C) nowait
+    for (i = 0; i < N; ++i) { //phase id:0
+#pragma omp atomic
+      l0++; //phase id:0
+    } //phase id:0
+#pragma omp for schedule(nonmonotonic : dynamic, C) nowait
+    for (i = 0; i < N * N; ++i) { //phase id:0
+#pragma omp atomic
+      l1++; //phase id:0
+    } //phase id:0
+  } //phase id:1
+  if (l0 != N || l1 != N * N) {
+    printf("failed l0 = %d, l1 = %d, should be %d %d\n", l0, l1, N, N * N);
+    return 1;
+  } else {
+    printf("passed\n");
+    return 0;
+  }
+}

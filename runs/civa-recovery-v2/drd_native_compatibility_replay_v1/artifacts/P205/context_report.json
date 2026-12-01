@@ -1,0 +1,26 @@
+{
+  "program_id": "P205",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1."
+  ]
+}

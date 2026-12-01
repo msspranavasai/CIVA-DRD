@@ -1,0 +1,362 @@
+
+------------------------------------------------------------------------------
+Starting Experiment : drd_all435_bounded_blind_20261130
+Programs Selected   : 435 (selector: 'all')
+Evaluation Mode     : blind_evaluation
+Benchmarks Folder   : /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs
+Ground-Truth CSV    : /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/key.csv
+Output Directory    : /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130
+Execution Timeout   : 45s per native run (Phase A and Phase C)
+Native Runs/Attempt : 2
+Total Program Budget: 300s including all phases and LLM work
+Workload Profile    : bounded
+------------------------------------------------------------------------------
+
+  P1: starting | 0s elapsed | 300s budget left
+  P1: Phase A/B preparation | 0s elapsed | 300s budget left
+  P1: complete | 0s elapsed
+[  1/435] P1    (P1.c     | openmp   | GT: NO_RACE) -> Verdict: COMPILE_ERROR  [INCONCLUSIVE] | Attempts: 1 | Races: - | 0.22s
+  P2: starting | 0s elapsed | 300s budget left
+  P2: Phase A/B preparation | 0s elapsed | 300s budget left
+  P2: context analysis | 0s elapsed | 300s budget left
+  P2: context analysis | 15s elapsed | 285s budget left
+  P2: instrumentation | 17s elapsed | 283s budget left
+  P2: review and validation | 26s elapsed | 274s budget left
+  P2: compilation | 26s elapsed | 274s budget left
+  P2: native execution | 26s elapsed | 274s budget left
+  P2: complete | 26s elapsed
+[  2/435] P2    (P2.c     | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 1 | Races: - | 26.18s
+  P3: starting | 0s elapsed | 300s budget left
+  P3: Phase A/B preparation | 0s elapsed | 300s budget left
+  P3: Phase A/B preparation | 15s elapsed | 285s budget left
+  P3: Phase A/B preparation | 30s elapsed | 270s budget left
+  P3: context analysis | 45s elapsed | 255s budget left
+  P3: context analysis | 60s elapsed | 240s budget left
+  P3: instrumentation | 69s elapsed | 231s budget left
+  P3: instrumentation | 84s elapsed | 216s budget left
+  P3: review and validation | 91s elapsed | 209s budget left
+  P3: validation repair | 91s elapsed | 209s budget left
+  P3: validation repair | 106s elapsed | 194s budget left
+  P3: review and validation | 113s elapsed | 187s budget left
+  P3: compilation | 113s elapsed | 187s budget left
+  P3: native execution | 113s elapsed | 187s budget left
+  P3: native execution | 128s elapsed | 172s budget left
+  P3: native execution | 144s elapsed | 156s budget left
+  P3: complete | 158s elapsed
+[  3/435] P3    (P3.c     | openmp   | GT: NO_RACE) -> Verdict: TIMEOUT        [INCONCLUSIVE] | Attempts: 2 | Races: - | 158.32s
+  P4: starting | 0s elapsed | 300s budget left
+  P4: Phase A/B preparation | 0s elapsed | 300s budget left
+  P4: context analysis | 0s elapsed | 300s budget left
+  P4: instrumentation | 14s elapsed | 286s budget left
+  P4: review and validation | 28s elapsed | 272s budget left
+  P4: compilation | 28s elapsed | 272s budget left
+  P4: native execution | 29s elapsed | 271s budget left
+  P4: complete | 29s elapsed
+[  4/435] P4    (P4.c     | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 0: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P4.c:41 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P4.c:49 | 28.74s
+  P5: starting | 0s elapsed | 300s budget left
+  P5: Phase A/B preparation | 0s elapsed | 300s budget left
+  P5: context analysis | 1s elapsed | 299s budget left
+  P5: context analysis | 16s elapsed | 284s budget left
+  P5: instrumentation | 18s elapsed | 282s budget left
+  P5: instrumentation | 33s elapsed | 267s budget left
+  P5: instrumentation | 48s elapsed | 252s budget left
+  P5: instrumentation | 63s elapsed | 237s budget left
+  P5: instrumentation | 78s elapsed | 222s budget left
+  P5: instrumentation | 93s elapsed | 207s budget left
+  P5: instrumentation | 108s elapsed | 192s budget left
+  P5: review and validation | 123s elapsed | 177s budget left
+  P5: validation repair | 123s elapsed | 177s budget left
+  P5: validation repair | 138s elapsed | 162s budget left
+  P5: review and validation | 140s elapsed | 160s budget left
+  P5: compilation | 140s elapsed | 160s budget left
+  P5: compile repair | 141s elapsed | 159s budget left
+  P5: review and validation | 152s elapsed | 148s budget left
+  P5: validation repair | 152s elapsed | 148s budget left
+  P5: validation repair | 167s elapsed | 133s budget left
+  P5: review and validation | 172s elapsed | 128s budget left
+  P5: compilation | 172s elapsed | 128s budget left
+  P5: native execution | 172s elapsed | 128s budget left
+  P5: complete | 173s elapsed
+[  5/435] P5    (P5.cpp   | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 4 | Races: - | 172.60s
+  P6: starting | 0s elapsed | 300s budget left
+  P6: Phase A/B preparation | 0s elapsed | 300s budget left
+  P6: context analysis | 1s elapsed | 299s budget left
+  P6: instrumentation | 14s elapsed | 286s budget left
+  P6: instrumentation | 29s elapsed | 271s budget left
+  P6: review and validation | 33s elapsed | 267s budget left
+  P6: validation repair | 33s elapsed | 267s budget left
+  P6: review and validation | 46s elapsed | 254s budget left
+  P6: validation repair | 46s elapsed | 254s budget left
+  P6: validation repair | 61s elapsed | 239s budget left
+  P6: review and validation | 63s elapsed | 237s budget left
+  P6: complete | 63s elapsed
+[  6/435] P6    (P6.c     | openmp   | GT: NO_RACE) -> Verdict: VALIDATION_ERROR [INCONCLUSIVE] | Attempts: 3 | Races: - | 62.60s
+  P7: starting | 0s elapsed | 300s budget left
+  P7: Phase A/B preparation | 0s elapsed | 300s budget left
+  P7: context analysis | 1s elapsed | 299s budget left
+  P7: context analysis | 16s elapsed | 284s budget left
+  P7: instrumentation | 25s elapsed | 275s budget left
+  P7: instrumentation | 40s elapsed | 260s budget left
+  P7: review and validation | 40s elapsed | 260s budget left
+  P7: validation repair | 40s elapsed | 260s budget left
+  P7: validation repair | 55s elapsed | 245s budget left
+  P7: review and validation | 66s elapsed | 234s budget left
+  P7: validation repair | 66s elapsed | 234s budget left
+  P7: validation repair | 81s elapsed | 219s budget left
+  P7: review and validation | 92s elapsed | 208s budget left
+  P7: complete | 92s elapsed
+[  7/435] P7    (P7.c     | openmp   | GT: RACE   ) -> Verdict: VALIDATION_ERROR [INCONCLUSIVE] | Attempts: 3 | Races: - | 91.86s
+  P8: starting | 0s elapsed | 300s budget left
+  P8: Phase A/B preparation | 0s elapsed | 300s budget left
+  P8: complete | 0s elapsed
+[  8/435] P8    (P8.c     | openmp   | GT: NO_RACE) -> Verdict: COMPILE_ERROR  [INCONCLUSIVE] | Attempts: 1 | Races: - | 0.22s
+  P9: starting | 0s elapsed | 300s budget left
+  P9: Phase A/B preparation | 0s elapsed | 300s budget left
+  P9: context analysis | 0s elapsed | 300s budget left
+  P9: instrumentation | 13s elapsed | 287s budget left
+  P9: review and validation | 24s elapsed | 276s budget left
+  P9: compilation | 24s elapsed | 276s budget left
+  P9: native execution | 24s elapsed | 276s budget left
+  P9: complete | 25s elapsed
+[  9/435] P9    (P9.c     | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 1 | Races: - | 24.57s
+  P10: starting | 0s elapsed | 300s budget left
+  P10: Phase A/B preparation | 0s elapsed | 300s budget left
+  P10: context analysis | 1s elapsed | 299s budget left
+  P10: context analysis | 16s elapsed | 284s budget left
+  P10: instrumentation | 18s elapsed | 282s budget left
+  P10: instrumentation | 33s elapsed | 267s budget left
+  P10: review and validation | 40s elapsed | 260s budget left
+  P10: compilation | 40s elapsed | 260s budget left
+  P10: native execution | 40s elapsed | 260s budget left
+  P10: complete | 40s elapsed
+[ 10/435] P10   (P10.c    | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 0: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P10.c:142 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P10.c:142 | 39.92s
+  P11: starting | 0s elapsed | 300s budget left
+  P11: Phase A/B preparation | 0s elapsed | 300s budget left
+  P11: context analysis | 1s elapsed | 299s budget left
+  P11: context analysis | 16s elapsed | 284s budget left
+  P11: context analysis | 31s elapsed | 269s budget left
+  P11: instrumentation | 34s elapsed | 266s budget left
+  P11: review and validation | 44s elapsed | 256s budget left
+  P11: compilation | 44s elapsed | 256s budget left
+  P11: native execution | 45s elapsed | 255s budget left
+  P11: complete | 45s elapsed
+[ 11/435] P11   (P11.c    | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 1 | Races: - | 44.73s
+  P12: starting | 0s elapsed | 300s budget left
+  P12: Phase A/B preparation | 0s elapsed | 300s budget left
+  P12: context analysis | 1s elapsed | 299s budget left
+  P12: context analysis | 16s elapsed | 284s budget left
+  P12: instrumentation | 18s elapsed | 282s budget left
+  P12: instrumentation | 33s elapsed | 267s budget left
+  P12: review and validation | 45s elapsed | 255s budget left
+  P12: compilation | 45s elapsed | 255s budget left
+  P12: native execution | 45s elapsed | 255s budget left
+  P12: complete | 45s elapsed
+[ 12/435] P12   (P12.c    | pthreads | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 1: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P12.c:31 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P12.c:67 | 45.12s
+  P13: starting | 0s elapsed | 300s budget left
+  P13: Phase A/B preparation | 0s elapsed | 300s budget left
+  P13: context analysis | 1s elapsed | 299s budget left
+  P13: context analysis | 16s elapsed | 284s budget left
+  P13: instrumentation | 30s elapsed | 270s budget left
+  P13: instrumentation | 45s elapsed | 255s budget left
+  P13: review and validation | 54s elapsed | 246s budget left
+  P13: compilation | 54s elapsed | 246s budget left
+  P13: native execution | 54s elapsed | 246s budget left
+  P13: complete | 54s elapsed
+[ 13/435] P13   (P13.c    | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 1: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P13.c:152 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P13.c:152 | 54.29s
+  P14: starting | 0s elapsed | 300s budget left
+  P14: Phase A/B preparation | 0s elapsed | 300s budget left
+  P14: context analysis | 1s elapsed | 299s budget left
+  P14: context analysis | 16s elapsed | 284s budget left
+  P14: instrumentation | 21s elapsed | 279s budget left
+  P14: instrumentation | 36s elapsed | 264s budget left
+  P14: review and validation | 41s elapsed | 259s budget left
+  P14: compilation | 41s elapsed | 259s budget left
+  P14: native execution | 41s elapsed | 259s budget left
+  P14: complete | 41s elapsed
+[ 14/435] P14   (P14.c    | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 1: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P14.c:142 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P14.c:142 | 41.24s
+  P15: starting | 0s elapsed | 300s budget left
+  P15: Phase A/B preparation | 0s elapsed | 300s budget left
+  P15: context analysis | 1s elapsed | 299s budget left
+  P15: context analysis | 16s elapsed | 284s budget left
+  P15: instrumentation | 19s elapsed | 281s budget left
+  P15: review and validation | 31s elapsed | 269s budget left
+  P15: validation repair | 31s elapsed | 269s budget left
+  P15: interrupted | 37s elapsed
+
+Interrupted. Completed results and a partial summary have been saved.
+Resume with --experiment-id drd_all435_bounded_blind_20261130 --resume and the same selection.
+
+------------------------------------------------------------------------------
+Starting Experiment : drd_all435_bounded_blind_20261130
+Programs Selected   : 435 (selector: 'all')
+Evaluation Mode     : blind_evaluation
+Benchmarks Folder   : /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs
+Ground-Truth CSV    : /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/key.csv
+Output Directory    : /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130
+Execution Timeout   : 45s per native run (Phase A and Phase C)
+Native Runs/Attempt : 2
+Total Program Budget: 300s including all phases and LLM work
+Workload Profile    : bounded
+Parallel Workers    : 4 (default native OpenMP threads/program: 4)
+------------------------------------------------------------------------------
+
+[  1/435] P1    (P1.c     | openmp   | GT: NO_RACE) -> Verdict: COMPILE_ERROR  [INCONCLUSIVE] | Attempts: 1 | Races: - | 0.22s
+[  2/435] P2    (P2.c     | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 1 | Races: - | 26.18s
+[  3/435] P3    (P3.c     | openmp   | GT: NO_RACE) -> Verdict: TIMEOUT        [INCONCLUSIVE] | Attempts: 2 | Races: - | 158.32s
+[  4/435] P4    (P4.c     | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 0: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P4.c:41 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P4.c:49 | 28.74s
+[  5/435] P5    (P5.cpp   | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 4 | Races: - | 172.60s
+[  6/435] P6    (P6.c     | openmp   | GT: NO_RACE) -> Verdict: VALIDATION_ERROR [INCONCLUSIVE] | Attempts: 3 | Races: - | 62.60s
+[  7/435] P7    (P7.c     | openmp   | GT: RACE   ) -> Verdict: VALIDATION_ERROR [INCONCLUSIVE] | Attempts: 3 | Races: - | 91.86s
+[  8/435] P8    (P8.c     | openmp   | GT: NO_RACE) -> Verdict: COMPILE_ERROR  [INCONCLUSIVE] | Attempts: 1 | Races: - | 0.22s
+[  9/435] P9    (P9.c     | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 1 | Races: - | 24.57s
+[ 10/435] P10   (P10.c    | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 0: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P10.c:142 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P10.c:142 | 39.92s
+[ 11/435] P11   (P11.c    | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 1 | Races: - | 44.73s
+[ 12/435] P12   (P12.c    | pthreads | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 1: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P12.c:31 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P12.c:67 | 45.12s
+[ 13/435] P13   (P13.c    | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 1: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P13.c:152 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P13.c:152 | 54.29s
+[ 14/435] P14   (P14.c    | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 1: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P14.c:142 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P14.c:142 | 41.24s
+  P15: starting | 0s elapsed | 300s budget left
+  P16: starting | 0s elapsed | 300s budget left
+  P15: Phase A/B preparation | 0s elapsed | 300s budget left
+  P16: Phase A/B preparation | 0s elapsed | 300s budget left
+  P17: starting | 0s elapsed | 300s budget left
+  P17: Phase A/B preparation | 0s elapsed | 300s budget left
+  P18: starting | 0s elapsed | 300s budget left
+  P18: Phase A/B preparation | 0s elapsed | 300s budget left
+  P16: context analysis | 1s elapsed | 299s budget left
+  P18: context analysis | 1s elapsed | 299s budget left
+  P17: context analysis | 1s elapsed | 299s budget left
+  P15: context analysis | 1s elapsed | 299s budget left
+  P16: instrumentation | 13s elapsed | 287s budget left
+  P15: instrumentation | 14s elapsed | 286s budget left
+  P18: context analysis | 16s elapsed | 284s budget left
+  P17: context analysis | 16s elapsed | 284s budget left
+  P17: instrumentation | 17s elapsed | 283s budget left
+  P15: review and validation | 23s elapsed | 277s budget left
+  P15: validation repair | 23s elapsed | 277s budget left
+  P16: instrumentation | 28s elapsed | 272s budget left
+  P18: context analysis | 31s elapsed | 269s budget left
+  P18: instrumentation | 31s elapsed | 269s budget left
+  P17: instrumentation | 32s elapsed | 268s budget left
+  P15: review and validation | 36s elapsed | 264s budget left
+  P15: compilation | 36s elapsed | 264s budget left
+  P15: native execution | 36s elapsed | 264s budget left
+  P15: complete | 36s elapsed
+[ 15/435] P15   (P15.c    | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 2 | Races: phase 1: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P15.c:10 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P15.c:8 | 36.32s
+  P19: starting | 0s elapsed | 300s budget left
+  P19: Phase A/B preparation | 0s elapsed | 300s budget left
+  P19: context analysis | 3s elapsed | 297s budget left
+  P16: instrumentation | 43s elapsed | 257s budget left
+  P18: review and validation | 45s elapsed | 255s budget left
+  P18: compilation | 45s elapsed | 255s budget left
+  P18: native execution | 45s elapsed | 255s budget left
+  P18: complete | 45s elapsed
+[ 16/435] P18   (P18.c    | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 0: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P18.c:142 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P18.c:162 | 45.37s
+  P20: starting | 0s elapsed | 300s budget left
+  P20: Phase A/B preparation | 0s elapsed | 300s budget left
+  P20: context analysis | 0s elapsed | 300s budget left
+  P17: instrumentation | 47s elapsed | 253s budget left
+  P17: review and validation | 50s elapsed | 250s budget left
+  P17: validation repair | 50s elapsed | 250s budget left
+  P16: review and validation | 52s elapsed | 248s budget left
+  P16: validation repair | 52s elapsed | 248s budget left
+  P20: instrumentation | 14s elapsed | 286s budget left
+  P17: review and validation | 64s elapsed | 236s budget left
+  P17: validation repair | 64s elapsed | 236s budget left
+  P19: context analysis | window 2/13 | 29s elapsed | 271s budget left
+  P20: review and validation | 20s elapsed | 280s budget left
+  P20: compilation | 20s elapsed | 280s budget left
+  P20: native execution | 21s elapsed | 279s budget left
+  P20: complete | 21s elapsed
+[ 17/435] P20   (P20.c    | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 1 | Races: - | 20.79s
+  P21: starting | 0s elapsed | 300s budget left
+  P21: Phase A/B preparation | 0s elapsed | 300s budget left
+  P16: validation repair | 67s elapsed | 233s budget left
+  P16: review and validation | 69s elapsed | 231s budget left
+  P16: compilation | 69s elapsed | 231s budget left
+  P16: native execution | 69s elapsed | 231s budget left
+  P16: complete | 70s elapsed
+[ 18/435] P16   (P16.c    | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 2 | Races: phase 0: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P16.c:142 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P16.c:142 | 69.52s
+  P22: starting | 0s elapsed | 300s budget left
+  P22: Phase A/B preparation | 0s elapsed | 300s budget left
+  P22: context analysis | 0s elapsed | 300s budget left
+  P17: review and validation | 79s elapsed | 221s budget left
+  P17: complete | 79s elapsed
+[ 19/435] P17   (P17.c    | openmp   | GT: NO_RACE) -> Verdict: VALIDATION_ERROR [INCONCLUSIVE] | Attempts: 3 | Races: - | 79.13s
+  P23: starting | 0s elapsed | 300s budget left
+  P23: Phase A/B preparation | 0s elapsed | 300s budget left
+  P23: context analysis | 1s elapsed | 299s budget left
+  P19: context analysis | window 2/13 | 44s elapsed | 256s budget left
+  P21: Phase A/B preparation | 15s elapsed | 285s budget left
+  P22: context analysis | 15s elapsed | 285s budget left
+  P22: instrumentation | 21s elapsed | 279s budget left
+  P23: context analysis | 16s elapsed | 284s budget left
+  P19: context analysis | window 2/13 | 59s elapsed | 241s budget left
+  P21: Phase A/B preparation | 30s elapsed | 270s budget left
+  P23: instrumentation | 26s elapsed | 274s budget left
+  P22: instrumentation | 36s elapsed | 264s budget left
+  P19: context analysis | window 2/13 | 74s elapsed | 226s budget left
+  P21: context analysis | 45s elapsed | 255s budget left
+  P21: instrumentation | 45s elapsed | 255s budget left
+  P21: review and validation | 45s elapsed | 255s budget left
+  P21: validation repair | 46s elapsed | 254s budget left
+  P21: review and validation | 46s elapsed | 254s budget left
+  P23: instrumentation | 41s elapsed | 259s budget left
+  P22: instrumentation | 51s elapsed | 249s budget left
+  P19: context analysis | window 2/13 | 89s elapsed | 211s budget left
+  P19: instrumentation | 93s elapsed | 207s budget left
+  P21: review and validation | window 2/5 | 65s elapsed | 235s budget left
+  P23: review and validation | 53s elapsed | 247s budget left
+  P23: compilation | 53s elapsed | 247s budget left
+  P23: native execution | 53s elapsed | 247s budget left
+  P23: complete | 53s elapsed
+[ 20/435] P23   (P23.c    | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 1 | Races: - | 53.14s
+  P24: starting | 0s elapsed | 300s budget left
+  P24: Phase A/B preparation | 0s elapsed | 300s budget left
+  P24: context analysis | 0s elapsed | 300s budget left
+  P22: instrumentation | 66s elapsed | 234s budget left
+  P24: instrumentation | 15s elapsed | 285s budget left
+  P21: review and validation | window 4/5 | 81s elapsed | 219s budget left
+  P22: instrumentation | 81s elapsed | 219s budget left
+  P21: compilation | 88s elapsed | 212s budget left
+  P21: native execution | 88s elapsed | 212s budget left
+  P24: review and validation | 24s elapsed | 276s budget left
+  P24: compilation | 24s elapsed | 276s budget left
+  P24: native execution | 24s elapsed | 276s budget left
+  P24: complete | 24s elapsed
+[ 21/435] P24   (P24.c    | openmp   | GT: NO_RACE) -> Verdict: NO_RACE        [TN          ] | Attempts: 1 | Races: - | 24.24s
+  P25: starting | 0s elapsed | 300s budget left
+  P25: Phase A/B preparation | 0s elapsed | 300s budget left
+  P19: instrumentation | window 2/13 | 121s elapsed | 179s budget left
+  P25: context analysis | 1s elapsed | 299s budget left
+  P22: instrumentation | 96s elapsed | 204s budget left
+  P21: native execution | 104s elapsed | 196s budget left
+  P19: instrumentation | window 2/13 | 136s elapsed | 164s budget left
+  P25: context analysis | window 1/3 | 16s elapsed | 284s budget left
+  P22: instrumentation | 111s elapsed | 189s budget left
+  P22: review and validation | 112s elapsed | 188s budget left
+  P22: compilation | 112s elapsed | 188s budget left
+  P22: native execution | 112s elapsed | 188s budget left
+  P22: complete | 112s elapsed
+[ 22/435] P22   (P22.c    | openmp   | GT: RACE   ) -> Verdict: RACE           [TP          ] | Attempts: 1 | Races: phase 0: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P22.c:38 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P22.c:50 | 112.35s
+  P26: starting | 0s elapsed | 300s budget left
+  P26: Phase A/B preparation | 0s elapsed | 300s budget left
+  P21: native execution | 119s elapsed | 181s budget left
+  P19: instrumentation | window 2/13 | 151s elapsed | 149s budget left
+  P25: context analysis | window 1/3 | 31s elapsed | 269s budget left
+  P26: Phase A/B preparation | 15s elapsed | 285s budget left
+  P21: complete | 133s elapsed
+[ 23/435] P21   (P21.c    | openmp   | GT: RACE   ) -> Verdict: TIMEOUT        [INCONCLUSIVE] | Attempts: 2 | Races: - | 133.48s
+  P27: starting | 0s elapsed | 300s budget left
+  P27: Phase A/B preparation | 0s elapsed | 300s budget left
+  P26: context analysis | 20s elapsed | 280s budget left
+  P19: instrumentation | window 2/13 | 166s elapsed | 134s budget left
+  P25: context analysis | window 1/3 | 46s elapsed | 254s budget left
+  P27: context analysis | 10s elapsed | 290s budget left
+  P26: context analysis | window 1/5 | 35s elapsed | 265s budget left
+  P25: context analysis | window 1/3 | 61s elapsed | 239s budget left
+  P27: instrumentation | 21s elapsed | 279s budget left
+  P19: instrumentation | window 3/13 | 193s elapsed | 107s budget left
+  P26: context analysis | window 2/5 | 50s elapsed | 250s budget left
+
+Interrupted. Completed results and a partial summary have been saved.
+Resume with --experiment-id drd_all435_bounded_blind_20261130 --resume and the same selection.

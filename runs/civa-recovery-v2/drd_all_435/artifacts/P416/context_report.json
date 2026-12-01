@@ -1,0 +1,143 @@
+{
+  "program_id": "P416",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 0,
+    "11": 0,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 2,
+    "17": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 3,
+      "end_line": 9,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t_fun",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join",
+    "__atomic_store_n",
+    "__atomic_fetch_add",
+    "__atomic_add_fetch",
+    "__sync_fetch_and_add"
+  ],
+  "shared_variables": [
+    "i"
+  ],
+  "private_variables": [
+    "arg",
+    "id",
+    "id2"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "i",
+      "expression": "__atomic_store_n(&i, 12, __ATOMIC_RELAXED)",
+      "access_type": "atomic_write",
+      "line_number": 4,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_fun"
+    },
+    {
+      "variable": "i",
+      "expression": "__atomic_fetch_add(&i, 1, __ATOMIC_RELAXED)",
+      "access_type": "atomic_read",
+      "line_number": 5,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_fun"
+    },
+    {
+      "variable": "i",
+      "expression": "__atomic_fetch_add(&i, 1, __ATOMIC_RELAXED)",
+      "access_type": "atomic_write",
+      "line_number": 5,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_fun"
+    },
+    {
+      "variable": "i",
+      "expression": "__atomic_add_fetch(&i, 1, __ATOMIC_RELAXED)",
+      "access_type": "atomic_read",
+      "line_number": 6,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_fun"
+    },
+    {
+      "variable": "i",
+      "expression": "__atomic_add_fetch(&i, 1, __ATOMIC_RELAXED)",
+      "access_type": "atomic_write",
+      "line_number": 6,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_fun"
+    },
+    {
+      "variable": "i",
+      "expression": "__sync_fetch_and_add(&i, 1)",
+      "access_type": "atomic_read",
+      "line_number": 7,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_fun"
+    },
+    {
+      "variable": "i",
+      "expression": "__sync_fetch_and_add(&i, 1)",
+      "access_type": "atomic_write",
+      "line_number": 7,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_fun"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]",
+    "All accesses to shared variable i in t_fun use GCC atomic built-ins (__atomic_* and __sync_*)."
+  ]
+}

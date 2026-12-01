@@ -1,0 +1,149 @@
+{
+  "program_id": "P388",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "37": 1,
+    "38": 1,
+    "39": 1,
+    "40": 1,
+    "41": 1,
+    "42": 1,
+    "43": 1,
+    "44": 1,
+    "45": 0,
+    "46": 0,
+    "47": 0,
+    "48": 0,
+    "49": 0,
+    "50": 0,
+    "51": 0,
+    "52": 0,
+    "53": 0,
+    "54": 0,
+    "55": 0,
+    "56": 0,
+    "57": 1,
+    "58": 1,
+    "59": 1,
+    "60": 1,
+    "61": 1,
+    "62": 1,
+    "63": 2,
+    "64": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 37,
+      "end_line": 44,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t_fun",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_init",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "c",
+    "c.slots",
+    "c.slots[i]",
+    "c.slots[i]->next",
+    "c.slots[j]",
+    "c.slots[j]->next",
+    "p->datum"
+  ],
+  "private_variables": [
+    "arg",
+    "cond",
+    "i",
+    "j",
+    "k",
+    "list",
+    "node",
+    "p",
+    "t1",
+    "temp",
+    "x"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "c.slots[i]",
+      "expression": "list_add(new (3), c.slots[i]);",
+      "access_type": "read",
+      "line_number": 41,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "c.slots[i]->next",
+      "expression": "list_add(new (3), c.slots[i]);",
+      "access_type": "write",
+      "line_number": 41,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "c.slots[j]",
+      "expression": "p = c.slots[j]->next;",
+      "access_type": "read",
+      "line_number": 59,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "c.slots[j]->next",
+      "expression": "p = c.slots[j]->next;",
+      "access_type": "read",
+      "line_number": 59,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "p->datum",
+      "expression": "printf(\"%d\\n\", p->datum);",
+      "access_type": "read",
+      "line_number": 60,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "t_fun locks c.mutex[i + 1] while modifying c.slots[i]->next via list_add, whereas main locks c.mutex[j] while reading c.slots[j]->next"
+  ]
+}

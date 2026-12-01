@@ -1,0 +1,14 @@
+{
+  "experiment_id": "drd_P1-P4_blind",
+  "status": "complete",
+  "total_selected": 4,
+  "completed_selected": 4,
+  "recorded_programs": 4,
+  "current_program_id": null,
+  "workers": 1,
+  "active_program_ids": [],
+  "verdict_counts": {
+    "NO_RACE": 2,
+    "RACE": 2
+  }
+}

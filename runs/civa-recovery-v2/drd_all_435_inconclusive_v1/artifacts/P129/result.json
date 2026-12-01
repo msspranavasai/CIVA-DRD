@@ -1,0 +1,252 @@
+{
+  "experiment_id": "drd_all_435_inconclusive_v1",
+  "program_id": "P129",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P129.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435_inconclusive_v1/artifacts/P129/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435_inconclusive_v1/artifacts/P129/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435_inconclusive_v1/artifacts/P129/attempt_1_instrumented.c",
+  "first_attempt_verdict": "NO_RACE",
+  "final_verdict": "NO_RACE",
+  "total_attempts": 1,
+  "repair_attempts_used": 0,
+  "compile_succeeded": true,
+  "validation_passed": true,
+  "runtime_succeeded": true,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "NO_RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "OpenMP Examples"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "NO_RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "TN",
+    "discrepancy_feedback": null
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "NO_RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "TN",
+    "discrepancy_feedback": null
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435_inconclusive_v1",
+      "program_id": "P129",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "a90879e4c0bda720",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435_inconclusive_v1/artifacts/P129/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": true,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 0,
+              "memory_event_calls": 0
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": []
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "declare": 1,
+                "parallel": 1,
+                "taskgroup": 1,
+                "target": 1,
+                "task": 1
+              },
+              "instrumented_pragmas": {
+                "declare": 1,
+                "parallel": 1,
+                "taskgroup": 1,
+                "target": 1,
+                "task": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 0,
+              "inserted_memory_calls_count": 0
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                0,
+                0
+              ],
+              "verdict": "NO_RACE"
+            }
+          }
+        },
+        "all_errors": [],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-fopenmp-version=60",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P129_a1_z_0r_igv/P129.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P129_a1_z_0r_igv/P129.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P129_a1_z_0r_igv/P129.out",
+        "duration_sec": 0.1873,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": 0,
+            "stdout": "sum = 2\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.099,
+            "output_limited": false,
+            "program_args": []
+          },
+          {
+            "run_index": 2,
+            "return_code": 0,
+            "stdout": "sum = 2\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.0064,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": false,
+        "total_duration_sec": 0.1062
+      },
+      "detector_result": {
+        "verdict": "NO_RACE",
+        "races_detected": [],
+        "raw_stdout": "sum = 2\n\nsum = 2\n",
+        "raw_stderr": "",
+        "exit_codes": [
+          0,
+          0
+        ],
+        "error_reason": null
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "NO_RACE",
+        "predicted_verdict": "NO_RACE",
+        "verdict_matches": true,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "TN",
+        "discrepancy_feedback": null
+      },
+      "verdict": "NO_RACE",
+      "duration_sec": 0.2955
+    }
+  ],
+  "total_duration_sec": 33.5899,
+  "timestamp_utc": "2026-12-01T02:19:57.388605+00:00",
+  "tags": [
+    "openmp",
+    "no_race",
+    "OpenMP Examples",
+    "c",
+    "retry_from:drd_all_435",
+    "phase_a:COMPILE_FAILED",
+    "context:empty_unmonitored"
+  ],
+  "agent_error": null
+}

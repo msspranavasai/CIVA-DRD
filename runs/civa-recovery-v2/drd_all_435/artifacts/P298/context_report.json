@@ -1,0 +1,113 @@
+{
+  "program_id": "P298",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 0,
+    "18": 0,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "22": 1,
+    "23": 1,
+    "24": 1,
+    "25": 1,
+    "26": 1,
+    "27": 2,
+    "28": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 9,
+      "end_line": 16,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t_fun",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_main_concurrent",
+      "start_line": 19,
+      "end_line": 26,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "global"
+  ],
+  "private_variables": [
+    "arg",
+    "g",
+    "id"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "global",
+      "expression": "global++",
+      "access_type": "read",
+      "line_number": 14,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "global",
+      "expression": "global++",
+      "access_type": "write",
+      "line_number": 14,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "global",
+      "expression": "global",
+      "access_type": "read",
+      "line_number": 24,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]",
+    "Function pointer call g() at line 14 invokes good() at line 6, which increments global without holding mutex gm."
+  ]
+}

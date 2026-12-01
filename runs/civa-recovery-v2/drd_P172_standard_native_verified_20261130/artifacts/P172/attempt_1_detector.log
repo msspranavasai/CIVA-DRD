@@ -1,0 +1,24 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 32 (line 2142 and line 2141)
+    phase 32: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P172_standard_native_verified_20261130/checkpoints/P172/P172.cpp:2142 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P172_standard_native_verified_20261130/checkpoints/P172/P172.cpp:2141
+--- STDOUT ---
+Running problem size 30^3 per domain until completion
+Num processors: 1
+Num threads: 4
+Total number of elements: 27000 
+
+To run other sizes, use -s <integer>.
+To run a fixed number of iterations, use -i <integer>.
+To run a more or less balanced region set, use -b <integer>.
+To change the relative costs of regions, use -c <integer>.
+To print out progress, use -p
+To write an output file for VisIt, use -v
+See help (-h) for more options
+
+datarace detected at parallel region: 32 (line 2142 and line 2141)
+
+--- STDERR ---
+

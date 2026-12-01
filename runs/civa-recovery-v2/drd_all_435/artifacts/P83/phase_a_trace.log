@@ -1,0 +1,7 @@
+COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_mku5tk33/prog.cpp:11:31: error: expected 3 for loops after '#pragma omp parallel for', but found only 2
+   11 |   for (int i = 0; i < 6; ++i) {
+      |                               ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_mku5tk33/prog.cpp:9:35: note: as specified in 'collapse' clause
+    9 | #pragma omp parallel for collapse(3) num_threads(1)
+      |                                   ^
+1 error generated.

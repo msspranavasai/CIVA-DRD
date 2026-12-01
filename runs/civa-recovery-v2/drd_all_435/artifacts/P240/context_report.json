@@ -1,0 +1,71 @@
+{
+  "program_id": "P240",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "182": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_teams",
+      "start_line": 177,
+      "end_line": 183,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_teams(TEST_NUM_TEAMS_DEVICE)",
+        "thread_limit(TEST_NUM_THREADS_DEVICE)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_master",
+      "start_line": 181,
+      "end_line": 182,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "num_teams",
+    "num_threads",
+    "errors"
+  ],
+  "private_variables": [
+    "x"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "num_threads",
+      "expression": "num_threads[omp_get_team_num()]",
+      "access_type": "write",
+      "line_number": 182,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Line 182 executes under #pragma omp parallel master inside an #pragma omp teams region, writing to num_threads[omp_get_team_num()]."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "program_id": "P251",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h",
+    "stdint.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "189": 0,
+    "190": 0,
+    "191": 0,
+    "192": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel_for_simd",
+      "start_line": 188,
+      "end_line": 192,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_allocate_allocator",
+      "clauses": [
+        "simdlen(16)",
+        "aligned(x, y : 64)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "x",
+    "y"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "x",
+      "expression": "x[i]",
+      "access_type": "write",
+      "line_number": 190,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_allocate_allocator"
+    },
+    {
+      "variable": "y",
+      "expression": "y[i]",
+      "access_type": "write",
+      "line_number": 191,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_allocate_allocator"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Parallel for simd loop in test_allocate_allocator writes disjoint elements of x and y indexed by private loop variable i."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "program_id": "P119",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "115": 0,
+    "116": 0,
+    "118": 1,
+    "119": 1,
+    "120": 1,
+    "121": 1,
+    "123": 1,
+    "124": 1,
+    "125": 1,
+    "126": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 114,
+      "end_line": 126,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_threadprivate_for",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_for_implicit_barrier",
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "known_sum",
+    "sum"
+  ],
+  "private_variables": [
+    "i",
+    "sum0",
+    "i0"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 124,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate_for"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "write",
+      "line_number": 124,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_threadprivate_for"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Static variable `i` is marked `#pragma omp threadprivate(i)` and `sum0`, `i0` are declared inside the `#pragma omp parallel` block, so they are excluded from shared candidate accesses.",
+    "Explicit phase IDs present on source lines: [0, 1]"
+  ]
+}

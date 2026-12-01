@@ -1,0 +1,187 @@
+{
+  "program_id": "P214",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "omp.h",
+    "time.h",
+    "sys/time.h",
+    "math.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 184,
+      "end_line": 213,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "create_seq",
+      "clauses": [
+        "private(x, s, i, k)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 237,
+      "end_line": 240,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "alloc_key_buff",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 256,
+      "end_line": 264,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "full_verify",
+      "clauses": [
+        "private(i, j, k, k1)",
+        "schedule(dynamic)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 288,
+      "end_line": 293,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "full_verify",
+      "clauses": [
+        "reduction(+ : j)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 318,
+      "end_line": 400,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "rank",
+      "clauses": [
+        "private(i, k)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 637,
+      "end_line": 641,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "c_print_results",
+      "clauses": [
+        "shared(num_threads)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 766,
+      "end_line": 770,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "print_results",
+      "clauses": [
+        "shared(num_threads)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_barrier",
+    "omp_master",
+    "omp_for"
+  ],
+  "shared_variables": [
+    "passed_verification",
+    "shift",
+    "num_threads"
+  ],
+  "private_variables": [
+    "bucket_ptrs",
+    "KS",
+    "R23",
+    "R46",
+    "T23",
+    "T46",
+    "start",
+    "elapsed",
+    "count",
+    "x",
+    "s",
+    "i",
+    "j",
+    "k",
+    "k1",
+    "k2",
+    "an",
+    "myid",
+    "num_procs",
+    "mq",
+    "work_buff",
+    "m"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "shift",
+      "expression": "shift",
+      "access_type": "read",
+      "line_number": 332,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "rank"
+    },
+    {
+      "variable": "shift",
+      "expression": "shift",
+      "access_type": "read",
+      "line_number": 350,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "rank"
+    },
+    {
+      "variable": "num_threads",
+      "expression": "num_threads = omp_get_num_threads()",
+      "access_type": "write",
+      "line_number": 640,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "c_print_results"
+    },
+    {
+      "variable": "num_threads",
+      "expression": "num_threads = omp_get_num_threads()",
+      "access_type": "write",
+      "line_number": 769,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "print_results"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1.",
+    "`bucket_ptrs`, `KS`, `R23`, `R46`, `T23`, `T46`, `start`, `elapsed`, `count` are OpenMP threadprivate variables and excluded from candidate_accesses.",
+    "`USE_BUCKETS` is defined on line 22; active parallel regions in `alloc_key_buff`, `full_verify`, and `rank` follow the `#ifdef USE_BUCKETS` compilation branch."
+  ]
+}

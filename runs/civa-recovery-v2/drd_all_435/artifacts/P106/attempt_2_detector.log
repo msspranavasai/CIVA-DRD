@@ -1,0 +1,61 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+OMP: pid 18569 tid 3331 thread 3 bound to OS proc set {undefined}
+OMP: pid 18569 tid 259 thread 0 bound to OS proc set {undefined}
+OMP: pid 18569 tid 3075 thread 2 bound to OS proc set {undefined}
+OMP: pid 18569 tid 2819 thread 1 bound to OS proc set {undefined}
+ LEVEL 2 AFFINITIES, 0 threads on socket -1
+OMP: pid 18569 tid 3331 thread 0 bound to OS proc set {undefined}
+OMP: pid 18569 tid 3843 thread 3 bound to OS proc set {undefined}
+OMP: pid 18569 tid 7683 thread 2 bound to OS proc set {undefined}
+OMP: pid 18569 tid 3587 thread 1 bound to OS proc set {undefined}
+ LEVEL 2 AFFINITIES, 0 threads on socket -1
+OMP: pid 18569 tid 4355 thread 3 bound to OS proc set {undefined}
+OMP: pid 18569 tid 259 thread 0 bound to OS proc set {undefined}
+OMP: pid 18569 tid 7427 thread 1 bound to OS proc set {undefined}
+OMP: pid 18569 tid 4099 thread 2 bound to OS proc set {undefined}
+ LEVEL 2 AFFINITIES, 0 threads on socket -1
+OMP: pid 18569 tid 3075 thread 0 bound to OS proc set {undefined}
+OMP: pid 18569 tid 4611 thread 1 bound to OS proc set {undefined}
+OMP: pid 18569 tid 5123 thread 3 bound to OS proc set {undefined}
+OMP: pid 18569 tid 4867 thread 2 bound to OS proc set {undefined}
+OMP: pid 18569 tid 5635 thread 2 bound to OS proc set {undefined}
+ LEVEL 2 AFFINITIES, 0 threads on socket -1
+OMP: pid 18569 tid 2819 thread 0 bound to OS proc set {undefined}
+OMP: pid 18569 tid 5379 thread 1 bound to OS proc set {undefined}
+OMP: pid 18569 tid 5891 thread 3 bound to OS proc set {undefined}
+
+OMP: pid 18570 tid 259 thread 0 bound to OS proc set {undefined}
+OMP: pid 18570 tid 7171 thread 3 bound to OS proc set {undefined}
+OMP: pid 18570 tid 2563 thread 2 bound to OS proc set {undefined}
+OMP: pid 18570 tid 7427 thread 1 bound to OS proc set {undefined}
+ LEVEL 2 AFFINITIES, 0 threads on socket -1
+OMP: pid 18570 tid 2819 thread 2 bound to OS proc set {undefined}
+OMP: pid 18570 tid 259 thread 0 bound to OS proc set {undefined}
+OMP: pid 18570 tid 3075 thread 3 bound to OS proc set {undefined}
+ LEVEL 2 AFFINITIES, 0 threads on socket -1
+OMP: pid 18570 tid 7171 thread 0 bound to OS proc set {undefined}
+OMP: pid 18570 tid 3587 thread 3 bound to OS proc set {undefined}
+OMP: pid 18570 tid 6659 thread 1 bound to OS proc set {undefined}
+OMP: pid 18570 tid 3331 thread 2 bound to OS proc set {undefined}
+OMP: pid 18570 tid 6915 thread 1 bound to OS proc set {undefined}
+OMP: pid 18570 tid 5891 thread 3 bound to OS proc set {undefined}
+OMP: pid 18570 tid 6147 thread 2 bound to OS proc set {undefined}
+ LEVEL 2 AFFINITIES, 0 threads on socket -1
+OMP: pid 18570 tid 2563 thread 0 bound to OS proc set {undefined}
+OMP: pid 18570 tid 6403 thread 1 bound to OS proc set {undefined}
+OMP: pid 18570 tid 5379 thread 3 bound to OS proc set {undefined}
+ LEVEL 2 AFFINITIES, 0 threads on socket -1
+OMP: pid 18570 tid 7427 thread 0 bound to OS proc set {undefined}
+OMP: pid 18570 tid 3843 thread 2 bound to OS proc set {undefined}
+OMP: pid 18570 tid 5635 thread 1 bound to OS proc set {undefined}
+
+--- STDERR ---
+OMP: Info #276: omp_set_nested routine deprecated, please use omp_set_max_active_levels instead.
+
+OMP: Info #276: omp_set_nested routine deprecated, please use omp_set_max_active_levels instead.
+

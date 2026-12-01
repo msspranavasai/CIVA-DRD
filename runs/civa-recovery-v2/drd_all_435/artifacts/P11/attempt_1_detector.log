@@ -1,0 +1,16 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+500
+500
+passed
+
+500
+500
+passed
+
+--- STDERR ---
+

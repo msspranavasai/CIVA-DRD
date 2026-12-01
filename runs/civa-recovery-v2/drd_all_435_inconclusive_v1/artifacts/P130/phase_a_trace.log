@@ -1,0 +1,4 @@
+COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_b7v4twsc/prog.c:19:5: error: unexpected OpenMP clause 'otherwise' in directive '#pragma omp metadirective'
+   19 |     otherwise(parallel num_threads(NT))
+      |     ^
+1 error generated.

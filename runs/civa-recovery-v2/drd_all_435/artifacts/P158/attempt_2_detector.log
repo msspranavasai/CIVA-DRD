@@ -1,0 +1,62 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 2 (line 340 and line 339)
+--- STDOUT ---
+Structure for matrix benchmark @ 0x0x7877005000
+xxx x x x x x x x x x x x x x x x x x x x x x x x 
+xxx                                               
+xxxx                                              
+  xxx                                             
+x  xxx                                            
+    xxx                                           
+x    xxxx x x x x x x x x x x x x x x x x x x x x 
+      xxx                                         
+x     xxxx                                        
+        xxx                                       
+x     x  xxx                                      
+          xxx                                     
+x     x    xxxx x x x x x x x x x x x x x x x x x 
+            xxx                                   
+x     x     xxxx                                  
+              xxx                                 
+x     x     x  xxx                                
+                xxx                               
+x     x     x    xxxx x x x x x x x x x x x x x x 
+                  xxx                             
+x     x     x     xxxx                            
+                    xxx                           
+x     x     x     x  xxx                          
+                      xxx                         
+x     x     x     x    xxxx x x x x x x x x x x x 
+                        xxx                       
+x     x     x     x     xxxx                      
+                          xxx                     
+x     x     x     x     x  xxx                    
+                            xxx                   
+x     x     x     x     x    xxxx x x x x x x x x 
+                              xxx                 
+x     x     x     x     x     xxxx                
+                                xxx               
+x     x     x     x     x     x  xxx              
+                                  xxx             
+x     x     x     x     x     x    xxxx x x x x x 
+                                    xxx           
+x     x     x     x     x     x     xxxx          
+                                      xxx         
+x     x     x     x     x     x     x  xxx        
+                                        xxx       
+x     x     x     x     x     x     x    xxxx x x 
+                                          xxx     
+x     x     x     x     x     x     x     xxxx    
+                                            xxx   
+x     x     x     x     x     x     x     x  xxx  
+                                              xxx 
+x     x     x     x     x     x     x     x    xxx
+                                                xx
+
+Computing SparseLU Factorization (50x50 matrix with 100x100 blocks) datarace detected at parallel region: 2 (line 340 and line 339)
+
+--- STDERR ---
+

@@ -1,0 +1,71 @@
+{
+  "program_id": "P401",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h",
+    "math.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "174": 0,
+    "175": 0,
+    "177": 0,
+    "178": 0,
+    "179": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 173,
+      "end_line": 179,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_error_at_execution",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "errors",
+    "i"
+  ],
+  "private_variables": [],
+  "candidate_accesses": [
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "read",
+      "line_number": 177,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_error_at_execution"
+    },
+    {
+      "variable": "i",
+      "expression": "i += 5",
+      "access_type": "write",
+      "line_number": 177,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_error_at_execution"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Global variable 'i' is read and written via 'i += 5' inside '#pragma omp parallel' at line 177 (phase 0) without synchronization."
+  ]
+}

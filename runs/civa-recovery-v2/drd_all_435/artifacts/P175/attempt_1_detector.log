@@ -1,0 +1,10 @@
+VERDICT: TIMEOUT
+EXIT_CODES: [-9]
+ERROR_REASON: Instrumented binary timed out during execution.
+RACES_DETECTED (0):
+
+--- STDOUT ---
+
+--- STDERR ---
+
+Execution timed out after 10.0s

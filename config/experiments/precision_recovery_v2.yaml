@@ -1,0 +1,10 @@
+# Additive recovery on civa-recovery-v1. Default/v1 settings remain unchanged.
+pipeline_revision: precision-recovery-v2
+compiler:
+  extra_cflags: ["-g", "-O0", "-fopenmp", "-fopenmp-version=60"]
+detector:
+  execution_timeout_sec: 45
+source_context:
+  enabled: true
+  compiler_private_scopes: true
+  deterministic_read_repairs: true

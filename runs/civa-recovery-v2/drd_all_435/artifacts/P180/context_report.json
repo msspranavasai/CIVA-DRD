@@ -1,0 +1,145 @@
+{
+  "program_id": "P180",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "6": 0,
+    "8": 0,
+    "10": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "18": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "26": 0,
+    "28": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "32": 0,
+    "34": 0,
+    "36": 0,
+    "37": 0,
+    "38": 0,
+    "39": 0,
+    "40": 0,
+    "42": 1,
+    "44": 1,
+    "45": 1,
+    "46": 1,
+    "47": 1,
+    "48": 1,
+    "49": 1,
+    "50": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 5,
+      "end_line": 50,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 11,
+      "end_line": 15,
+      "phase_ids": [
+        0
+      ],
+      "function_name": null,
+      "clauses": [
+        "in_reduction(+ : a)",
+        "in_reduction(* : b)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 19,
+      "end_line": 23,
+      "phase_ids": [
+        0
+      ],
+      "function_name": null,
+      "clauses": [
+        "in_reduction(+ : a)",
+        "in_reduction(* : b)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 27,
+      "end_line": 31,
+      "phase_ids": [
+        0
+      ],
+      "function_name": null,
+      "clauses": [
+        "in_reduction(+ : a)",
+        "in_reduction(* : b)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 35,
+      "end_line": 39,
+      "phase_ids": [
+        0
+      ],
+      "function_name": null,
+      "clauses": [
+        "in_reduction(+ : a)",
+        "in_reduction(* : b)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 43,
+      "end_line": 47,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "in_reduction(+ : a)",
+        "in_reduction(* : b)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task"
+  ],
+  "shared_variables": [
+    "a",
+    "b"
+  ],
+  "private_variables": [
+    "argc",
+    "argv"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Variables a and b are privatized via reduction(task, ...) and in_reduction(...) clauses inside the parallel sections and tasks."
+  ]
+}

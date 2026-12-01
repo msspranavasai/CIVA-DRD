@@ -1,0 +1,5 @@
+STATUS: COMPILE_FAILED
+WARNING: Phase A failed (COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_ksolynjx/prog.c:13:5: error: unexpected OpenMP clause 'otherwise' in directive '#pragma omp metadirective'
+   13 |     otherwise(parallel loop)
+      |     ^
+1 error generated.). No //phase id:N annotations were produced; defaulting unannotated regions to phase 1 (OpenMP) or phase 0 (Pthreads).

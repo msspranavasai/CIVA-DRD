@@ -1,0 +1,105 @@
+{
+  "programs": [
+    {
+      "program_id": "P196",
+      "verdict": "RACE",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P196.c",
+      "races": [
+        {
+          "phase_id": 2,
+          "line1": 122,
+          "line2": 122,
+          "raw_message": "datarace detected at parallel region: 2 (line 122 and line 122)",
+          "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P196.c",
+          "original_line1": 147,
+          "original_line2": 147,
+          "original_lines1": [
+            147
+          ],
+          "original_lines2": [
+            147
+          ],
+          "source_snippet1": "147:       a++;",
+          "source_snippet2": "147:       a++;",
+          "location_status": "mapped_original"
+        }
+      ]
+    },
+    {
+      "program_id": "P293",
+      "verdict": "RACE",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P293.c",
+      "races": [
+        {
+          "phase_id": 1,
+          "line1": 18,
+          "line2": 28,
+          "raw_message": "datarace detected at parallel region: 1 (line 18 and line 28)",
+          "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P293.c",
+          "original_line1": 27,
+          "original_line2": 40,
+          "original_lines1": [
+            27
+          ],
+          "original_lines2": [
+            40
+          ],
+          "source_snippet1": "27:   g = 1;",
+          "source_snippet2": "40:   g = 2;",
+          "location_status": "mapped_original"
+        }
+      ]
+    },
+    {
+      "program_id": "P316",
+      "verdict": "RACE",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P316.c",
+      "races": [
+        {
+          "phase_id": 1,
+          "line1": 12,
+          "line2": 22,
+          "raw_message": "datarace detected at parallel region: 1 (line 12 and line 22)",
+          "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P316.c",
+          "original_line1": 18,
+          "original_line2": 31,
+          "original_lines1": [
+            18
+          ],
+          "original_lines2": [
+            31
+          ],
+          "source_snippet1": "18:   g = 1;",
+          "source_snippet2": "31:   g = 2;",
+          "location_status": "mapped_original"
+        }
+      ]
+    },
+    {
+      "program_id": "P84",
+      "verdict": "RACE",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P84.c",
+      "races": [
+        {
+          "phase_id": 1,
+          "line1": 9,
+          "line2": 9,
+          "raw_message": "datarace detected at parallel region: 1 (line 9 and line 9)",
+          "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P84.c",
+          "original_line1": 10,
+          "original_line2": 10,
+          "original_lines1": [
+            10
+          ],
+          "original_lines2": [
+            10
+          ],
+          "source_snippet1": "10:     d[i] = exp((M_PI - my_pi) * i);",
+          "source_snippet2": "10:     d[i] = exp((M_PI - my_pi) * i);",
+          "location_status": "mapped_original"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

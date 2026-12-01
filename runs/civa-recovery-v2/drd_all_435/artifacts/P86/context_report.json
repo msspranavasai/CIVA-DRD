@@ -1,0 +1,104 @@
+{
+  "program_id": "P86",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 9,
+      "end_line": 13,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "for",
+        "simd"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "a",
+    "b",
+    "x"
+  ],
+  "private_variables": [
+    "k"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "a",
+      "expression": "a[k]",
+      "access_type": "read",
+      "line_number": 11,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 11,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "write",
+      "line_number": 11,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 12,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "b",
+      "expression": "b[k]",
+      "access_type": "write",
+      "line_number": 12,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Variable x is shared across threads in #pragma omp parallel for simd without reduction or synchronization."
+  ]
+}

@@ -1,0 +1,7 @@
+COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_0s1lmx0h/prog.cpp:1126:3: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]
+ 1126 |   register FTYPE z, r;
+      |   ^~~~~~~~
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_0s1lmx0h/prog.cpp:1126:3: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]
+ 1126 |   register FTYPE z, r;
+      |   ^~~~~~~~
+2 errors generated.

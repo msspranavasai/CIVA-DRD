@@ -1,0 +1,711 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P21",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P21.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P21/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P21/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P21/attempt_4_instrumented.c",
+  "first_attempt_verdict": "TIMEOUT",
+  "final_verdict": "TIMEOUT",
+  "total_attempts": 4,
+  "repair_attempts_used": 3,
+  "compile_succeeded": true,
+  "validation_passed": false,
+  "runtime_succeeded": false,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "Proxy"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "TIMEOUT",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `TIMEOUT` whereas expected verdict is `RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "TIMEOUT",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `TIMEOUT` whereas expected verdict is `RACE`."
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P21",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "e33070fd304c1049",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P21/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 6,
+              "memory_event_calls": 6
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 6,
+                "task": 4,
+                "single": 2
+              },
+              "instrumented_pragmas": {
+                "parallel": 6,
+                "task": 4,
+                "single": 2
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 5,
+              "inserted_memory_calls_count": 6
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": false,
+            "errors": [
+              "Instrumented binary timed out during execution."
+            ],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                -9
+              ],
+              "verdict": "TIMEOUT"
+            }
+          }
+        },
+        "all_errors": [
+          "Instrumented binary timed out during execution."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P21_a1_01cs_cm6/P21.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P21_a1_01cs_cm6/P21.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P21_a1_01cs_cm6/P21.out",
+        "duration_sec": 0.2178,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": -9,
+            "stdout": "",
+            "stderr": "\nExecution timed out after 10.0s",
+            "timed_out": true,
+            "crashed": false,
+            "signal_num": 9,
+            "duration_sec": 10.0094,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": true,
+        "any_crashed": false,
+        "total_duration_sec": 10.01
+      },
+      "detector_result": {
+        "verdict": "TIMEOUT",
+        "races_detected": [],
+        "raw_stdout": "",
+        "raw_stderr": "\nExecution timed out after 10.0s",
+        "exit_codes": [
+          -9
+        ],
+        "error_reason": "Instrumented binary timed out during execution."
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "TIMEOUT",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `TIMEOUT` whereas expected verdict is `RACE`."
+      },
+      "verdict": "TIMEOUT",
+      "duration_sec": 10.2663
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P21",
+      "attempt_number": 2,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "timeout",
+      "instrumented_source_hash": "f0a5d7f418b3d426",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P21/attempt_2_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "semantic_preservation",
+            "line_number": null,
+            "message": "Original program statements were deleted or mutated during instrumentation: ['input.particles = 300000;']"
+          }
+        ],
+        "summary": "Found 1 validation error(s): Original program statements were deleted or mutated during instrumentation: ['input.particles = 300000;']",
+        "suggested_fixes": [
+          "Original program statements were deleted or mutated during instrumentation: ['input.particles = 300000;']"
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 6,
+              "memory_event_calls": 6
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": false,
+            "errors": [
+              "Original program statements were deleted or mutated during instrumentation: ['input.particles = 300000;']"
+            ],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 6,
+                "task": 4,
+                "single": 2
+              },
+              "instrumented_pragmas": {
+                "parallel": 6,
+                "task": 4,
+                "single": 2
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 5,
+              "inserted_memory_calls_count": 6
+            }
+          }
+        },
+        "all_errors": [
+          "Original program statements were deleted or mutated during instrumentation: ['input.particles = 300000;']"
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0397
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P21",
+      "attempt_number": 3,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "3b47390c37250eeb",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P21/attempt_3_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [
+          {
+            "severity": "warning",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "Secondary shared variable candidates ['data', 'offset'] were not instrumented."
+          }
+        ],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 2,
+              "memory_event_calls": 2
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 6,
+                "task": 4,
+                "single": 2
+              },
+              "instrumented_pragmas": {
+                "parallel": 6,
+                "task": 4,
+                "single": 2
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [
+              "Secondary shared variable candidates ['data', 'offset'] were not instrumented."
+            ],
+            "metadata": {
+              "candidate_access_count": 5,
+              "inserted_memory_calls_count": 2
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": false,
+            "errors": [
+              "Instrumented binary timed out during execution."
+            ],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                -9
+              ],
+              "verdict": "TIMEOUT"
+            }
+          }
+        },
+        "all_errors": [
+          "Instrumented binary timed out during execution."
+        ],
+        "all_warnings": [
+          "Secondary shared variable candidates ['data', 'offset'] were not instrumented."
+        ]
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P21_a3_mohm6wwz/P21.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P21_a3_mohm6wwz/P21.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P21_a3_mohm6wwz/P21.out",
+        "duration_sec": 0.2134,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": -9,
+            "stdout": "",
+            "stderr": "\nExecution timed out after 10.0s",
+            "timed_out": true,
+            "crashed": false,
+            "signal_num": 9,
+            "duration_sec": 10.0059,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": true,
+        "any_crashed": false,
+        "total_duration_sec": 10.0065
+      },
+      "detector_result": {
+        "verdict": "TIMEOUT",
+        "races_detected": [],
+        "raw_stdout": "",
+        "raw_stderr": "\nExecution timed out after 10.0s",
+        "exit_codes": [
+          -9
+        ],
+        "error_reason": "Instrumented binary timed out during execution."
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "TIMEOUT",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `TIMEOUT` whereas expected verdict is `RACE`."
+      },
+      "verdict": "TIMEOUT",
+      "duration_sec": 10.2648
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P21",
+      "attempt_number": 4,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "timeout",
+      "instrumented_source_hash": "077a504d06aaf323",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P21/attempt_4_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [
+          {
+            "severity": "warning",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "Secondary shared variable candidates ['data', 'offset'] were not instrumented."
+          }
+        ],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 2,
+              "memory_event_calls": 2
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 6,
+                "task": 4,
+                "single": 2
+              },
+              "instrumented_pragmas": {
+                "parallel": 6,
+                "task": 4,
+                "single": 2
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [
+              "Secondary shared variable candidates ['data', 'offset'] were not instrumented."
+            ],
+            "metadata": {
+              "candidate_access_count": 5,
+              "inserted_memory_calls_count": 2
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": false,
+            "errors": [
+              "Instrumented binary timed out during execution."
+            ],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                -9
+              ],
+              "verdict": "TIMEOUT"
+            }
+          }
+        },
+        "all_errors": [
+          "Instrumented binary timed out during execution."
+        ],
+        "all_warnings": [
+          "Secondary shared variable candidates ['data', 'offset'] were not instrumented."
+        ]
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P21_a4_b37x0g56/P21.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P21_a4_b37x0g56/P21.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P21_a4_b37x0g56/P21.out",
+        "duration_sec": 0.2158,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": -9,
+            "stdout": "",
+            "stderr": "\nExecution timed out after 10.0s",
+            "timed_out": true,
+            "crashed": false,
+            "signal_num": 9,
+            "duration_sec": 10.0068,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": true,
+        "any_crashed": false,
+        "total_duration_sec": 10.0075
+      },
+      "detector_result": {
+        "verdict": "TIMEOUT",
+        "races_detected": [],
+        "raw_stdout": "",
+        "raw_stderr": "\nExecution timed out after 10.0s",
+        "exit_codes": [
+          -9
+        ],
+        "error_reason": "Instrumented binary timed out during execution."
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "TIMEOUT",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `TIMEOUT` whereas expected verdict is `RACE`."
+      },
+      "verdict": "TIMEOUT",
+      "duration_sec": 10.2672
+    }
+  ],
+  "total_duration_sec": 662.9894,
+  "timestamp_utc": "2026-11-30T18:32:17.393170+00:00",
+  "tags": [
+    "openmp",
+    "race",
+    "Proxy",
+    "c",
+    "phase_a:EXECUTION_TIMEOUT"
+  ],
+  "agent_error": null
+}

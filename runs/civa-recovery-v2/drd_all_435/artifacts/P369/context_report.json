@@ -1,0 +1,162 @@
+{
+  "program_id": "P369",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "30": 0,
+    "31": 0,
+    "32": 0,
+    "33": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0,
+    "37": 0,
+    "38": 0,
+    "39": 0,
+    "40": 0,
+    "41": 0,
+    "42": 0,
+    "43": 0,
+    "44": 0,
+    "45": 0,
+    "46": 0,
+    "47": 1,
+    "48": 1,
+    "49": 1,
+    "50": 1,
+    "51": 1,
+    "52": 1,
+    "53": 1,
+    "54": 1,
+    "55": 1,
+    "56": 1,
+    "57": 1,
+    "58": 1,
+    "59": 1,
+    "60": 1,
+    "61": 1,
+    "62": 1,
+    "63": 1,
+    "64": 1,
+    "65": 1,
+    "66": 1,
+    "67": 0,
+    "68": 0,
+    "69": 0,
+    "70": 0,
+    "71": 0,
+    "72": 0,
+    "73": 0,
+    "74": 0,
+    "75": 0,
+    "76": 1,
+    "77": 1,
+    "78": 1,
+    "79": 1,
+    "80": 2,
+    "81": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 47,
+      "end_line": 66,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "f",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_init",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "c",
+    "c.slot[j].next",
+    "pos->datum",
+    "pos->list.next"
+  ],
+  "private_variables": [
+    "arg",
+    "cond",
+    "i",
+    "j",
+    "p",
+    "pos",
+    "q",
+    "t1",
+    "t2"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "c.slot[j].next",
+      "expression": "c.slot[j].next",
+      "access_type": "read",
+      "line_number": 55,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "f"
+    },
+    {
+      "variable": "pos->datum",
+      "expression": "pos->datum++",
+      "access_type": "read",
+      "line_number": 58,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "f"
+    },
+    {
+      "variable": "pos->datum",
+      "expression": "pos->datum++",
+      "access_type": "write",
+      "line_number": 58,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "f"
+    },
+    {
+      "variable": "pos->list.next",
+      "expression": "pos->list.next",
+      "access_type": "read",
+      "line_number": 59,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "f"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]",
+    "Threads t1 and t2 concurrently traverse and update shared cache slots c.slot[j] and heap-allocated struct s entries under c.slots_mutex[j]."
+  ]
+}

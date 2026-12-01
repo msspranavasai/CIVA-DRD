@@ -1,0 +1,778 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P196",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P196.c",
+  "concurrency_model": "hybrid",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P196/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P196/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P196/attempt_4_instrumented.c",
+  "first_attempt_verdict": "RUNTIME_ERROR",
+  "final_verdict": "RUNTIME_ERROR",
+  "total_attempts": 4,
+  "repair_attempts_used": 3,
+  "compile_succeeded": true,
+  "validation_passed": false,
+  "runtime_succeeded": false,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "LLVM (latest)"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RUNTIME_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `RUNTIME_ERROR` whereas expected verdict is `RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RUNTIME_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `RUNTIME_ERROR` whereas expected verdict is `RACE`."
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P196",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "bdff7b606f3ebbce",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P196/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 4,
+              "memory_event_calls": 4
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0,
+                1,
+                2
+              ],
+              "instrumented_comment_phases": [
+                0,
+                1,
+                2
+              ],
+              "call_phase_arguments": [
+                1,
+                2
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 6,
+                "atomic": 5,
+                "single": 1,
+                "for": 1
+              },
+              "instrumented_pragmas": {
+                "parallel": 6,
+                "atomic": 5,
+                "single": 1,
+                "for": 1
+              },
+              "original_sync_calls": {
+                "pthread_create": 2,
+                "pthread_join": 2
+              },
+              "instrumented_sync_calls": {
+                "pthread_create": 2,
+                "pthread_join": 2
+              }
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 4,
+              "inserted_memory_calls_count": 4
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": false,
+            "errors": [
+              "Process terminated by signal 11 (return code -11)."
+            ],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                -11
+              ],
+              "verdict": "RUNTIME_ERROR"
+            }
+          }
+        },
+        "all_errors": [
+          "Process terminated by signal 11 (return code -11)."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P196_a1_kuoeb1wl/P196.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P196_a1_kuoeb1wl/P196.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P196_a1_kuoeb1wl/P196.out",
+        "duration_sec": 0.1994,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": -11,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": true,
+            "signal_num": 11,
+            "duration_sec": 0.0253,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": true,
+        "total_duration_sec": 0.0258
+      },
+      "detector_result": {
+        "verdict": "RUNTIME_ERROR",
+        "races_detected": [],
+        "raw_stdout": "",
+        "raw_stderr": "",
+        "exit_codes": [
+          -11
+        ],
+        "error_reason": "Process terminated by signal 11 (return code -11)."
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "RUNTIME_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `RUNTIME_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "RUNTIME_ERROR",
+      "duration_sec": 0.435
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P196",
+      "attempt_number": 2,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "runtime_error",
+      "instrumented_source_hash": "2199a31ee71d87a8",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P196/attempt_2_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [
+          {
+            "severity": "warning",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "Secondary shared variable candidates ['iterations'] were not instrumented."
+          }
+        ],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 3,
+              "memory_event_calls": 3
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0,
+                1,
+                2
+              ],
+              "instrumented_comment_phases": [
+                0,
+                1,
+                2
+              ],
+              "call_phase_arguments": [
+                1,
+                2
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 6,
+                "atomic": 5,
+                "single": 1,
+                "for": 1
+              },
+              "instrumented_pragmas": {
+                "parallel": 6,
+                "atomic": 5,
+                "single": 1,
+                "for": 1
+              },
+              "original_sync_calls": {
+                "pthread_create": 2,
+                "pthread_join": 2
+              },
+              "instrumented_sync_calls": {
+                "pthread_create": 2,
+                "pthread_join": 2
+              }
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [
+              "Secondary shared variable candidates ['iterations'] were not instrumented."
+            ],
+            "metadata": {
+              "candidate_access_count": 4,
+              "inserted_memory_calls_count": 3
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": false,
+            "errors": [
+              "Process terminated by signal 11 (return code -11)."
+            ],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                -11
+              ],
+              "verdict": "RUNTIME_ERROR"
+            }
+          }
+        },
+        "all_errors": [
+          "Process terminated by signal 11 (return code -11)."
+        ],
+        "all_warnings": [
+          "Secondary shared variable candidates ['iterations'] were not instrumented."
+        ]
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P196_a2_y1sfi75e/P196.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P196_a2_y1sfi75e/P196.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P196_a2_y1sfi75e/P196.out",
+        "duration_sec": 0.2004,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": -11,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": true,
+            "signal_num": 11,
+            "duration_sec": 0.0258,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": true,
+        "total_duration_sec": 0.0263
+      },
+      "detector_result": {
+        "verdict": "RUNTIME_ERROR",
+        "races_detected": [],
+        "raw_stdout": "",
+        "raw_stderr": "",
+        "exit_codes": [
+          -11
+        ],
+        "error_reason": "Process terminated by signal 11 (return code -11)."
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "RUNTIME_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `RUNTIME_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "RUNTIME_ERROR",
+      "duration_sec": 0.4828
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P196",
+      "attempt_number": 3,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "runtime_error",
+      "instrumented_source_hash": "bfaa6646381a5074",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P196/attempt_3_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "These shared accesses have no `drace_*` call for that location and line: a++ (line 122), level = omp_get_level() (line 119). Instrument every listed access, including accesses inside locked regions."
+          },
+          {
+            "severity": "warning",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "Secondary shared variable candidates ['iterations'] were not instrumented."
+          }
+        ],
+        "summary": "Found 1 validation error(s): These shared accesses have no `drace_*` call for that location and line: a++ (line 122), level = omp_get_level() (line 119). Instrument every listed access, including accesses inside locked regions.",
+        "suggested_fixes": [
+          "These shared accesses have no `drace_*` call for that location and line: a++ (line 122), level = omp_get_level() (line 119). Instrument every listed access, including accesses inside locked regions."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 3,
+              "memory_event_calls": 3
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0,
+                1,
+                2
+              ],
+              "instrumented_comment_phases": [
+                0,
+                1,
+                2
+              ],
+              "call_phase_arguments": [
+                1,
+                2
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 6,
+                "atomic": 5,
+                "single": 1,
+                "for": 1
+              },
+              "instrumented_pragmas": {
+                "parallel": 6,
+                "atomic": 5,
+                "single": 1,
+                "for": 1
+              },
+              "original_sync_calls": {
+                "pthread_create": 2,
+                "pthread_join": 2
+              },
+              "instrumented_sync_calls": {
+                "pthread_create": 2,
+                "pthread_join": 2
+              }
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "These shared accesses have no `drace_*` call for that location and line: a++ (line 122), level = omp_get_level() (line 119). Instrument every listed access, including accesses inside locked regions."
+            ],
+            "warnings": [
+              "Secondary shared variable candidates ['iterations'] were not instrumented."
+            ],
+            "metadata": {
+              "candidate_access_count": 4,
+              "inserted_memory_calls_count": 3
+            }
+          }
+        },
+        "all_errors": [
+          "These shared accesses have no `drace_*` call for that location and line: a++ (line 122), level = omp_get_level() (line 119). Instrument every listed access, including accesses inside locked regions."
+        ],
+        "all_warnings": [
+          "Secondary shared variable candidates ['iterations'] were not instrumented."
+        ]
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0052
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P196",
+      "attempt_number": 4,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "e1eeede2408dfd69",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P196/attempt_4_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 8,
+              "memory_event_calls": 4
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0,
+                1,
+                2
+              ],
+              "instrumented_comment_phases": [
+                0,
+                1,
+                2
+              ],
+              "call_phase_arguments": [
+                1,
+                2
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 6,
+                "atomic": 5,
+                "single": 1,
+                "for": 1
+              },
+              "instrumented_pragmas": {
+                "parallel": 6,
+                "atomic": 5,
+                "single": 1,
+                "for": 1
+              },
+              "original_sync_calls": {
+                "pthread_create": 2,
+                "pthread_join": 2
+              },
+              "instrumented_sync_calls": {
+                "pthread_create": 2,
+                "pthread_join": 2
+              }
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 4,
+              "inserted_memory_calls_count": 4
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": false,
+            "errors": [
+              "Process terminated by signal 11 (return code -11)."
+            ],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                -11
+              ],
+              "verdict": "RUNTIME_ERROR"
+            }
+          }
+        },
+        "all_errors": [
+          "Process terminated by signal 11 (return code -11)."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P196_a4_x3k3wa29/P196.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P196_a4_x3k3wa29/P196.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P196_a4_x3k3wa29/P196.out",
+        "duration_sec": 0.2003,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": -11,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": true,
+            "signal_num": 11,
+            "duration_sec": 0.0252,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": true,
+        "total_duration_sec": 0.0257
+      },
+      "detector_result": {
+        "verdict": "RUNTIME_ERROR",
+        "races_detected": [],
+        "raw_stdout": "",
+        "raw_stderr": "",
+        "exit_codes": [
+          -11
+        ],
+        "error_reason": "Process terminated by signal 11 (return code -11)."
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "RUNTIME_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `RUNTIME_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "RUNTIME_ERROR",
+      "duration_sec": 0.4502
+    }
+  ],
+  "total_duration_sec": 104.0225,
+  "timestamp_utc": "2026-11-30T19:38:53.655072+00:00",
+  "tags": [
+    "openmp",
+    "race",
+    "LLVM (latest)",
+    "c",
+    "detector_segv_runs:5"
+  ],
+  "agent_error": null
+}

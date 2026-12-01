@@ -1,0 +1,15 @@
+COMMAND: /opt/homebrew/opt/llvm/bin/clang++ -g -O0 -fopenmp -Wno-return-type -Wno-deprecated-declarations -Wno-writable-strings -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P145_a1_9qdxizx3/P145.cpp /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so -L/opt/homebrew/opt/llvm/lib -Wl,-rpath,/opt/homebrew/opt/llvm/lib -Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build -lpthread -lm -o /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P145_a1_9qdxizx3/P145.out
+RETURN_CODE: 1
+SUCCEEDED: False
+DURATION_SEC: 0.5244
+--- STDOUT ---
+
+--- STDERR ---
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P145_a1_9qdxizx3/P145.cpp:920:3: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]
+  920 |   register FTYPE z, r;
+      |   ^~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P145_a1_9qdxizx3/P145.cpp:920:3: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]
+  920 |   register FTYPE z, r;
+      |   ^~~~~~~~
+2 errors generated.
+

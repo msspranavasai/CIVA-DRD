@@ -1,0 +1,5 @@
+STATUS: COMPILE_FAILED
+WARNING: Phase A failed (COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_nlg3ms_9/prog.c:3:28: error: unexpected 'enter' clause, use 'to' instead
+    3 | #pragma omp declare target enter(device_compute)
+      |                            ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_nlg3ms_9/prog). No //phase id:N annotations were produced; defaulting unannotated regions to phase 1 (OpenMP) or phase 0 (Pthreads).

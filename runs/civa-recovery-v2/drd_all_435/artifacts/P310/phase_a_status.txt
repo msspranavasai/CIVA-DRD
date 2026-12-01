@@ -1,0 +1,2 @@
+STATUS: COMPILE_TIMEOUT
+WARNING: Phase A failed (COMPILE_TIMEOUT: Phase A compile exceeded 120.0s). No //phase id:N annotations were produced; defaulting unannotated regions to phase 1 (OpenMP) or phase 0 (Pthreads).

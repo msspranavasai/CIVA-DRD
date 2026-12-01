@@ -1,0 +1,159 @@
+{
+  "program_id": "P218",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "windows.h",
+    "unistd.h",
+    "omp.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1
+  ],
+  "line_to_phase_map": {
+    "24": 1,
+    "25": 1,
+    "27": 1,
+    "28": 1,
+    "29": 1,
+    "30": 1,
+    "32": 1,
+    "33": 1,
+    "34": 1,
+    "35": 1,
+    "36": 1,
+    "37": 1,
+    "39": 1,
+    "40": 1,
+    "44": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 26,
+      "end_line": 30,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "foo",
+      "clauses": [
+        "depend",
+        "shared"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 31,
+      "end_line": 35,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "foo",
+      "clauses": [
+        "shared"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 42,
+      "end_line": 44,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_threads"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_task",
+    "omp_taskwait",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "x",
+    "y"
+  ],
+  "private_variables": [
+    "s",
+    "v",
+    "wait"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "x",
+      "expression": "x++",
+      "access_type": "read",
+      "line_number": 29,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "x",
+      "expression": "x++",
+      "access_type": "write",
+      "line_number": 29,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "y",
+      "expression": "y--",
+      "access_type": "read",
+      "line_number": 34,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "y",
+      "expression": "y--",
+      "access_type": "write",
+      "line_number": 34,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 37,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "y",
+      "expression": "y",
+      "access_type": "read",
+      "line_number": 39,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Variables x and y are shared between the task-creating thread in foo() and the explicit OpenMP tasks.",
+    "Explicit phase IDs present on source lines: [1]"
+  ]
+}

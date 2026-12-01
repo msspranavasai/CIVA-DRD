@@ -1,0 +1,7 @@
+{
+  "original_sha256": "3885d6b1ccba575f2efae47c0de76d4c4628f670cc2b41735852a041eb90b9a6",
+  "phase_b_sha256": "3ab3bc10a50f613997fba50537b0f175e40c9436b4ad2e9a5c6781dfd7329f2b",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.1-windowed",
+  "reused": false
+}

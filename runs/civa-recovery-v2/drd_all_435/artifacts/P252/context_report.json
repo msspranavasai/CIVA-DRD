@@ -1,0 +1,75 @@
+{
+  "program_id": "P252",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "assert.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "183": 0,
+    "184": 0,
+    "185": 0,
+    "186": 0,
+    "187": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 182,
+      "end_line": 187,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_atomic_compare",
+      "clauses": [
+        "shared(pmax)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "arr",
+    "pmax"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "pmax",
+      "expression": "arr[i] > pmax",
+      "access_type": "read",
+      "line_number": 184,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_atomic_compare"
+    },
+    {
+      "variable": "pmax",
+      "expression": "pmax = arr[i]",
+      "access_type": "write",
+      "line_number": 185,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_atomic_compare"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Unprotected reads and writes to shared variable pmax across loop iterations in #pragma omp parallel for."
+  ]
+}

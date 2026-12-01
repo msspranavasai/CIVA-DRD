@@ -1,0 +1,138 @@
+{
+  "program_id": "P265",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h",
+    "unistd.h",
+    "assert.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 28,
+      "end_line": 34,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "thread1",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_init",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_mutex_destroy",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "pdev"
+  ],
+  "private_variables": [
+    "expression",
+    "arg",
+    "status"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "pdev",
+      "expression": "pdev = 6",
+      "access_type": "write",
+      "line_number": 30,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "thread1"
+    },
+    {
+      "variable": "pdev",
+      "expression": "pdev == 6",
+      "access_type": "read",
+      "line_number": 31,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "thread1"
+    },
+    {
+      "variable": "pdev",
+      "expression": "pdev = 1",
+      "access_type": "write",
+      "line_number": 37,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "module_init"
+    },
+    {
+      "variable": "pdev",
+      "expression": "pdev == 1",
+      "access_type": "read",
+      "line_number": 38,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "module_init"
+    },
+    {
+      "variable": "pdev",
+      "expression": "pdev = 3",
+      "access_type": "write",
+      "line_number": 43,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "module_init"
+    },
+    {
+      "variable": "pdev",
+      "expression": "pdev == 3",
+      "access_type": "read",
+      "line_number": 44,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "module_init"
+    },
+    {
+      "variable": "pdev",
+      "expression": "pdev = 5",
+      "access_type": "write",
+      "line_number": 52,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "module_exit"
+    },
+    {
+      "variable": "pdev",
+      "expression": "pdev == 5",
+      "access_type": "read",
+      "line_number": 53,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "module_exit"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "No explicit `//phase id:N` comments found; use default phase 0.",
+    "Global variable `pdev` is accessed inside `thread1` under `mutex` lock and in `module_init` / `module_exit` before thread creation and after `pthread_join`."
+  ]
+}

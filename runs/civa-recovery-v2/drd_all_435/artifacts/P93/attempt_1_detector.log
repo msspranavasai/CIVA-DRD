@@ -1,0 +1,44 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+P0 : get F0
+P1 : get F1
+P1 : get F2
+1
+P1 : put F2
+P0 : tryget F1
+P2 : tryget F0
+P1 : put F1
+P0 : get F1
+0
+P0 : put F1
+P0 : put F0
+P2 : get F0 
+P2 : get F2 
+2
+P2 : put F2 
+P2 : put F0 
+
+P0 : get F0
+P1 : get F1
+P1 : get F2
+1
+P1 : put F2
+P0 : tryget F1
+P2 : tryget F0
+P1 : put F1
+P0 : get F1
+0
+P0 : put F1
+P0 : put F0
+P2 : get F0 
+P2 : get F2 
+2
+P2 : put F2 
+P2 : put F0 
+
+--- STDERR ---
+

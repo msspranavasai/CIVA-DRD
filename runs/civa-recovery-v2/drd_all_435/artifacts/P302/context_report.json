@@ -1,0 +1,104 @@
+{
+  "program_id": "P302",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 0,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "22": 1,
+    "23": 1,
+    "24": 1,
+    "25": 2,
+    "26": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 5,
+      "end_line": 8,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t1",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 9,
+      "end_line": 12,
+      "phase_ids": [],
+      "function_name": "t3",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 13,
+      "end_line": 17,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t2",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock"
+  ],
+  "shared_variables": [
+    "global"
+  ],
+  "private_variables": [
+    "arg"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "global",
+      "expression": "global",
+      "access_type": "read",
+      "line_number": 6,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t1"
+    },
+    {
+      "variable": "global",
+      "expression": "global",
+      "access_type": "write",
+      "line_number": 6,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t1"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]"
+  ]
+}

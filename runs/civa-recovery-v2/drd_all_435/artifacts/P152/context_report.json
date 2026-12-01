@@ -1,0 +1,89 @@
+{
+  "program_id": "P152",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "assert.h",
+    "omp.h",
+    "stdio.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "6": 0,
+    "7": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 8,
+      "end_line": 11,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_tasks",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 18,
+      "end_line": 21,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_base",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 28,
+      "end_line": 36,
+      "phase_ids": [],
+      "function_name": "test_nest",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 31,
+      "end_line": 34,
+      "phase_ids": [],
+      "function_name": "test_nest",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_master"
+  ],
+  "shared_variables": [],
+  "private_variables": [
+    "i",
+    "tid",
+    "nthreads",
+    "first",
+    "second",
+    "n",
+    "func",
+    "args"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "All variables accessed inside parallel regions and tasks (i, tid) are local private variables; no shared variables or candidate accesses exist."
+  ]
+}

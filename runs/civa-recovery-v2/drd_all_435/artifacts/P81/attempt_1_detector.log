@@ -1,0 +1,30 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+a = 83 (should be 83), b = 83 (should be 83)
+
+--- STDERR ---
+

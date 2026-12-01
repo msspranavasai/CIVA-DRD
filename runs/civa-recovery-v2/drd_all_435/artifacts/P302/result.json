@@ -1,0 +1,257 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P302",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P302.c",
+  "concurrency_model": "pthreads",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P302/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P302/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P302/attempt_1_instrumented.c",
+  "first_attempt_verdict": "NO_RACE",
+  "final_verdict": "NO_RACE",
+  "total_attempts": 1,
+  "repair_attempts_used": 0,
+  "compile_succeeded": true,
+  "validation_passed": true,
+  "runtime_succeeded": true,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "Goblint"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "NO_RACE",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "FN",
+    "discrepancy_feedback": "Dynamic detector (`libdrace.so`) reported NO_RACE, but ground truth expects RACE (False Negative). Inspect the candidate shared variables in parallel regions: ensure every concurrent read/write to shared memory is instrumented with `drace_read`/`drace_write`, the phase ID matches `//phase id:N`, and each thread passes its distinct thread ID (`omp_get_thread_num()` or `drace_tid()`)."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "NO_RACE",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "FN",
+    "discrepancy_feedback": "Dynamic detector (`libdrace.so`) reported NO_RACE, but ground truth expects RACE (False Negative). Inspect the candidate shared variables in parallel regions: ensure every concurrent read/write to shared memory is instrumented with `drace_read`/`drace_write`, the phase ID matches `//phase id:N`, and each thread passes its distinct thread ID (`omp_get_thread_num()` or `drace_tid()`)."
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P302",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "fe6f70202e78f228",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P302/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": true,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 8,
+              "memory_event_calls": 4
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                1,
+                0,
+                2
+              ],
+              "instrumented_comment_phases": [
+                1,
+                0,
+                2
+              ],
+              "call_phase_arguments": [
+                0,
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {},
+              "instrumented_pragmas": {},
+              "original_sync_calls": {
+                "pthread_create": 3,
+                "pthread_join": 3,
+                "pthread_mutex_lock": 1,
+                "pthread_mutex_unlock": 1
+              },
+              "instrumented_sync_calls": {
+                "pthread_create": 3,
+                "pthread_join": 3,
+                "pthread_mutex_lock": 1,
+                "pthread_mutex_unlock": 1
+              }
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 2,
+              "inserted_memory_calls_count": 4
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                0,
+                0
+              ],
+              "verdict": "NO_RACE"
+            }
+          }
+        },
+        "all_errors": [],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P302_a1_ldz59ybr/P302.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P302_a1_ldz59ybr/P302.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P302_a1_ldz59ybr/P302.out",
+        "duration_sec": 0.1788,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.1062,
+            "output_limited": false,
+            "program_args": []
+          },
+          {
+            "run_index": 2,
+            "return_code": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.0071,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": false,
+        "total_duration_sec": 0.1143
+      },
+      "detector_result": {
+        "verdict": "NO_RACE",
+        "races_detected": [],
+        "raw_stdout": "",
+        "raw_stderr": "",
+        "exit_codes": [
+          0,
+          0
+        ],
+        "error_reason": null
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "NO_RACE",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "FN",
+        "discrepancy_feedback": "Dynamic detector (`libdrace.so`) reported NO_RACE, but ground truth expects RACE (False Negative). Inspect the candidate shared variables in parallel regions: ensure every concurrent read/write to shared memory is instrumented with `drace_read`/`drace_write`, the phase ID matches `//phase id:N`, and each thread passes its distinct thread ID (`omp_get_thread_num()` or `drace_tid()`)."
+      },
+      "verdict": "NO_RACE",
+      "duration_sec": 0.2958
+    }
+  ],
+  "total_duration_sec": 18.6967,
+  "timestamp_utc": "2026-11-30T20:04:45.690617+00:00",
+  "tags": [
+    "pthreads",
+    "race",
+    "Goblint",
+    "c"
+  ],
+  "agent_error": null
+}

@@ -1,0 +1,390 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P163",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P163.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P163/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P163/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P163/attempt_2_instrumented.c",
+  "first_attempt_verdict": "VALIDATION_ERROR",
+  "final_verdict": "RACE",
+  "total_attempts": 2,
+  "repair_attempts_used": 1,
+  "compile_succeeded": true,
+  "validation_passed": true,
+  "runtime_succeeded": true,
+  "races_detected": [
+    {
+      "phase_id": 0,
+      "line1": 216,
+      "line2": 298,
+      "raw_message": "datarace detected at parallel region: 0 (line 216 and line 298)",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P163.c",
+      "original_line1": 260,
+      "original_line2": 348,
+      "original_lines1": [
+        260
+      ],
+      "original_lines2": [
+        348
+      ],
+      "source_snippet1": "260:         *lowdest++ = a1;",
+      "source_snippet2": "348:   *(lowdest + lowsize + 1) = *split1;",
+      "location_status": "mapped_original"
+    }
+  ],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "BOTS"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "VALIDATION_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [
+      0
+    ],
+    "phase_matches": null,
+    "classification": "TP",
+    "discrepancy_feedback": null
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P163",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "85833563d5dd0ae7",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P163/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "semantic_preservation",
+            "line_number": null,
+            "message": "Original program statements were deleted or mutated during instrumentation: ['while ((h = *curr_high) > pivot) {', 'while ((l = *curr_low) < pivot) {', 'for (p = q - 1; p >= low && (b = p[0]) > a; p--) {', 'while (high - low >= bots_app_cutoff_value_2) {']"
+          }
+        ],
+        "summary": "Found 1 validation error(s): Original program statements were deleted or mutated during instrumentation: ['while ((h = *curr_high) > pivot) {', 'while ((l = *curr_low) < pivot) {', 'for (p = q - 1; p >= low && (b = p[0]) > a; p--) {', 'while (high - low >= bots_app_cutoff_value_2) {']",
+        "suggested_fixes": [
+          "Original program statements were deleted or mutated during instrumentation: ['while ((h = *curr_high) > pivot) {', 'while ((l = *curr_low) < pivot) {', 'for (p = q - 1; p >= low && (b = p[0]) > a; p--) {', 'while (high - low >= bots_app_cutoff_value_2) {']"
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 40,
+              "memory_event_calls": 40
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0
+              ],
+              "instrumented_comment_phases": [
+                0
+              ],
+              "call_phase_arguments": [
+                0
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": false,
+            "errors": [
+              "Original program statements were deleted or mutated during instrumentation: ['while ((h = *curr_high) > pivot) {', 'while ((l = *curr_low) < pivot) {', 'for (p = q - 1; p >= low && (b = p[0]) > a; p--) {', 'while (high - low >= bots_app_cutoff_value_2) {']"
+            ],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "task": 9,
+                "taskwait": 2,
+                "parallel": 1,
+                "single": 1
+              },
+              "instrumented_pragmas": {
+                "task": 9,
+                "taskwait": 2,
+                "parallel": 1,
+                "single": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 1,
+              "inserted_memory_calls_count": 40
+            }
+          }
+        },
+        "all_errors": [
+          "Original program statements were deleted or mutated during instrumentation: ['while ((h = *curr_high) > pivot) {', 'while ((l = *curr_low) < pivot) {', 'for (p = q - 1; p >= low && (b = p[0]) > a; p--) {', 'while (high - low >= bots_app_cutoff_value_2) {']"
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0339
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P163",
+      "attempt_number": 2,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "0398fbda180bfacf",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P163/attempt_2_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": true,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 44,
+              "memory_event_calls": 44
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0
+              ],
+              "instrumented_comment_phases": [
+                0
+              ],
+              "call_phase_arguments": [
+                0
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "task": 9,
+                "taskwait": 2,
+                "parallel": 1,
+                "single": 1
+              },
+              "instrumented_pragmas": {
+                "task": 9,
+                "taskwait": 2,
+                "parallel": 1,
+                "single": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 1,
+              "inserted_memory_calls_count": 44
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                80
+              ],
+              "verdict": "RACE"
+            }
+          }
+        },
+        "all_errors": [],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P163_a2_75yyjp0s/P163.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P163_a2_75yyjp0s/P163.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P163_a2_75yyjp0s/P163.out",
+        "duration_sec": 0.2197,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": 80,
+            "stdout": "Computing multisort algorithm (n=33554432) datarace detected at parallel region: 0 (line 216 and line 298)\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 4.7564,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": false,
+        "total_duration_sec": 4.757
+      },
+      "detector_result": {
+        "verdict": "RACE",
+        "races_detected": [
+          {
+            "phase_id": 0,
+            "line1": 216,
+            "line2": 298,
+            "raw_message": "datarace detected at parallel region: 0 (line 216 and line 298)",
+            "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P163.c",
+            "original_line1": 260,
+            "original_line2": 348,
+            "original_lines1": [
+              260
+            ],
+            "original_lines2": [
+              348
+            ],
+            "source_snippet1": "260:         *lowdest++ = a1;",
+            "source_snippet2": "348:   *(lowdest + lowsize + 1) = *split1;",
+            "location_status": "mapped_original"
+          }
+        ],
+        "raw_stdout": "Computing multisort algorithm (n=33554432) datarace detected at parallel region: 0 (line 216 and line 298)\n",
+        "raw_stderr": "",
+        "exit_codes": [
+          80
+        ],
+        "error_reason": null
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "RACE",
+        "verdict_matches": true,
+        "expected_phase": null,
+        "detected_phases": [
+          0
+        ],
+        "phase_matches": null,
+        "classification": "TP",
+        "discrepancy_feedback": null
+      },
+      "verdict": "RACE",
+      "duration_sec": 5.0156
+    }
+  ],
+  "total_duration_sec": 265.1603,
+  "timestamp_utc": "2026-11-30T19:26:43.124899+00:00",
+  "tags": [
+    "openmp",
+    "race",
+    "BOTS",
+    "c"
+  ],
+  "agent_error": null
+}

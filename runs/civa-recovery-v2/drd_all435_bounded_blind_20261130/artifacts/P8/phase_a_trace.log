@@ -1,0 +1,7 @@
+COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_qi8fk6oi/prog.c:175:68: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'int'
+  175 | #pragma omp parallel for schedule(dynamic, 1) private(i) reduction(- : diff)
+      |                                                                    ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_qi8fk6oi/prog.c:213:68: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'double'
+  213 | #pragma omp parallel for schedule(dynamic, 1) private(i) reduction(- : ddiff)
+      |                                                                    ^
+2 errors generated.

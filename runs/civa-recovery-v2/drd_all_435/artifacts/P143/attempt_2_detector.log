@@ -1,0 +1,14 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+x=110  =M+N
+x=50  =N-N/2
+
+x=110  =M+N
+x=50  =N-N/2
+
+--- STDERR ---
+

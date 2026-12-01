@@ -1,0 +1,7 @@
+COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_5w145wow/prog.c:3:28: error: unexpected 'enter' clause, use 'to' instead
+    3 | #pragma omp declare target enter(device_compute)
+      |                            ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_5w145wow/prog.c:3:21: error: expected at least one 'to', 'link' or 'indirect' clause
+    3 | #pragma omp declare target enter(device_compute)
+      |                     ^
+2 errors generated.

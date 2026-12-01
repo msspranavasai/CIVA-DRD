@@ -1,0 +1,96 @@
+{
+  "program_id": "P131",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "string.h",
+    "unistd.h",
+    "stdlib.h",
+    "assert.h",
+    "sched.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "time.h",
+    "omp.h",
+    "papi.h",
+    "papi_counters.list"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "line_to_phase_map": {
+    "263": 0,
+    "265": 1,
+    "266": 1,
+    "267": 1,
+    "268": 1,
+    "269": 1,
+    "271": 2,
+    "272": 2,
+    "273": 2,
+    "274": 2,
+    "275": 2,
+    "277": 2,
+    "278": 2,
+    "279": 2,
+    "281": 3,
+    "282": 3,
+    "283": 3,
+    "284": 3,
+    "285": 3,
+    "286": 3
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 262,
+      "end_line": 286,
+      "phase_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "function_name": "kernel_gemver",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "i",
+    "j",
+    "polybench_papi_counters_threadid",
+    "polybench_program_total_flops",
+    "polybench_papi_eventset",
+    "polybench_papi_eventlist",
+    "polybench_t_start",
+    "polybench_t_end",
+    "polybench_c_end",
+    "stat",
+    "cycles_lo",
+    "cycles_hi",
+    "tmp",
+    "buf",
+    "errstring",
+    "verbose",
+    "val"
+  ],
+  "private_variables": [
+    "i",
+    "j"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2, 3]",
+    "The third #pragma omp for loop at line 276 uses the nowait clause, placing both lines 277-279 and lines 281-285 into overlapping execution if not synchronized, though phase IDs are annotated as 2 and 3 respectively."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "program_id": "P233",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 0,
+    "16": 0,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 2,
+    "21": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 11,
+      "end_line": 14,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "thread",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_once",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "g"
+  ],
+  "private_variables": [
+    "arg",
+    "id"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "once",
+      "expression": "once",
+      "access_type": "read",
+      "line_number": 12,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "once1",
+      "expression": "once1",
+      "access_type": "read",
+      "line_number": 18,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Helper function fun() is invoked concurrently via distinct pthread_once_t objects (once and once1) in phase 1, accessing shared variable g on lines 8 and 9."
+  ]
+}

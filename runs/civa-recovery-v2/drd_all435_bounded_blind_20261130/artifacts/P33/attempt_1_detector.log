@@ -1,0 +1,20 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+OMP: pid 61767 tid 259 thread 0 bound to OS proc set {undefined}
+1st Parallel Region -- Affinity Reported 
+Same Affinity as in Previous Parallel Region -- no Affinity Reported
+
+Report Affinity for using 1/2 of max threads.
+
+OMP: pid 61768 tid 259 thread 0 bound to OS proc set {undefined}
+1st Parallel Region -- Affinity Reported 
+Same Affinity as in Previous Parallel Region -- no Affinity Reported
+
+Report Affinity for using 1/2 of max threads.
+
+--- STDERR ---
+

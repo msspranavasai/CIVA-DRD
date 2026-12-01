@@ -1,0 +1,113 @@
+{
+  "program_id": "P420",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "22": 0,
+    "23": 1,
+    "24": 1,
+    "25": 1,
+    "26": 1,
+    "27": 1,
+    "28": 1,
+    "29": 1,
+    "30": 1,
+    "31": 1,
+    "32": 1,
+    "33": 1,
+    "34": 2,
+    "35": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 6,
+      "end_line": 11,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t1",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 12,
+      "end_line": 15,
+      "phase_ids": [],
+      "function_name": "t3",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 16,
+      "end_line": 21,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t2",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "global"
+  ],
+  "private_variables": [
+    "arg"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "global",
+      "expression": "global++",
+      "access_type": "read",
+      "line_number": 8,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "t1"
+    },
+    {
+      "variable": "global",
+      "expression": "global++",
+      "access_type": "write",
+      "line_number": 8,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "t1"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]",
+    "Note: t3 (lines 12-15) lacks //phase id:N annotations, so accesses on line 13 are excluded from candidate_accesses per annotation rules."
+  ]
+}

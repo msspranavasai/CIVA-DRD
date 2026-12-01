@@ -1,0 +1,12 @@
+VERDICT: NO_RACE
+EXIT_CODES: [2, 2]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+Cancellation not enabled!
+
+Cancellation not enabled!
+
+--- STDERR ---
+

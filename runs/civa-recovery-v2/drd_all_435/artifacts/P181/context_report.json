@@ -1,0 +1,234 @@
+{
+  "program_id": "P181",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "stdlib.h",
+    "omp.h",
+    "time.h",
+    "sys/time.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "line_to_phase_map": {
+    "100": 0,
+    "101": 0,
+    "102": 0,
+    "103": 0,
+    "104": 0,
+    "107": 1,
+    "108": 1,
+    "109": 1,
+    "110": 1,
+    "111": 1,
+    "112": 1,
+    "113": 1,
+    "114": 1,
+    "115": 1,
+    "134": 2,
+    "135": 2,
+    "136": 2,
+    "137": 2,
+    "139": 2,
+    "140": 2,
+    "141": 2,
+    "142": 2,
+    "143": 2,
+    "144": 2,
+    "145": 2,
+    "146": 2,
+    "147": 2,
+    "148": 2,
+    "149": 2,
+    "150": 2,
+    "151": 2,
+    "152": 2,
+    "153": 2,
+    "154": 2,
+    "155": 2,
+    "156": 2,
+    "157": 2,
+    "158": 2,
+    "159": 2,
+    "160": 2,
+    "161": 2,
+    "162": 2,
+    "163": 2,
+    "164": 2,
+    "165": 2,
+    "166": 2,
+    "167": 2,
+    "168": 2,
+    "169": 2,
+    "170": 2,
+    "171": 2,
+    "172": 2,
+    "173": 2,
+    "174": 2,
+    "175": 2,
+    "176": 2,
+    "177": 2,
+    "178": 2,
+    "179": 2,
+    "180": 2,
+    "181": 2,
+    "182": 3,
+    "183": 3,
+    "184": 3,
+    "185": 3,
+    "431": 4,
+    "433": 4,
+    "434": 4
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 99,
+      "end_line": 104,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "default(shared)",
+        "private(i)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 106,
+      "end_line": 115,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 132,
+      "end_line": 185,
+      "phase_ids": [
+        2,
+        3
+      ],
+      "function_name": "main",
+      "clauses": [
+        "default(shared)",
+        "private(k, kk, t1, t2, t3, t4, i, ik, x1, x2, l)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 263,
+      "end_line": 267,
+      "phase_ids": [],
+      "function_name": "c_print_results",
+      "clauses": [
+        "shared(num_threads)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 430,
+      "end_line": 434,
+      "phase_ids": [
+        4
+      ],
+      "function_name": "print_results",
+      "clauses": [
+        "shared(num_threads)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_master"
+  ],
+  "shared_variables": [
+    "q",
+    "np",
+    "k_offset",
+    "an",
+    "num_threads"
+  ],
+  "private_variables": [
+    "x",
+    "qq",
+    "start",
+    "elapsed",
+    "count",
+    "i",
+    "k",
+    "kk",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "ik",
+    "x1",
+    "x2",
+    "l",
+    "sx",
+    "sy"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "np",
+      "expression": "np",
+      "access_type": "read",
+      "line_number": 139,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "k_offset",
+      "expression": "k_offset",
+      "access_type": "read",
+      "line_number": 140,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "an",
+      "expression": "an",
+      "access_type": "read",
+      "line_number": 142,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "num_threads",
+      "expression": "num_threads",
+      "access_type": "write",
+      "line_number": 433,
+      "phase_id": 4,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "print_results"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2, 3, 4]",
+    "Variables x, qq, start, elapsed, and count are threadprivate and excluded from shared candidate accesses.",
+    "Variables sx and sy are privatized by reduction(+:sx, sy) in phase 2 and excluded from candidate accesses."
+  ]
+}

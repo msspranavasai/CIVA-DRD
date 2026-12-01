@@ -1,0 +1,54 @@
+{
+  "program_id": "P27",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "a",
+    "b",
+    "c"
+  ],
+  "private_variables": [
+    "i",
+    "n"
+  ],
+  "line_private_variables": {
+    "15": [
+      "i"
+    ],
+    "16": [
+      "i"
+    ],
+    "17": [
+      "i"
+    ],
+    "18": [
+      "i"
+    ],
+    "19": [
+      "i"
+    ],
+    "20": [
+      "i"
+    ],
+    "21": [
+      "i"
+    ],
+    "22": [
+      "i"
+    ]
+  },
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp (SIMD only; no multi-threaded parallel regions).",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Only `#pragma omp declare simd` and `#pragma omp simd` constructs are present; no threads are spawned, so there are no concurrent thread accesses."
+  ]
+}

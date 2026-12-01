@@ -1,0 +1,11 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 1 (line 24 and line 48)
+--- STDOUT ---
+philosopher 0 thinks 
+datarace detected at parallel region: 1 (line 24 and line 48)
+
+--- STDERR ---
+

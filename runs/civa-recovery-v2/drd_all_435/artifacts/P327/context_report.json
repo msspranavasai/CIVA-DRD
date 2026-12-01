@@ -1,0 +1,84 @@
+{
+  "program_id": "P327",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "algorithm",
+    "cstdlib",
+    "iostream",
+    "omp.h",
+    "thread",
+    "vector"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "176": 0,
+    "178": 1,
+    "179": 1,
+    "180": 1,
+    "183": 1,
+    "185": 1,
+    "186": 1,
+    "187": 1,
+    "188": 1,
+    "189": 1,
+    "190": 1,
+    "191": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 175,
+      "end_line": 191,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_task_depend_iterator",
+      "clauses": [
+        "num_threads(TEST_NUM_THREADS_HOST)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 181,
+      "end_line": 188,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_task_depend_iterator",
+      "clauses": [
+        "depend(iterator(it = 0 : size), in : ptr[cols[pos + it]])",
+        "depend(out : ptr[i])"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_task",
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "threadOrderError"
+  ],
+  "private_variables": [
+    "i",
+    "pos",
+    "size",
+    "it"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Variable `threadOrder` is modified via `threadOrder.push_back(i)` inside a `#pragma omp critical` block within an explicit task."
+  ]
+}

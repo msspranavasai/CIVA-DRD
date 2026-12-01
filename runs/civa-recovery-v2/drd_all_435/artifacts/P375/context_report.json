@@ -1,0 +1,139 @@
+{
+  "program_id": "P375",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 1,
+    "20": 1,
+    "21": 2,
+    "22": 2,
+    "23": 2,
+    "24": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 5,
+      "end_line": 8,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "t_fun",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 9,
+      "end_line": 15,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t_benign",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "g",
+    "h"
+  ],
+  "private_variables": [
+    "arg",
+    "id2",
+    "t"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "h",
+      "expression": "h",
+      "access_type": "read",
+      "line_number": 10,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_benign"
+    },
+    {
+      "variable": "h",
+      "expression": "h",
+      "access_type": "write",
+      "line_number": 10,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_benign"
+    },
+    {
+      "variable": "g",
+      "expression": "g",
+      "access_type": "read",
+      "line_number": 21,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "g",
+      "expression": "g",
+      "access_type": "write",
+      "line_number": 21,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "h",
+      "expression": "h",
+      "access_type": "read",
+      "line_number": 22,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "h",
+      "expression": "h",
+      "access_type": "write",
+      "line_number": 22,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]"
+  ]
+}

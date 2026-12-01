@@ -1,0 +1,17 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+[TEST_RESULT: P240.c] Test passed.
+
+[TEST_RESULT: P240.c] Test passed.
+
+--- STDERR ---
+OMP: Warning #96: Cannot form a team with 4 threads, using 2 instead.
+OMP: Hint Consider unsetting KMP_DEVICE_THREAD_LIMIT (KMP_ALL_THREADS), KMP_TEAMS_THREAD_LIMIT, and OMP_THREAD_LIMIT (if any are set).
+
+OMP: Warning #96: Cannot form a team with 4 threads, using 2 instead.
+OMP: Hint Consider unsetting KMP_DEVICE_THREAD_LIMIT (KMP_ALL_THREADS), KMP_TEAMS_THREAD_LIMIT, and OMP_THREAD_LIMIT (if any are set).
+

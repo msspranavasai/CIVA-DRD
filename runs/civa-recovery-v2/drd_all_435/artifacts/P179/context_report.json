@@ -1,0 +1,20 @@
+{
+  "program_id": "P179",
+  "concurrency_model": "serial",
+  "detected_headers": [
+    "stdio.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [],
+  "synchronization_constructs": [],
+  "shared_variables": [],
+  "private_variables": [],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: serial",
+    "Recommended thread ID expression: drace_tid()",
+    "No parallel regions, synchronization constructs, or shared variable accesses present."
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "program_id": "P196",
+  "concurrency_model": "hybrid",
+  "detected_headers": [
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "117": 0,
+    "119": 1,
+    "121": 2,
+    "122": 2,
+    "123": 2,
+    "124": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 15,
+      "end_line": 19,
+      "phase_ids": [],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 23,
+      "end_line": 27,
+      "phase_ids": [],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads(nthreads)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 31,
+      "end_line": 35,
+      "phase_ids": [],
+      "function_name": "go_parallel_spread",
+      "clauses": [
+        "proc_bind(spread)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 39,
+      "end_line": 43,
+      "phase_ids": [],
+      "function_name": "go_parallel_close",
+      "clauses": [
+        "proc_bind(close)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 47,
+      "end_line": 51,
+      "phase_ids": [],
+      "function_name": "go_parallel_master",
+      "clauses": [
+        "proc_bind(master)"
+      ]
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 112,
+      "end_line": 126,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "thread_function",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 116,
+      "end_line": 124,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "thread_function",
+      "clauses": [
+        "private(i)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "pthread_create",
+    "pthread_join",
+    "omp_single",
+    "omp_for"
+  ],
+  "shared_variables": [
+    "a",
+    "level",
+    "iterations"
+  ],
+  "private_variables": [
+    "i",
+    "targ",
+    "arg",
+    "nthreads",
+    "success",
+    "known_sum",
+    "num_failed"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "level",
+      "expression": "level = omp_get_level()",
+      "access_type": "write",
+      "line_number": 119,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread_function"
+    },
+    {
+      "variable": "iterations",
+      "expression": "i < iterations",
+      "access_type": "read",
+      "line_number": 121,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread_function"
+    },
+    {
+      "variable": "a",
+      "expression": "a++",
+      "access_type": "read",
+      "line_number": 122,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread_function"
+    },
+    {
+      "variable": "a",
+      "expression": "a++",
+      "access_type": "write",
+      "line_number": 122,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread_function"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: hybrid (Pthreads spawning OpenMP parallel regions)",
+    "Recommended thread ID expression: drace_tid()",
+    "Variable `a` is incremented without synchronization inside `#pragma omp for` at line 122 (phase 2).",
+    "Explicit phase IDs present on source lines: [0, 1, 2]"
+  ]
+}

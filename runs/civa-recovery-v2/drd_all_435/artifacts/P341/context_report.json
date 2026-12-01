@@ -1,0 +1,168 @@
+{
+  "program_id": "P341",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "27": 1,
+    "28": 1,
+    "29": 1,
+    "30": 1,
+    "31": 1,
+    "32": 2,
+    "33": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 7,
+      "end_line": 13,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "cache_entry_addref",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 14,
+      "end_line": 20,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t_fun",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_main_concurrent",
+      "start_line": 27,
+      "end_line": 31,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_init",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "cache",
+    "entry->refs",
+    "(*entry).refs",
+    "entry[1].refs"
+  ],
+  "private_variables": [
+    "entry",
+    "arg",
+    "i",
+    "t1"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "entry->refs",
+      "expression": "entry->refs++",
+      "access_type": "read",
+      "line_number": 9,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "entry->refs",
+      "expression": "entry->refs++",
+      "access_type": "write",
+      "line_number": 9,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "(*entry).refs",
+      "expression": "(*entry).refs++",
+      "access_type": "read",
+      "line_number": 10,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "(*entry).refs",
+      "expression": "(*entry).refs++",
+      "access_type": "write",
+      "line_number": 10,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "entry[1].refs",
+      "expression": "entry[1].refs++",
+      "access_type": "read",
+      "line_number": 11,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "entry[1].refs",
+      "expression": "entry[1].refs++",
+      "access_type": "write",
+      "line_number": 11,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]",
+    "cache_entry_addref locks entry->refs_mutex (i.e., entry[0].refs_mutex), updates entry->refs and (*entry).refs under lock, and also updates entry[1].refs while holding entry[0].refs_mutex instead of entry[1].refs_mutex."
+  ]
+}

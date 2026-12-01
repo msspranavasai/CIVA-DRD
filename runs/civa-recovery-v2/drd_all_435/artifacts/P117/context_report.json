@@ -1,0 +1,82 @@
+{
+  "program_id": "P117",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdlib.h",
+    "string.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "11": 0,
+    "12": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 9,
+      "end_line": 22,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 13,
+      "end_line": 16,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "firstprivate(i)",
+        "depend(inout : deps[i])"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 17,
+      "end_line": 20,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "firstprivate(i)",
+        "depend(inout : deps[i])"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_master",
+    "omp_task",
+    "omp_task_depend"
+  ],
+  "shared_variables": [
+    "i",
+    "failed"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Tasks access shared heap array elements deps[i] ordered by depend(inout : deps[i]) clauses."
+  ]
+}

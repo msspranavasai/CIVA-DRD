@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "line_number_base": 1,
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P346.c",
+  "original_sha256": "283aa9d10fa244cd5c851e986a4d446233ced4b40f18f79f18fd8e70caea8fdb",
+  "phase_b_sha256": "7ace2235de46155fc4e05f7aeead79cbbf625367e08b41386071e15a906893d2",
+  "mapping_status": "exact_tokens",
+  "phase_b_to_original_lines": {
+    "4": [
+      5
+    ],
+    "5": [
+      6
+    ],
+    "6": [
+      7
+    ],
+    "7": [
+      8
+    ],
+    "8": [
+      10
+    ],
+    "9": [
+      11
+    ],
+    "10": [
+      12
+    ],
+    "12": [
+      15
+    ],
+    "13": [
+      16
+    ],
+    "14": [
+      18
+    ],
+    "15": [
+      19
+    ],
+    "16": [
+      20
+    ],
+    "17": [
+      21
+    ],
+    "18": [
+      23
+    ],
+    "19": [
+      24
+    ],
+    "20": [
+      25
+    ],
+    "21": [
+      26
+    ],
+    "22": [
+      27
+    ],
+    "23": [
+      28
+    ],
+    "25": [
+      31
+    ],
+    "26": [
+      32
+    ],
+    "27": [
+      33
+    ],
+    "28": [
+      34
+    ],
+    "29": [
+      36
+    ],
+    "30": [
+      37
+    ],
+    "31": [
+      38
+    ],
+    "32": [
+      40
+    ],
+    "33": [
+      42
+    ],
+    "34": [
+      43
+    ],
+    "35": [
+      44
+    ],
+    "36": [
+      45
+    ],
+    "37": [
+      46
+    ],
+    "38": [
+      46
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 0 (line 216 and line 298)
+--- STDOUT ---
+Computing multisort algorithm (n=33554432) datarace detected at parallel region: 0 (line 216 and line 298)
+
+--- STDERR ---
+

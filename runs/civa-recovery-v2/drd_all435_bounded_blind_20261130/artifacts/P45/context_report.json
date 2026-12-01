@@ -1,0 +1,172 @@
+{
+  "program_id": "P45",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1
+  ],
+  "line_to_phase_map": {
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "6": 1,
+    "7": 1,
+    "9": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "23": 1,
+    "24": 1,
+    "25": 1,
+    "26": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 8,
+      "end_line": 9,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "array_sum",
+      "clauses": [
+        "in_reduction(+ : res)"
+      ]
+    },
+    {
+      "construct_type": "omp_taskloop",
+      "start_line": 10,
+      "end_line": 13,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "array_sum",
+      "clauses": [
+        "in_reduction(+ : res)",
+        "nogroup"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 21,
+      "end_line": 26,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_taskgroup",
+    "omp_task",
+    "omp_taskloop",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "i",
+    "res",
+    "n",
+    "v"
+  ],
+  "private_variables": [
+    "i",
+    "res"
+  ],
+  "line_private_variables": {
+    "8": [
+      "i",
+      "res"
+    ],
+    "9": [
+      "i",
+      "res"
+    ],
+    "10": [
+      "i",
+      "res"
+    ],
+    "11": [
+      "i",
+      "res"
+    ],
+    "12": [
+      "i",
+      "res"
+    ],
+    "13": [
+      "i",
+      "res"
+    ]
+  },
+  "candidate_accesses": [
+    {
+      "variable": "v",
+      "expression": "v[0]",
+      "access_type": "read",
+      "line_number": 9,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "v",
+      "expression": "v[i]",
+      "access_type": "read",
+      "line_number": 12,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "n",
+      "expression": "n",
+      "access_type": "read",
+      "line_number": 24,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "v",
+      "expression": "v",
+      "access_type": "read",
+      "line_number": 24,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "res",
+      "expression": "res",
+      "access_type": "read",
+      "line_number": 25,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1]",
+    "res is privatized via task_reduction/in_reduction in array_sum and declared locally inside the single region in main."
+  ]
+}

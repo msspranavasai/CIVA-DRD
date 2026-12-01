@@ -1,0 +1,65 @@
+{
+  "program_id": "P129",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 7,
+      "end_line": 14,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "masked"
+      ]
+    },
+    {
+      "construct_type": "omp_target",
+      "start_line": 10,
+      "end_line": 11,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "in_reduction(+ : sum)",
+        "nowait"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 12,
+      "end_line": 13,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "in_reduction(+ : sum)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_masked",
+    "omp_taskgroup",
+    "omp_task"
+  ],
+  "shared_variables": [],
+  "private_variables": [
+    "sum"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Variable `sum` is privatized per task/target region via OpenMP `task_reduction(+ : sum)` and `in_reduction(+ : sum)` clauses.",
+    "No explicit `//phase id:N` comments found; use default phase 1."
+  ]
+}

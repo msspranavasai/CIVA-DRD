@@ -1,0 +1,103 @@
+{
+  "program_id": "P394",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 0,
+    "11": 0,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 2,
+    "16": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 6,
+      "end_line": 9,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t_fun",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "data",
+    "data.x",
+    "data.y"
+  ],
+  "private_variables": [
+    "arg",
+    "id"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "data.x",
+      "expression": "data.x",
+      "access_type": "read",
+      "line_number": 7,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.x",
+      "expression": "data.x++",
+      "access_type": "write",
+      "line_number": 7,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.y",
+      "expression": "data.y",
+      "access_type": "read",
+      "line_number": 13,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.y",
+      "expression": "data.y++",
+      "access_type": "write",
+      "line_number": 13,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]",
+    "Global struct 'data' members 'data.x' and 'data.y' are accessed concurrently in phase 1 without mutual exclusion."
+  ]
+}

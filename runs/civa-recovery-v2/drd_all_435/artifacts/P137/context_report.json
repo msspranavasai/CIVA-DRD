@@ -1,0 +1,147 @@
+{
+  "program_id": "P137",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "ctype.h",
+    "errno.h",
+    "math.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h",
+    "sys/types.h",
+    "unistd.h",
+    "fcntl.h",
+    "sys/file.h",
+    "time.h",
+    "sys/time.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "358": 0,
+    "359": 0,
+    "360": 0,
+    "361": 0,
+    "363": 0,
+    "365": 0,
+    "366": 0,
+    "367": 0,
+    "368": 0,
+    "369": 0,
+    "370": 0,
+    "371": 0,
+    "372": 0,
+    "373": 0,
+    "374": 0,
+    "375": 0,
+    "376": 0,
+    "377": 0,
+    "378": 0,
+    "379": 0,
+    "380": 0,
+    "381": 0,
+    "382": 0,
+    "383": 0,
+    "384": 0,
+    "385": 0,
+    "386": 0,
+    "387": 0,
+    "391": 0,
+    "392": 0,
+    "393": 0,
+    "394": 0,
+    "395": 0,
+    "396": 0,
+    "397": 0,
+    "398": 0,
+    "399": 0,
+    "400": 0,
+    "401": 0,
+    "402": 0,
+    "403": 0,
+    "404": 0,
+    "405": 0,
+    "406": 0,
+    "407": 0,
+    "2985": 1,
+    "2987": 1,
+    "2988": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 356,
+      "end_line": 407,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "DC",
+      "clauses": [
+        "shared(pvstp)",
+        "private(itsk)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 2984,
+      "end_line": 2988,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "c_print_results",
+      "clauses": [
+        "shared(num_threads)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 3161,
+      "end_line": 3165,
+      "phase_ids": [],
+      "function_name": "print_results",
+      "clauses": [
+        "shared(num_threads)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_critical",
+    "omp_master"
+  ],
+  "shared_variables": [
+    "pvstp",
+    "num_threads"
+  ],
+  "private_variables": [
+    "itsk",
+    "tm0",
+    "itimer",
+    "adccntlp",
+    "start",
+    "elapsed",
+    "count"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "num_threads",
+      "expression": "num_threads",
+      "access_type": "write",
+      "line_number": 2987,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "c_print_results"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Refined pvstp member accesses to exact lvalues (pvstp->tm_max, pvstp->verificationFailed, pvstp->totalNumberOfMadeViews, pvstp->totalViewSizesInBytes, pvstp->totalViewTuples, pvstp->checksum)."
+  ]
+}

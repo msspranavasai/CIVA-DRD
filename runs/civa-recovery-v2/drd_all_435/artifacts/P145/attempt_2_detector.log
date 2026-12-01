@@ -1,0 +1,12 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 0 (line 163 and line 163)
+--- STDOUT ---
+PARSEC Benchmark Suite
+Number of Simulations: 10,  Number of threads: 4 Number of swaptions: 16
+datarace detected at parallel region: 0 (line 163 and line 163)
+
+--- STDERR ---
+

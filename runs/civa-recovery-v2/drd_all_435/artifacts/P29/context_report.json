@@ -1,0 +1,162 @@
+{
+  "program_id": "P29",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "assert.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "22": 1,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "27": 0,
+    "28": 1,
+    "29": 1,
+    "30": 1,
+    "31": 1,
+    "32": 2,
+    "33": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 6,
+      "end_line": 12,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "thread1",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 13,
+      "end_line": 22,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "thread2",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_init",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "data"
+  ],
+  "private_variables": [
+    "arg",
+    "local1",
+    "local2",
+    "i",
+    "local3",
+    "local4",
+    "j",
+    "t_cap",
+    "t1",
+    "t2",
+    "t3"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 10,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread1"
+    },
+    {
+      "variable": "data",
+      "expression": "data += 5",
+      "access_type": "write",
+      "line_number": 10,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread1"
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 18,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "thread2"
+    },
+    {
+      "variable": "data",
+      "expression": "data += j",
+      "access_type": "write",
+      "line_number": 18,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "thread2"
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 19,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "thread2"
+    },
+    {
+      "variable": "data",
+      "expression": "data = 10",
+      "access_type": "write",
+      "line_number": 27,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]"
+  ]
+}

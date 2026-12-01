@@ -1,0 +1,62 @@
+{
+  "experiment_id": "drd_all435_bounded_blind_20261130",
+  "program_id": "P19",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P19.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.1-windowed",
+  "phase_a_executed": false,
+  "phase_b_source_path": null,
+  "source_map_path": null,
+  "final_instrumented_source_path": null,
+  "first_attempt_verdict": "AGENT_ERROR",
+  "final_verdict": "AGENT_ERROR",
+  "total_attempts": 1,
+  "repair_attempts_used": 0,
+  "compile_succeeded": false,
+  "validation_passed": false,
+  "runtime_succeeded": false,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "NAS"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "AGENT_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `AGENT_ERROR` whereas expected verdict is `RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "AGENT_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `AGENT_ERROR` whereas expected verdict is `RACE`."
+  },
+  "attempts": [],
+  "total_duration_sec": 300.0081,
+  "timestamp_utc": "2026-11-30T17:16:32.195366+00:00",
+  "tags": [
+    "openmp",
+    "race",
+    "NAS",
+    "c",
+    "budget:exhausted"
+  ],
+  "agent_error": "ProgramBudgetExceeded: Program exceeded its 300s total budget during instrumentation."
+}

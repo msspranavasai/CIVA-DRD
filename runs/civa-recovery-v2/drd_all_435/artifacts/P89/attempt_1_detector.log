@@ -1,0 +1,14 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 1 (line 17 and line 11)
+--- STDOUT ---
+executing task (0, 1), th 0 (gen by th 0)
+executing task (0, 0), th 1 (gen by th 0)
+th 0 passed bar0
+executing task (3, 1), th 0 (gen by th 0)
+datarace detected at parallel region: 1 (line 17 and line 11)
+
+--- STDERR ---
+

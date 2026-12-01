@@ -1,0 +1,36 @@
+{
+  "program_id": "P198",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 27,
+      "end_line": 30,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "num_threads"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "result"
+  ],
+  "private_variables": [],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1."
+  ]
+}

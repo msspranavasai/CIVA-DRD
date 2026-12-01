@@ -1,0 +1,122 @@
+{
+  "program_id": "P143",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "7": 0,
+    "8": 0,
+    "10": 1,
+    "12": 1,
+    "13": 1,
+    "17": 2,
+    "18": 2,
+    "19": 2,
+    "21": 2,
+    "22": 2,
+    "23": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 6,
+      "end_line": 13,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_threads",
+        "reduction"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 11,
+      "end_line": 12,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "in_reduction"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 16,
+      "end_line": 23,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_threads",
+        "reduction"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 20,
+      "end_line": 21,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "main",
+      "clauses": [
+        "in_reduction"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "N",
+    "M"
+  ],
+  "private_variables": [
+    "x",
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "N",
+      "expression": "i < N",
+      "access_type": "read",
+      "line_number": 10,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "N",
+      "expression": "i < N",
+      "access_type": "read",
+      "line_number": 17,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "Variable 'x' is privatized across parallel and task regions via reduction(task, + : x) and in_reduction(+ : x) clauses.",
+    "Variable 'i' is shared in the first parallel region (single construct on line 10) and predetermined private in the second parallel for region (line 17)."
+  ]
+}

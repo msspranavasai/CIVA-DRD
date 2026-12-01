@@ -1,0 +1,98 @@
+{
+  "program_id": "P232",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "assert.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "182": 0,
+    "183": 0,
+    "184": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 180,
+      "end_line": 184,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_parallel_for_order_concurrent",
+      "clauses": [
+        "order(concurrent)",
+        "num_threads(TEST_NUM_THREADS_HOST)",
+        "shared(x, y, z)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "x",
+    "y",
+    "z"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "y",
+      "expression": "y[i]",
+      "access_type": "read",
+      "line_number": 183,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "z",
+      "expression": "z[i]",
+      "access_type": "read",
+      "line_number": 183,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "x",
+      "expression": "x[i]",
+      "access_type": "read",
+      "line_number": 183,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "x",
+      "expression": "x[i]",
+      "access_type": "write",
+      "line_number": 183,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Loop index i is implicitly private to the OpenMP parallel for loop."
+  ]
+}

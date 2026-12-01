@@ -1,0 +1,24 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+Hello World from thread 3
+Hello World from thread 2
+Hello World from thread 1
+Hello World from thread 0
+omp_num_threads: 4
+1 is executing this task
+pass
+
+Hello World from thread 0
+Hello World from thread 2
+Hello World from thread 1
+Hello World from thread 3
+omp_num_threads: 4
+0 is executing this task
+pass
+
+--- STDERR ---
+

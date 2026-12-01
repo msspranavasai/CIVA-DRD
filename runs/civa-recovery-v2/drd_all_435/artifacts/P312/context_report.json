@@ -1,0 +1,114 @@
+{
+  "program_id": "P312",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h",
+    "math.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "line_to_phase_map": {
+    "172": 0,
+    "173": 0,
+    "175": 1,
+    "176": 1,
+    "177": 1,
+    "179": 2,
+    "180": 2,
+    "181": 2,
+    "183": 3,
+    "184": 3,
+    "185": 3,
+    "186": 3
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 171,
+      "end_line": 186,
+      "phase_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "function_name": "test_scope",
+      "clauses": [
+        "shared(s)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_for",
+    "omp_single",
+    "omp_scope"
+  ],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "errors"
+  ],
+  "private_variables": [
+    "loc_s",
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "a",
+      "expression": "a[i]",
+      "access_type": "read",
+      "line_number": 176,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "s",
+      "expression": "s",
+      "access_type": "write",
+      "line_number": 180,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "s",
+      "expression": "s",
+      "access_type": "read",
+      "line_number": 184,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "s",
+      "expression": "s",
+      "access_type": "write",
+      "line_number": 184,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2, 3]",
+    "Note: #pragma omp scope on line 182 has no reduction(+, s) clause, so s += loc_s on line 184 is executed concurrently by all threads in the team."
+  ]
+}

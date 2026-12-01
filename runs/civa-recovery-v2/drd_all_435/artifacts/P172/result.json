@@ -1,0 +1,389 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P172",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P172.cpp",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P172/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P172/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P172/attempt_3_instrumented.c",
+  "first_attempt_verdict": "VALIDATION_ERROR",
+  "final_verdict": "VALIDATION_ERROR",
+  "total_attempts": 3,
+  "repair_attempts_used": 2,
+  "compile_succeeded": false,
+  "validation_passed": false,
+  "runtime_succeeded": false,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "Proxy"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "VALIDATION_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "VALIDATION_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P172",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "4fe92b51b5bc5811",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P172/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "semantic_preservation",
+            "line_number": null,
+            "message": "Original program statements were deleted or mutated during instrumentation: ['std::cout << \" Iteration count = \" << locDom.cycle() << \"\\\\n\";', 'std::cout << \" Final Origin Energy = \";', 'std::cout << std::scientific << std::setprecision(6);', 'std::cout << std::setw(12) << locDom.e(ElemId) << \"\\\\n\";', 'Real_t MaxAbsDiff = Real_t(0.0);']"
+          },
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "Shared variables ['i'] accessed in parallel regions are not instrumented by any `drace_*` call."
+          }
+        ],
+        "summary": "Found 2 validation error(s): Original program statements were deleted or mutated during instrumentation: ['std::cout << \" Iteration count = \" << locDom.cycle() << \"\\\\n\";', 'std::cout << \" Final Origin Energy = \";', 'std::cout << std::scientific << std::setprecision(6);', 'std::cout << std::setw(12) << locDom.e(ElemId) << \"\\\\n\";', 'Real_t MaxAbsDiff = Real_t(0.0);']; Shared variables ['i'] accessed in parallel regions are not instrumented by any `drace_*` call.",
+        "suggested_fixes": [
+          "Original program statements were deleted or mutated during instrumentation: ['std::cout << \" Iteration count = \" << locDom.cycle() << \"\\\\n\";', 'std::cout << \" Final Origin Energy = \";', 'std::cout << std::scientific << std::setprecision(6);', 'std::cout << std::setw(12) << locDom.e(ElemId) << \"\\\\n\";', 'Real_t MaxAbsDiff = Real_t(0.0);']",
+          "Shared variables ['i'] accessed in parallel regions are not instrumented by any `drace_*` call."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 3,
+              "memory_event_calls": 3
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": false,
+            "errors": [
+              "Original program statements were deleted or mutated during instrumentation: ['std::cout << \" Iteration count = \" << locDom.cycle() << \"\\\\n\";', 'std::cout << \" Final Origin Energy = \";', 'std::cout << std::scientific << std::setprecision(6);', 'std::cout << std::setw(12) << locDom.e(ElemId) << \"\\\\n\";', 'Real_t MaxAbsDiff = Real_t(0.0);']"
+            ],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 30,
+                "for": 14
+              },
+              "instrumented_pragmas": {
+                "parallel": 30,
+                "for": 14
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "Shared variables ['i'] accessed in parallel regions are not instrumented by any `drace_*` call."
+            ],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 160,
+              "inserted_memory_calls_count": 3
+            }
+          }
+        },
+        "all_errors": [
+          "Original program statements were deleted or mutated during instrumentation: ['std::cout << \" Iteration count = \" << locDom.cycle() << \"\\\\n\";', 'std::cout << \" Final Origin Energy = \";', 'std::cout << std::scientific << std::setprecision(6);', 'std::cout << std::setw(12) << locDom.e(ElemId) << \"\\\\n\";', 'Real_t MaxAbsDiff = Real_t(0.0);']",
+          "Shared variables ['i'] accessed in parallel regions are not instrumented by any `drace_*` call."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.234
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P172",
+      "attempt_number": 2,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "6bffad7280661ccb",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P172/attempt_2_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "semantic_preservation",
+            "line_number": null,
+            "message": "Original program statements were deleted or mutated during instrumentation: ['std::cout << \"Run completed:\\\\n\";', 'std::cout << \" Problem size = \" << nx << \"\\\\n\";', 'std::cout << \" MPI tasks = \" << numRanks << \"\\\\n\";', 'std::cout << \" Iteration count = \" << locDom.cycle() << \"\\\\n\";', 'std::cout << \" Final Origin Energy = \";']"
+          },
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "These shared accesses have no `drace_*` call for that location and line: i (line 1000), i (line 1028), i (line 1032), i (line 1040), i (line 1097), i (line 1098), i (line 1099), i (line 1115), i (line 1116), i (line 1117), i (line 1128), i (line 1134), i (line 1140), i (line 1150), i (line 1154), i (line 1155), i (line 1159), i (line 1160), i (line 1164), i (line 1171), i (line 1172), i (line 1173), i (line 1425), i (line 1482), i (line 1496), i (line 1503), i (line 1507), i (line 1514), i (line 1518), i (line 1525), i (line 1537), i (line 1779), i (line 1780), i (line 1784), i (line 1785), i (line 1787), i (line 1790), i (line 1793), i (line 1809), i (line 1811), i (line 1818), i (line 1820), i (line 1823), i (line 1829), i (line 1833), i (line 1837), i (line 1839), i (line 1842), i (line 1850), i (line 1863), i (line 1868), i (line 1870), i (line 1873), i (line 1880), i (line 1890), i (line 1892), i (line 1906), i (line 1949), i (line 1950), i (line 1951), i (line 1952), i (line 1953), i (line 1954), i (line 1955), i (line 1959), i (line 1961), i (line 1962), i (line 1963), i (line 1968), i (line 1970), i (line 1977), i (line 1979), i (line 1980), i (line 1981), i (line 1987), i (line 1997), i (line 1998), i (line 1999), i (line 2000), i (line 2029), i (line 2035), i (line 2043), i (line 2049), i (line 2092), i (line 2096), i (line 483), i (line 693). Instrument every listed access, including accesses inside locked regions."
+          }
+        ],
+        "summary": "Found 2 validation error(s): Original program statements were deleted or mutated during instrumentation: ['std::cout << \"Run completed:\\\\n\";', 'std::cout << \" Problem size = \" << nx << \"\\\\n\";', 'std::cout << \" MPI tasks = \" << numRanks << \"\\\\n\";', 'std::cout << \" Iteration count = \" << locDom.cycle() << \"\\\\n\";', 'std::cout << \" Final Origin Energy = \";']; These shared accesses have no `drace_*` call for that location and line: i (line 1000), i (line 1028), i (line 1032), i (line 1040), i (line 1097), i (line 1098), i (line 1099), i (line 1115), i (line 1116), i (line 1117), i (line 1128), i (line 1134), i (line 1140), i (line 1150), i (line 1154), i (line 1155), i (line 1159), i (line 1160), i (line 1164), i (line 1171), i (line 1172), i (line 1173), i (line 1425), i (line 1482), i (line 1496), i (line 1503), i (line 1507), i (line 1514), i (line 1518), i (line 1525), i (line 1537), i (line 1779), i (line 1780), i (line 1784), i (line 1785), i (line 1787), i (line 1790), i (line 1793), i (line 1809), i (line 1811), i (line 1818), i (line 1820), i (line 1823), i (line 1829), i (line 1833), i (line 1837), i (line 1839), i (line 1842), i (line 1850), i (line 1863), i (line 1868), i (line 1870), i (line 1873), i (line 1880), i (line 1890), i (line 1892), i (line 1906), i (line 1949), i (line 1950), i (line 1951), i (line 1952), i (line 1953), i (line 1954), i (line 1955), i (line 1959), i (line 1961), i (line 1962), i (line 1963), i (line 1968), i (line 1970), i (line 1977), i (line 1979), i (line 1980), i (line 1981), i (line 1987), i (line 1997), i (line 1998), i (line 1999), i (line 2000), i (line 2029), i (line 2035), i (line 2043), i (line 2049), i (line 2092), i (line 2096), i (line 483), i (line 693). Instrument every listed access, including accesses inside locked regions.",
+        "suggested_fixes": [
+          "Original program statements were deleted or mutated during instrumentation: ['std::cout << \"Run completed:\\\\n\";', 'std::cout << \" Problem size = \" << nx << \"\\\\n\";', 'std::cout << \" MPI tasks = \" << numRanks << \"\\\\n\";', 'std::cout << \" Iteration count = \" << locDom.cycle() << \"\\\\n\";', 'std::cout << \" Final Origin Energy = \";']",
+          "These shared accesses have no `drace_*` call for that location and line: i (line 1000), i (line 1028), i (line 1032), i (line 1040), i (line 1097), i (line 1098), i (line 1099), i (line 1115), i (line 1116), i (line 1117), i (line 1128), i (line 1134), i (line 1140), i (line 1150), i (line 1154), i (line 1155), i (line 1159), i (line 1160), i (line 1164), i (line 1171), i (line 1172), i (line 1173), i (line 1425), i (line 1482), i (line 1496), i (line 1503), i (line 1507), i (line 1514), i (line 1518), i (line 1525), i (line 1537), i (line 1779), i (line 1780), i (line 1784), i (line 1785), i (line 1787), i (line 1790), i (line 1793), i (line 1809), i (line 1811), i (line 1818), i (line 1820), i (line 1823), i (line 1829), i (line 1833), i (line 1837), i (line 1839), i (line 1842), i (line 1850), i (line 1863), i (line 1868), i (line 1870), i (line 1873), i (line 1880), i (line 1890), i (line 1892), i (line 1906), i (line 1949), i (line 1950), i (line 1951), i (line 1952), i (line 1953), i (line 1954), i (line 1955), i (line 1959), i (line 1961), i (line 1962), i (line 1963), i (line 1968), i (line 1970), i (line 1977), i (line 1979), i (line 1980), i (line 1981), i (line 1987), i (line 1997), i (line 1998), i (line 1999), i (line 2000), i (line 2029), i (line 2035), i (line 2043), i (line 2049), i (line 2092), i (line 2096), i (line 483), i (line 693). Instrument every listed access, including accesses inside locked regions."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 5,
+              "memory_event_calls": 5
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": false,
+            "errors": [
+              "Original program statements were deleted or mutated during instrumentation: ['std::cout << \"Run completed:\\\\n\";', 'std::cout << \" Problem size = \" << nx << \"\\\\n\";', 'std::cout << \" MPI tasks = \" << numRanks << \"\\\\n\";', 'std::cout << \" Iteration count = \" << locDom.cycle() << \"\\\\n\";', 'std::cout << \" Final Origin Energy = \";']"
+            ],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 30,
+                "for": 14
+              },
+              "instrumented_pragmas": {
+                "parallel": 30,
+                "for": 14
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "These shared accesses have no `drace_*` call for that location and line: i (line 1000), i (line 1028), i (line 1032), i (line 1040), i (line 1097), i (line 1098), i (line 1099), i (line 1115), i (line 1116), i (line 1117), i (line 1128), i (line 1134), i (line 1140), i (line 1150), i (line 1154), i (line 1155), i (line 1159), i (line 1160), i (line 1164), i (line 1171), i (line 1172), i (line 1173), i (line 1425), i (line 1482), i (line 1496), i (line 1503), i (line 1507), i (line 1514), i (line 1518), i (line 1525), i (line 1537), i (line 1779), i (line 1780), i (line 1784), i (line 1785), i (line 1787), i (line 1790), i (line 1793), i (line 1809), i (line 1811), i (line 1818), i (line 1820), i (line 1823), i (line 1829), i (line 1833), i (line 1837), i (line 1839), i (line 1842), i (line 1850), i (line 1863), i (line 1868), i (line 1870), i (line 1873), i (line 1880), i (line 1890), i (line 1892), i (line 1906), i (line 1949), i (line 1950), i (line 1951), i (line 1952), i (line 1953), i (line 1954), i (line 1955), i (line 1959), i (line 1961), i (line 1962), i (line 1963), i (line 1968), i (line 1970), i (line 1977), i (line 1979), i (line 1980), i (line 1981), i (line 1987), i (line 1997), i (line 1998), i (line 1999), i (line 2000), i (line 2029), i (line 2035), i (line 2043), i (line 2049), i (line 2092), i (line 2096), i (line 483), i (line 693). Instrument every listed access, including accesses inside locked regions."
+            ],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 160,
+              "inserted_memory_calls_count": 5
+            }
+          }
+        },
+        "all_errors": [
+          "Original program statements were deleted or mutated during instrumentation: ['std::cout << \"Run completed:\\\\n\";', 'std::cout << \" Problem size = \" << nx << \"\\\\n\";', 'std::cout << \" MPI tasks = \" << numRanks << \"\\\\n\";', 'std::cout << \" Iteration count = \" << locDom.cycle() << \"\\\\n\";', 'std::cout << \" Final Origin Energy = \";']",
+          "These shared accesses have no `drace_*` call for that location and line: i (line 1000), i (line 1028), i (line 1032), i (line 1040), i (line 1097), i (line 1098), i (line 1099), i (line 1115), i (line 1116), i (line 1117), i (line 1128), i (line 1134), i (line 1140), i (line 1150), i (line 1154), i (line 1155), i (line 1159), i (line 1160), i (line 1164), i (line 1171), i (line 1172), i (line 1173), i (line 1425), i (line 1482), i (line 1496), i (line 1503), i (line 1507), i (line 1514), i (line 1518), i (line 1525), i (line 1537), i (line 1779), i (line 1780), i (line 1784), i (line 1785), i (line 1787), i (line 1790), i (line 1793), i (line 1809), i (line 1811), i (line 1818), i (line 1820), i (line 1823), i (line 1829), i (line 1833), i (line 1837), i (line 1839), i (line 1842), i (line 1850), i (line 1863), i (line 1868), i (line 1870), i (line 1873), i (line 1880), i (line 1890), i (line 1892), i (line 1906), i (line 1949), i (line 1950), i (line 1951), i (line 1952), i (line 1953), i (line 1954), i (line 1955), i (line 1959), i (line 1961), i (line 1962), i (line 1963), i (line 1968), i (line 1970), i (line 1977), i (line 1979), i (line 1980), i (line 1981), i (line 1987), i (line 1997), i (line 1998), i (line 1999), i (line 2000), i (line 2029), i (line 2035), i (line 2043), i (line 2049), i (line 2092), i (line 2096), i (line 483), i (line 693). Instrument every listed access, including accesses inside locked regions."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.2365
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P172",
+      "attempt_number": 3,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "c1e77e08948c7170",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P172/attempt_3_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "semantic_preservation",
+            "line_number": null,
+            "message": "Original program statements were deleted or mutated during instrumentation: ['elemBC(i) = Int_t(0);', 'for (Index_t i = 0; i < 6; ++i) {', 'ghostIdx[i] = INT_MIN;', 'Int_t pidx = numElem();', 'if (m_planeMin != 0) {']"
+          }
+        ],
+        "summary": "Found 1 validation error(s): Original program statements were deleted or mutated during instrumentation: ['elemBC(i) = Int_t(0);', 'for (Index_t i = 0; i < 6; ++i) {', 'ghostIdx[i] = INT_MIN;', 'Int_t pidx = numElem();', 'if (m_planeMin != 0) {']",
+        "suggested_fixes": [
+          "Original program statements were deleted or mutated during instrumentation: ['elemBC(i) = Int_t(0);', 'for (Index_t i = 0; i < 6; ++i) {', 'ghostIdx[i] = INT_MIN;', 'Int_t pidx = numElem();', 'if (m_planeMin != 0) {']"
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 132,
+              "memory_event_calls": 132
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": false,
+            "errors": [
+              "Original program statements were deleted or mutated during instrumentation: ['elemBC(i) = Int_t(0);', 'for (Index_t i = 0; i < 6; ++i) {', 'ghostIdx[i] = INT_MIN;', 'Int_t pidx = numElem();', 'if (m_planeMin != 0) {']"
+            ],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 30,
+                "for": 14
+              },
+              "instrumented_pragmas": {
+                "parallel": 30,
+                "for": 14
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 160,
+              "inserted_memory_calls_count": 132
+            }
+          }
+        },
+        "all_errors": [
+          "Original program statements were deleted or mutated during instrumentation: ['elemBC(i) = Int_t(0);', 'for (Index_t i = 0; i < 6; ++i) {', 'ghostIdx[i] = INT_MIN;', 'Int_t pidx = numElem();', 'if (m_planeMin != 0) {']"
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.2477
+    }
+  ],
+  "total_duration_sec": 1505.4388,
+  "timestamp_utc": "2026-11-30T19:51:20.073733+00:00",
+  "tags": [
+    "openmp",
+    "race",
+    "Proxy",
+    "cpp",
+    "phase_a:EXECUTION_TIMEOUT"
+  ],
+  "agent_error": null
+}

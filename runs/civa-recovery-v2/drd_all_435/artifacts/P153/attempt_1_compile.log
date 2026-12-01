@@ -1,0 +1,15 @@
+COMMAND: /opt/homebrew/opt/llvm/bin/clang -g -O0 -fopenmp -Wno-return-type -Wno-int-conversion -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-implicit-int -Wno-deprecated-declarations -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P153_a1_n9j8gqca/P153.c /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so -L/opt/homebrew/opt/llvm/lib -Wl,-rpath,/opt/homebrew/opt/llvm/lib -Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build -lpthread -lm -o /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P153_a1_n9j8gqca/P153.out
+RETURN_CODE: 0
+SUCCEEDED: True
+DURATION_SEC: 0.2513
+--- STDOUT ---
+
+--- STDERR ---
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P153_a1_n9j8gqca/P153.c:16:9: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+   16 |   tid = (int)arg; //phase id:1
+      |         ^~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P153_a1_n9j8gqca/P153.c:46:52: warning: cast to 'void *' from smaller integer type 'int' [-Wint-to-void-pointer-cast]
+   46 |     pthread_create(&tids[i], NULL, thread_routine, (void *)(i)); //phase id:1
+      |                                                    ^~~~~~~~~~~
+2 warnings generated.
+

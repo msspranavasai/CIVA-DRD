@@ -1,0 +1,17 @@
+{
+  "experiment_id": "drd_all_435_inconclusive_v1",
+  "status": "complete",
+  "total_selected": 31,
+  "completed_selected": 31,
+  "recorded_programs": 31,
+  "current_program_id": null,
+  "workers": 4,
+  "active_program_ids": [],
+  "verdict_counts": {
+    "COMPILE_ERROR": 2,
+    "NO_RACE": 18,
+    "RACE": 6,
+    "TIMEOUT": 2,
+    "VALIDATION_ERROR": 3
+  }
+}

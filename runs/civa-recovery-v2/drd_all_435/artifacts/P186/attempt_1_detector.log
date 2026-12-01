@@ -1,0 +1,18 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+do
+i=4
+i=5
+done
+
+do
+i=4
+i=5
+done
+
+--- STDERR ---
+

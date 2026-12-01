@@ -1,0 +1,91 @@
+{
+  "program_id": "P431",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 1,
+    "18": 1,
+    "19": 2,
+    "20": 2,
+    "21": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 4,
+      "end_line": 7,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "t2_fun",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 8,
+      "end_line": 13,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t1_fun",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "myglobal"
+  ],
+  "private_variables": [
+    "arg"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "myglobal",
+      "expression": "myglobal",
+      "access_type": "write",
+      "line_number": 16,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "myglobal",
+      "expression": "myglobal",
+      "access_type": "write",
+      "line_number": 19,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]"
+  ]
+}

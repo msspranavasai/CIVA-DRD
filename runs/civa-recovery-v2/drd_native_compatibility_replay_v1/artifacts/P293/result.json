@@ -1,0 +1,285 @@
+{
+  "experiment_id": "drd_native_compatibility_replay_v1",
+  "program_id": "P293",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P293.c",
+  "concurrency_model": "pthreads",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": false,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_native_compatibility_replay_v1/artifacts/P293/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_native_compatibility_replay_v1/artifacts/P293/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_native_compatibility_replay_v1/artifacts/P293/attempt_1_instrumented.c",
+  "first_attempt_verdict": "RACE",
+  "final_verdict": "RACE",
+  "total_attempts": 1,
+  "repair_attempts_used": 0,
+  "compile_succeeded": true,
+  "validation_passed": true,
+  "runtime_succeeded": true,
+  "races_detected": [
+    {
+      "phase_id": 1,
+      "line1": 18,
+      "line2": 28,
+      "raw_message": "datarace detected at parallel region: 1 (line 18 and line 28)",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P293.c",
+      "original_line1": 27,
+      "original_line2": 40,
+      "original_lines1": [
+        27
+      ],
+      "original_lines2": [
+        40
+      ],
+      "source_snippet1": "27:   g = 1;",
+      "source_snippet2": "40:   g = 2;",
+      "location_status": "mapped_original"
+    }
+  ],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "Goblint"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [
+      1
+    ],
+    "phase_matches": null,
+    "classification": "TP",
+    "discrepancy_feedback": null
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [
+      1
+    ],
+    "phase_matches": null,
+    "classification": "TP",
+    "discrepancy_feedback": null
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_native_compatibility_replay_v1",
+      "program_id": "P293",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "9aa03db13e01ed41",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_native_compatibility_replay_v1/artifacts/P293/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "Full deterministic validation of saved instrumentation.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": true,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 4,
+              "memory_event_calls": 2
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0,
+                1
+              ],
+              "instrumented_comment_phases": [
+                0,
+                1
+              ],
+              "call_phase_arguments": [
+                0,
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {},
+              "instrumented_pragmas": {},
+              "original_sync_calls": {
+                "pthread_create": 1,
+                "pthread_mutex_lock": 1,
+                "pthread_mutex_unlock": 1,
+                "pthread_join": 1
+              },
+              "instrumented_sync_calls": {
+                "pthread_create": 1,
+                "pthread_mutex_lock": 1,
+                "pthread_mutex_unlock": 1,
+                "pthread_join": 1
+              }
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 2,
+              "inserted_memory_calls_count": 2
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                80
+              ],
+              "verdict": "RACE"
+            }
+          }
+        },
+        "all_errors": [],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-fopenmp-version=60",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_native_compatibility_replay_v1/checkpoints/P293",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P293_a1_9h2tqcz0/P293.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P293_a1_9h2tqcz0/P293.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P293_a1_9h2tqcz0/P293.out",
+        "duration_sec": 0.2002,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": 80,
+            "stdout": "datarace detected at parallel region: 1 (line 18 and line 28)\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.1427,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": false,
+        "total_duration_sec": 0.1432
+      },
+      "detector_result": {
+        "verdict": "RACE",
+        "races_detected": [
+          {
+            "phase_id": 1,
+            "line1": 18,
+            "line2": 28,
+            "raw_message": "datarace detected at parallel region: 1 (line 18 and line 28)",
+            "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P293.c",
+            "original_line1": 27,
+            "original_line2": 40,
+            "original_lines1": [
+              27
+            ],
+            "original_lines2": [
+              40
+            ],
+            "source_snippet1": "27:   g = 1;",
+            "source_snippet2": "40:   g = 2;",
+            "location_status": "mapped_original"
+          }
+        ],
+        "raw_stdout": "datarace detected at parallel region: 1 (line 18 and line 28)\n",
+        "raw_stderr": "",
+        "exit_codes": [
+          80
+        ],
+        "error_reason": null
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "RACE",
+        "verdict_matches": true,
+        "expected_phase": null,
+        "detected_phases": [
+          1
+        ],
+        "phase_matches": null,
+        "classification": "TP",
+        "discrepancy_feedback": null
+      },
+      "verdict": "RACE",
+      "duration_sec": 0.3458
+    }
+  ],
+  "total_duration_sec": 0.3487,
+  "timestamp_utc": "2026-11-30T20:53:58.646775+00:00",
+  "tags": [
+    "recovery:replay",
+    "previous:RUNTIME_ERROR"
+  ],
+  "agent_error": null
+}

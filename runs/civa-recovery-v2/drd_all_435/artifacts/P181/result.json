@@ -1,0 +1,303 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P181",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P181.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P181/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P181/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P181/attempt_1_instrumented.c",
+  "first_attempt_verdict": "RACE",
+  "final_verdict": "RACE",
+  "total_attempts": 1,
+  "repair_attempts_used": 0,
+  "compile_succeeded": true,
+  "validation_passed": true,
+  "runtime_succeeded": true,
+  "races_detected": [
+    {
+      "phase_id": 3,
+      "line1": 183,
+      "line2": 183,
+      "raw_message": "datarace detected at parallel region: 3 (line 183 and line 183)",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P181.c",
+      "original_line1": 214,
+      "original_line2": 214,
+      "original_lines1": [
+        214
+      ],
+      "original_lines2": [
+        214
+      ],
+      "source_snippet1": "214:       q[i] += qq[i];",
+      "source_snippet2": "214:       q[i] += qq[i];",
+      "location_status": "mapped_original"
+    }
+  ],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "NAS"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [
+      3
+    ],
+    "phase_matches": null,
+    "classification": "TP",
+    "discrepancy_feedback": null
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [
+      3
+    ],
+    "phase_matches": null,
+    "classification": "TP",
+    "discrepancy_feedback": null
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P181",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "a24776ceadffe3b0",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P181/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [
+          {
+            "severity": "warning",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "Secondary shared variable candidates ['np'] were not instrumented."
+          }
+        ],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": true,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 5,
+              "memory_event_calls": 5
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "instrumented_comment_phases": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "call_phase_arguments": [
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "threadprivate": 2,
+                "parallel": 5,
+                "for": 1,
+                "master": 2
+              },
+              "instrumented_pragmas": {
+                "threadprivate": 2,
+                "parallel": 5,
+                "for": 1,
+                "master": 2
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [
+              "Secondary shared variable candidates ['np'] were not instrumented."
+            ],
+            "metadata": {
+              "candidate_access_count": 4,
+              "inserted_memory_calls_count": 5
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                80
+              ],
+              "verdict": "RACE"
+            }
+          }
+        },
+        "all_errors": [],
+        "all_warnings": [
+          "Secondary shared variable candidates ['np'] were not instrumented."
+        ]
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P181_a1_vx_5opaq/P181.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P181_a1_vx_5opaq/P181.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P181_a1_vx_5opaq/P181.out",
+        "duration_sec": 0.2227,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": 80,
+            "stdout": "\n\n NAS Parallel Benchmarks (NPB3.3-OMP-C) - EP Benchmark\n\n Number of random numbers generated:        33554432\n\n Number of available threads:                      4\ndatarace detected at parallel region: 3 (line 183 and line 183)\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.789,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": false,
+        "total_duration_sec": 0.7896
+      },
+      "detector_result": {
+        "verdict": "RACE",
+        "races_detected": [
+          {
+            "phase_id": 3,
+            "line1": 183,
+            "line2": 183,
+            "raw_message": "datarace detected at parallel region: 3 (line 183 and line 183)",
+            "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P181.c",
+            "original_line1": 214,
+            "original_line2": 214,
+            "original_lines1": [
+              214
+            ],
+            "original_lines2": [
+              214
+            ],
+            "source_snippet1": "214:       q[i] += qq[i];",
+            "source_snippet2": "214:       q[i] += qq[i];",
+            "location_status": "mapped_original"
+          }
+        ],
+        "raw_stdout": "\n\n NAS Parallel Benchmarks (NPB3.3-OMP-C) - EP Benchmark\n\n Number of random numbers generated:        33554432\n\n Number of available threads:                      4\ndatarace detected at parallel region: 3 (line 183 and line 183)\n",
+        "raw_stderr": "",
+        "exit_codes": [
+          80
+        ],
+        "error_reason": null
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "RACE",
+        "verdict_matches": true,
+        "expected_phase": null,
+        "detected_phases": [
+          3
+        ],
+        "phase_matches": null,
+        "classification": "TP",
+        "discrepancy_feedback": null
+      },
+      "verdict": "RACE",
+      "duration_sec": 1.0309
+    }
+  ],
+  "total_duration_sec": 90.2402,
+  "timestamp_utc": "2026-11-30T19:31:41.602010+00:00",
+  "tags": [
+    "openmp",
+    "race",
+    "NAS",
+    "c"
+  ],
+  "agent_error": null
+}

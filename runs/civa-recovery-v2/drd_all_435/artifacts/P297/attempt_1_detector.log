@@ -1,0 +1,12 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+Do the work? Now we do the work..
+Work is completed...
+Do the work? Now we do the work..
+Work is completed...
+--- STDERR ---
+

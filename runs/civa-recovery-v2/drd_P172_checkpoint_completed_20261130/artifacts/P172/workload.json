@@ -1,0 +1,11 @@
+{
+  "profile": "standard",
+  "program_args": [
+    "-s",
+    "5",
+    "-i",
+    "2"
+  ],
+  "explicit_args": true,
+  "comparison_requirement": "Use identical inputs and thread counts for Archer."
+}

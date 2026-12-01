@@ -1,0 +1,52 @@
+{
+  "program_id": "P24",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "2": 0,
+    "4": 0,
+    "5": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 8,
+      "end_line": 11,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "ordered_example",
+      "clauses": [
+        "for",
+        "ordered",
+        "schedule(dynamic)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_ordered"
+  ],
+  "shared_variables": [
+    "i"
+  ],
+  "private_variables": [
+    "i",
+    "k"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Loop induction variable i is implicitly private to each thread in the omp parallel for loop, and k is passed by value to work(int k); no shared memory candidate accesses exist."
+  ]
+}

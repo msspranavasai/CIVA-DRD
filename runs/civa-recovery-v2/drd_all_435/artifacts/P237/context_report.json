@@ -1,0 +1,107 @@
+{
+  "program_id": "P237",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "171": 0,
+    "172": 0,
+    "174": 0,
+    "176": 0,
+    "177": 0,
+    "179": 0,
+    "181": 0,
+    "182": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 170,
+      "end_line": 182,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_wrapper",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 173,
+      "end_line": 174,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_wrapper",
+      "clauses": [
+        "depend",
+        "shared"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 175,
+      "end_line": 176,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_wrapper",
+      "clauses": [
+        "depend",
+        "shared"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_taskwait",
+    "omp_atomic"
+  ],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "errors"
+  ],
+  "private_variables": [
+    "i",
+    "err",
+    "_test_conditionEval"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "errors",
+      "expression": "errors",
+      "access_type": "atomic_read",
+      "line_number": 181,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_wrapper"
+    },
+    {
+      "variable": "errors",
+      "expression": "errors",
+      "access_type": "atomic_write",
+      "line_number": 181,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_wrapper"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Variables `x` and `y` are declared inside the `#pragma omp parallel for` iteration scope, but are explicitly shared with child tasks via `shared(x)` and `shared(y)` clauses.",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "Explicit phase IDs present on source lines: [0]"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "program_id": "P211",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "errno.h",
+    "time.h",
+    "windows.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "28": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "32": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0,
+    "37": 0,
+    "38": 0,
+    "39": 0,
+    "40": 0,
+    "41": 0,
+    "42": 0,
+    "43": 0,
+    "45": 0,
+    "46": 0,
+    "53": 0,
+    "54": 0,
+    "55": 0,
+    "57": 0,
+    "59": 0,
+    "60": 0,
+    "61": 0,
+    "62": 0,
+    "63": 0,
+    "65": 0,
+    "67": 0,
+    "68": 0,
+    "69": 0,
+    "71": 0,
+    "72": 0,
+    "73": 0,
+    "75": 0,
+    "77": 0,
+    "78": 0,
+    "80": 0,
+    "81": 0,
+    "84": 0,
+    "85": 0,
+    "86": 0,
+    "87": 0,
+    "88": 0,
+    "89": 0,
+    "90": 0,
+    "91": 1,
+    "92": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 52,
+      "end_line": 92,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "shared(a)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 58,
+      "end_line": 62,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 66,
+      "end_line": 72,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "depend(inout : b)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 76,
+      "end_line": 81,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "shared(a)",
+        "depend(inout : a)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_single",
+    "omp_task",
+    "omp_taskwait"
+  ],
+  "shared_variables": [
+    "a",
+    "b"
+  ],
+  "private_variables": [
+    "sleeptime",
+    "flag",
+    "flag_value",
+    "timelimit",
+    "secs",
+    "argc",
+    "argv",
+    "num_threads",
+    "a_value"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "b",
+      "expression": "b++",
+      "access_type": "atomic_read",
+      "line_number": 71,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "b",
+      "expression": "b++",
+      "access_type": "atomic_write",
+      "line_number": 71,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "a",
+      "expression": "a++",
+      "access_type": "atomic_read",
+      "line_number": 80,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "a",
+      "expression": "a++",
+      "access_type": "atomic_write",
+      "line_number": 80,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "a",
+      "expression": "a_value = a",
+      "access_type": "atomic_read",
+      "line_number": 84,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Filtered out local stack variables (`flag_value`, `secs`, `timelimit`) inside `wait_on_flag` and address-of expressions (`&task_grabbed`, etc.) that do not read or write the flag memory directly."
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "program_id": "P178",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "121": 0,
+    "122": 0,
+    "123": 0,
+    "124": 0,
+    "125": 0,
+    "126": 0,
+    "127": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 120,
+      "end_line": 127,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_omp_for_schedule_dynamic",
+      "clauses": [
+        "private(tid)",
+        "shared(tids)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic"
+  ],
+  "shared_variables": [
+    "tids",
+    "i",
+    "tidsArray"
+  ],
+  "private_variables": [
+    "tid"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "i",
+      "expression": "i = 0",
+      "access_type": "write",
+      "line_number": 124,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_schedule_dynamic"
+    },
+    {
+      "variable": "i",
+      "expression": "i < CFDMAX_SIZE",
+      "access_type": "read",
+      "line_number": 124,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_schedule_dynamic"
+    },
+    {
+      "variable": "i",
+      "expression": "i++",
+      "access_type": "write",
+      "line_number": 124,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_schedule_dynamic"
+    },
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "read",
+      "line_number": 125,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_schedule_dynamic"
+    },
+    {
+      "variable": "tids",
+      "expression": "tids[i]",
+      "access_type": "write",
+      "line_number": 125,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_schedule_dynamic"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "In test_omp_for_schedule_dynamic(), loop induction variable i is shared because the for loop inside #pragma omp parallel lacks a #pragma omp for directive or private(i) clause, leading to unsynchronized shared accesses to both i and tids[i]."
+  ]
+}

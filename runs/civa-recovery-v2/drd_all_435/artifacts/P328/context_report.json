@@ -1,0 +1,121 @@
+{
+  "program_id": "P328",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "22": 1,
+    "23": 1,
+    "24": 1,
+    "25": 0,
+    "26": 0,
+    "27": 0,
+    "28": 0,
+    "29": 1,
+    "30": 1,
+    "31": 1,
+    "32": 2,
+    "33": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 21,
+      "end_line": 24,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t_fun",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_init",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "A",
+    "s->datum"
+  ],
+  "private_variables": [
+    "p",
+    "x",
+    "s",
+    "arg",
+    "t1"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "s->datum",
+      "expression": "s->datum++",
+      "access_type": "read",
+      "line_number": 18,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "s->datum",
+      "expression": "s->datum++",
+      "access_type": "write",
+      "line_number": 18,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "A",
+      "expression": "update(&A->list)",
+      "access_type": "read",
+      "line_number": 22,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "A",
+      "expression": "update(&A->list)",
+      "access_type": "read",
+      "line_number": 30,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]"
+  ]
+}

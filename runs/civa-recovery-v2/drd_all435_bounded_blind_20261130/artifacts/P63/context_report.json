@@ -1,0 +1,812 @@
+{
+  "program_id": "P63",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "omp.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "120": 0,
+    "121": 0,
+    "122": 0,
+    "123": 0,
+    "125": 0,
+    "126": 0,
+    "128": 0,
+    "130": 0,
+    "131": 0,
+    "132": 0,
+    "133": 1,
+    "135": 1,
+    "136": 1,
+    "137": 1,
+    "138": 1,
+    "139": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 15,
+      "end_line": 19,
+      "phase_ids": [],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 23,
+      "end_line": 27,
+      "phase_ids": [],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 31,
+      "end_line": 35,
+      "phase_ids": [],
+      "function_name": "go_parallel_spread",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 39,
+      "end_line": 43,
+      "phase_ids": [],
+      "function_name": "go_parallel_close",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 47,
+      "end_line": 51,
+      "phase_ids": [],
+      "function_name": "go_parallel_master",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 119,
+      "end_line": 139,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_single_private",
+      "clauses": [
+        "private"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_single",
+    "omp_flush",
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "nr_threads_in_single",
+    "result",
+    "nr_iterations"
+  ],
+  "private_variables": [
+    "i",
+    "myit",
+    "myresult"
+  ],
+  "line_private_variables": {
+    "1": [
+      "myit",
+      "myresult"
+    ],
+    "2": [
+      "myit",
+      "myresult"
+    ],
+    "3": [
+      "myit",
+      "myresult"
+    ],
+    "4": [
+      "myit",
+      "myresult"
+    ],
+    "5": [
+      "myit",
+      "myresult"
+    ],
+    "6": [
+      "myit",
+      "myresult"
+    ],
+    "7": [
+      "myit",
+      "myresult"
+    ],
+    "8": [
+      "myit",
+      "myresult"
+    ],
+    "9": [
+      "myit",
+      "myresult"
+    ],
+    "10": [
+      "myit",
+      "myresult"
+    ],
+    "11": [
+      "myit",
+      "myresult"
+    ],
+    "12": [
+      "myit",
+      "myresult"
+    ],
+    "13": [
+      "myit",
+      "myresult"
+    ],
+    "14": [
+      "myit",
+      "myresult"
+    ],
+    "15": [
+      "myit",
+      "myresult"
+    ],
+    "16": [
+      "myit",
+      "myresult"
+    ],
+    "17": [
+      "myit",
+      "myresult"
+    ],
+    "18": [
+      "myit",
+      "myresult"
+    ],
+    "19": [
+      "myit",
+      "myresult"
+    ],
+    "20": [
+      "myit",
+      "myresult"
+    ],
+    "21": [
+      "myit",
+      "myresult"
+    ],
+    "22": [
+      "myit",
+      "myresult"
+    ],
+    "23": [
+      "myit",
+      "myresult"
+    ],
+    "24": [
+      "myit",
+      "myresult"
+    ],
+    "25": [
+      "myit",
+      "myresult"
+    ],
+    "26": [
+      "myit",
+      "myresult"
+    ],
+    "27": [
+      "myit",
+      "myresult"
+    ],
+    "28": [
+      "myit",
+      "myresult"
+    ],
+    "29": [
+      "myit",
+      "myresult"
+    ],
+    "30": [
+      "myit",
+      "myresult"
+    ],
+    "31": [
+      "myit",
+      "myresult"
+    ],
+    "32": [
+      "myit",
+      "myresult"
+    ],
+    "33": [
+      "myit",
+      "myresult"
+    ],
+    "34": [
+      "myit",
+      "myresult"
+    ],
+    "35": [
+      "myit",
+      "myresult"
+    ],
+    "36": [
+      "myit",
+      "myresult"
+    ],
+    "37": [
+      "myit",
+      "myresult"
+    ],
+    "38": [
+      "myit",
+      "myresult"
+    ],
+    "39": [
+      "myit",
+      "myresult"
+    ],
+    "40": [
+      "myit",
+      "myresult"
+    ],
+    "41": [
+      "myit",
+      "myresult"
+    ],
+    "42": [
+      "myit",
+      "myresult"
+    ],
+    "43": [
+      "myit",
+      "myresult"
+    ],
+    "44": [
+      "myit",
+      "myresult"
+    ],
+    "45": [
+      "myit",
+      "myresult"
+    ],
+    "46": [
+      "myit",
+      "myresult"
+    ],
+    "47": [
+      "myit",
+      "myresult"
+    ],
+    "48": [
+      "myit",
+      "myresult"
+    ],
+    "49": [
+      "myit",
+      "myresult"
+    ],
+    "50": [
+      "myit",
+      "myresult"
+    ],
+    "51": [
+      "myit",
+      "myresult"
+    ],
+    "52": [
+      "myit",
+      "myresult"
+    ],
+    "53": [
+      "myit",
+      "myresult"
+    ],
+    "54": [
+      "myit",
+      "myresult"
+    ],
+    "55": [
+      "myit",
+      "myresult"
+    ],
+    "56": [
+      "myit",
+      "myresult"
+    ],
+    "57": [
+      "myit",
+      "myresult"
+    ],
+    "58": [
+      "myit",
+      "myresult"
+    ],
+    "59": [
+      "myit",
+      "myresult"
+    ],
+    "60": [
+      "myit",
+      "myresult"
+    ],
+    "61": [
+      "myit",
+      "myresult"
+    ],
+    "62": [
+      "myit",
+      "myresult"
+    ],
+    "63": [
+      "myit",
+      "myresult"
+    ],
+    "64": [
+      "myit",
+      "myresult"
+    ],
+    "65": [
+      "myit",
+      "myresult"
+    ],
+    "66": [
+      "myit",
+      "myresult"
+    ],
+    "67": [
+      "myit",
+      "myresult"
+    ],
+    "68": [
+      "myit",
+      "myresult"
+    ],
+    "69": [
+      "myit",
+      "myresult"
+    ],
+    "70": [
+      "myit",
+      "myresult"
+    ],
+    "71": [
+      "myit",
+      "myresult"
+    ],
+    "72": [
+      "myit",
+      "myresult"
+    ],
+    "73": [
+      "myit",
+      "myresult"
+    ],
+    "74": [
+      "myit",
+      "myresult"
+    ],
+    "75": [
+      "myit",
+      "myresult"
+    ],
+    "76": [
+      "myit",
+      "myresult"
+    ],
+    "77": [
+      "myit",
+      "myresult"
+    ],
+    "78": [
+      "myit",
+      "myresult"
+    ],
+    "79": [
+      "myit",
+      "myresult"
+    ],
+    "80": [
+      "myit",
+      "myresult"
+    ],
+    "81": [
+      "myit",
+      "myresult"
+    ],
+    "82": [
+      "myit",
+      "myresult"
+    ],
+    "83": [
+      "myit",
+      "myresult"
+    ],
+    "84": [
+      "myit",
+      "myresult"
+    ],
+    "85": [
+      "myit",
+      "myresult"
+    ],
+    "86": [
+      "myit",
+      "myresult"
+    ],
+    "87": [
+      "myit",
+      "myresult"
+    ],
+    "88": [
+      "myit",
+      "myresult"
+    ],
+    "89": [
+      "myit",
+      "myresult"
+    ],
+    "90": [
+      "myit",
+      "myresult"
+    ],
+    "91": [
+      "myit",
+      "myresult"
+    ],
+    "92": [
+      "myit",
+      "myresult"
+    ],
+    "93": [
+      "myit",
+      "myresult"
+    ],
+    "94": [
+      "myit",
+      "myresult"
+    ],
+    "95": [
+      "myit",
+      "myresult"
+    ],
+    "96": [
+      "myit",
+      "myresult"
+    ],
+    "97": [
+      "myit",
+      "myresult"
+    ],
+    "98": [
+      "myit",
+      "myresult"
+    ],
+    "99": [
+      "myit",
+      "myresult"
+    ],
+    "100": [
+      "myit",
+      "myresult"
+    ],
+    "101": [
+      "myit",
+      "myresult"
+    ],
+    "102": [
+      "myit",
+      "myresult"
+    ],
+    "103": [
+      "myit",
+      "myresult"
+    ],
+    "104": [
+      "myit",
+      "myresult"
+    ],
+    "105": [
+      "myit",
+      "myresult"
+    ],
+    "106": [
+      "myit",
+      "myresult"
+    ],
+    "107": [
+      "myit",
+      "myresult"
+    ],
+    "108": [
+      "myit",
+      "myresult"
+    ],
+    "109": [
+      "myit",
+      "myresult"
+    ],
+    "110": [
+      "myit",
+      "myresult"
+    ],
+    "111": [
+      "myit",
+      "myresult"
+    ],
+    "112": [
+      "myit",
+      "myresult"
+    ],
+    "113": [
+      "myit",
+      "myresult"
+    ],
+    "114": [
+      "myit",
+      "myresult"
+    ],
+    "115": [
+      "myit",
+      "myresult"
+    ],
+    "116": [
+      "myit",
+      "myresult"
+    ],
+    "117": [
+      "myit",
+      "myresult"
+    ],
+    "118": [
+      "myit",
+      "myresult"
+    ],
+    "119": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "120": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "121": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "122": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "123": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "124": [
+      "i",
+      "myit",
+      "myresult",
+      "nr_threads_in_single"
+    ],
+    "125": [
+      "i",
+      "myit",
+      "myresult",
+      "nr_threads_in_single"
+    ],
+    "126": [
+      "i",
+      "myit",
+      "myresult",
+      "nr_threads_in_single"
+    ],
+    "127": [
+      "i",
+      "myit",
+      "myresult",
+      "nr_threads_in_single"
+    ],
+    "128": [
+      "i",
+      "myit",
+      "myresult",
+      "nr_threads_in_single"
+    ],
+    "129": [
+      "i",
+      "myit",
+      "myresult",
+      "nr_threads_in_single"
+    ],
+    "130": [
+      "i",
+      "myit",
+      "myresult",
+      "nr_threads_in_single"
+    ],
+    "131": [
+      "i",
+      "myit",
+      "myresult",
+      "nr_threads_in_single"
+    ],
+    "132": [
+      "i",
+      "myit",
+      "myresult",
+      "nr_threads_in_single"
+    ],
+    "133": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "134": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "135": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "136": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "137": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "138": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "139": [
+      "i",
+      "myit",
+      "myresult"
+    ],
+    "140": [
+      "myit",
+      "myresult"
+    ],
+    "141": [
+      "myit",
+      "myresult"
+    ],
+    "142": [
+      "myit",
+      "myresult"
+    ],
+    "143": [
+      "myit",
+      "myresult"
+    ],
+    "144": [
+      "myit",
+      "myresult"
+    ],
+    "145": [
+      "myit",
+      "myresult"
+    ],
+    "146": [
+      "myit",
+      "myresult"
+    ],
+    "147": [
+      "myit",
+      "myresult"
+    ],
+    "148": [
+      "myit",
+      "myresult"
+    ],
+    "149": [
+      "myit",
+      "myresult"
+    ],
+    "150": [
+      "myit",
+      "myresult"
+    ],
+    "151": [
+      "myit",
+      "myresult"
+    ]
+  },
+  "candidate_accesses": [
+    {
+      "variable": "nr_threads_in_single",
+      "expression": "nr_threads_in_single",
+      "access_type": "read",
+      "line_number": 136,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_private"
+    },
+    {
+      "variable": "result",
+      "expression": "result",
+      "access_type": "read",
+      "line_number": 136,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_private"
+    },
+    {
+      "variable": "result",
+      "expression": "result",
+      "access_type": "write",
+      "line_number": 136,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_private"
+    },
+    {
+      "variable": "nr_iterations",
+      "expression": "nr_iterations",
+      "access_type": "read",
+      "line_number": 137,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_private"
+    },
+    {
+      "variable": "nr_iterations",
+      "expression": "nr_iterations",
+      "access_type": "write",
+      "line_number": 137,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_private"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "myit and myresult are threadprivate; nr_threads_in_single is private inside the #pragma omp single block (lines 124-132) and shared outside it (line 136).",
+    "Explicit phase IDs present on source lines: [0, 1]"
+  ]
+}

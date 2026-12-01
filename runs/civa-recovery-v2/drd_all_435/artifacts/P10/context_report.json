@@ -1,0 +1,151 @@
+{
+  "program_id": "P10",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "118": 0,
+    "119": 0,
+    "120": 0,
+    "121": 0,
+    "122": 0,
+    "124": 1,
+    "125": 1,
+    "126": 1,
+    "127": 1,
+    "129": 1,
+    "130": 1,
+    "131": 1,
+    "132": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 16,
+      "end_line": 20,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 24,
+      "end_line": 28,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 32,
+      "end_line": 36,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go_parallel_spread",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 40,
+      "end_line": 44,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go_parallel_close",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 48,
+      "end_line": 52,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go_parallel_master",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 117,
+      "end_line": 132,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_for_firstprivate",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "sum",
+    "threadsnum"
+  ],
+  "private_variables": [
+    "sum0",
+    "sum1",
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "threadsnum",
+      "expression": "threadsnum",
+      "access_type": "write",
+      "line_number": 120,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_firstprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 130,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_firstprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "write",
+      "line_number": 130,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_firstprivate"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "sum0 is privatized via firstprivate(sum0) and sum1 is threadprivate(sum1).",
+    "Explicit phase IDs present on source lines: [0, 1]"
+  ]
+}

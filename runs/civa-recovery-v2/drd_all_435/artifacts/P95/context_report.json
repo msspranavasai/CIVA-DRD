@@ -1,0 +1,164 @@
+{
+  "program_id": "P95",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1
+  ],
+  "line_to_phase_map": {
+    "2": 1,
+    "3": 1,
+    "5": 1,
+    "7": 1,
+    "9": 1,
+    "11": 1,
+    "12": 1,
+    "16": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 4,
+      "end_line": 5,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "foo",
+      "clauses": [
+        "depend(inout : x)",
+        "shared(x)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 6,
+      "end_line": 7,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "foo",
+      "clauses": [
+        "shared(y)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 14,
+      "end_line": 16,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_taskwait",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "x",
+    "y"
+  ],
+  "private_variables": [],
+  "candidate_accesses": [
+    {
+      "variable": "x",
+      "expression": "int x = 0, y = 2;",
+      "access_type": "write",
+      "line_number": 3,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "y",
+      "expression": "int x = 0, y = 2;",
+      "access_type": "write",
+      "line_number": 3,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "x",
+      "expression": "x++",
+      "access_type": "read",
+      "line_number": 5,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "x",
+      "expression": "x++",
+      "access_type": "write",
+      "line_number": 5,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "y",
+      "expression": "y--",
+      "access_type": "read",
+      "line_number": 7,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "y",
+      "expression": "y--",
+      "access_type": "write",
+      "line_number": 7,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "x",
+      "expression": "printf(\"x=%d\\n\", x)",
+      "access_type": "read",
+      "line_number": 9,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "y",
+      "expression": "printf(\"y=%d\\n\", y)",
+      "access_type": "read",
+      "line_number": 11,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1]",
+    "Task on line 4 has depend(inout : x) and shared(x), while taskwait on line 8 only depends on (in : y) and task on line 6 has no depend clause."
+  ]
+}

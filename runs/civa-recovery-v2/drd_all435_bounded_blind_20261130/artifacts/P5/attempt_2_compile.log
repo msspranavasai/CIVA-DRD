@@ -1,0 +1,30 @@
+COMMAND: /opt/homebrew/opt/llvm/bin/clang++ -g -O0 -fopenmp -fopenmp-version=60 -Wno-return-type -Wno-deprecated-declarations -Wno-writable-strings -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P5_a2_obpvrvq5/P5.cpp /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so -L/opt/homebrew/opt/llvm/lib -Wl,-rpath,/opt/homebrew/opt/llvm/lib -Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build -lpthread -lm -o /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P5_a2_obpvrvq5/P5.out
+RETURN_CODE: 1
+SUCCEEDED: False
+DURATION_SEC: 0.3611
+--- STDOUT ---
+
+--- STDERR ---
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P5_a2_obpvrvq5/P5.cpp:88:25: error: use of undeclared identifier 'omp_get_thread_num'
+   88 |       drace_read(&cols, omp_get_thread_num(), 0, 86);
+      |                         ^~~~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P5_a2_obpvrvq5/P5.cpp:89:27: error: use of undeclared identifier 'omp_get_thread_num'
+   89 |       drace_read(&src[n], omp_get_thread_num(), 0, 87);
+      |                           ^~~~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P5_a2_obpvrvq5/P5.cpp:92:33: error: use of undeclared identifier 'omp_get_thread_num'
+   92 |         drace_read(&src[n - 1], omp_get_thread_num(), 0, 89);
+      |                                 ^~~~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P5_a2_obpvrvq5/P5.cpp:95:25: error: use of undeclared identifier 'omp_get_thread_num'
+   95 |       drace_read(&cols, omp_get_thread_num(), 0, 91);
+      |                         ^~~~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P5_a2_obpvrvq5/P5.cpp:97:33: error: use of undeclared identifier 'omp_get_thread_num'
+   97 |         drace_read(&src[n + 1], omp_get_thread_num(), 0, 92);
+      |                                 ^~~~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P5_a2_obpvrvq5/P5.cpp:100:35: error: use of undeclared identifier 'omp_get_thread_num'
+  100 |       drace_read(&wall[t + 1][n], omp_get_thread_num(), 0, 94);
+      |                                   ^~~~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P5_a2_obpvrvq5/P5.cpp:101:28: error: use of undeclared identifier 'omp_get_thread_num'
+  101 |       drace_write(&dst[n], omp_get_thread_num(), 0, 94);
+      |                            ^~~~~~~~~~~~~~~~~~
+7 errors generated.
+

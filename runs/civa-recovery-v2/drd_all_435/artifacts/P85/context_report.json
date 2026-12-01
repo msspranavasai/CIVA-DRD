@@ -1,0 +1,125 @@
+{
+  "program_id": "P85",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "errno.h",
+    "time.h",
+    "windows.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1,
+    0
+  ],
+  "line_to_phase_map": {
+    "26": 1,
+    "27": 1,
+    "28": 1,
+    "29": 1,
+    "30": 1,
+    "33": 0,
+    "35": 1,
+    "37": 1,
+    "39": 1,
+    "40": 1,
+    "41": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 32,
+      "end_line": 41,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "shared(argc)",
+        "num_threads(2)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 36,
+      "end_line": 37,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "depend(out : a)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 38,
+      "end_line": 39,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "if (0)",
+        "depend(inout : a)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "a"
+  ],
+  "private_variables": [
+    "sleeptime",
+    "ms",
+    "ts",
+    "argv"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "a",
+      "expression": "a = 10",
+      "access_type": "write",
+      "line_number": 28,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "task1"
+    },
+    {
+      "variable": "a",
+      "expression": "a++",
+      "access_type": "read",
+      "line_number": 30,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "task2"
+    },
+    {
+      "variable": "a",
+      "expression": "a++",
+      "access_type": "write",
+      "line_number": 30,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "task2"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Global variable 'a' is accessed in task1 (write on line 28) and task2 (read and write on line 30)."
+  ]
+}

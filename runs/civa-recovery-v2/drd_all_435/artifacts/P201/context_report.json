@@ -1,0 +1,172 @@
+{
+  "program_id": "P201",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "string.h",
+    "unistd.h",
+    "stdlib.h",
+    "assert.h",
+    "sched.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "time.h",
+    "omp.h",
+    "papi.h",
+    "papi_counters.list"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 255,
+      "end_line": 269,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "kernel_mvt",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 357,
+      "end_line": 361,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "polybench_flush_cache",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_for_implicit_barrier"
+  ],
+  "shared_variables": [
+    "j",
+    "tmp"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "j",
+      "expression": "j = 0",
+      "access_type": "write",
+      "line_number": 259,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_mvt"
+    },
+    {
+      "variable": "j",
+      "expression": "j < _PB_N",
+      "access_type": "read",
+      "line_number": 259,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_mvt"
+    },
+    {
+      "variable": "j",
+      "expression": "j++",
+      "access_type": "write",
+      "line_number": 259,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_mvt"
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 260,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_mvt"
+    },
+    {
+      "variable": "j",
+      "expression": "j = 0",
+      "access_type": "write",
+      "line_number": 265,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_mvt"
+    },
+    {
+      "variable": "j",
+      "expression": "j < _PB_N",
+      "access_type": "read",
+      "line_number": 265,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_mvt"
+    },
+    {
+      "variable": "j",
+      "expression": "j++",
+      "access_type": "write",
+      "line_number": 265,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_mvt"
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 266,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_mvt"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp += flush[i]",
+      "access_type": "read",
+      "line_number": 360,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "polybench_flush_cache"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp += flush[i]",
+      "access_type": "write",
+      "line_number": 360,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "polybench_flush_cache"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "In kernel_mvt, outer loop index i is implicitly private due to #pragma omp for, while inner loop index j is declared outside the parallel region without a private(j) clause, making j shared across threads.",
+    "In polybench_flush_cache (if invoked), tmp is accumulated inside #pragma omp parallel for without a reduction clause."
+  ]
+}

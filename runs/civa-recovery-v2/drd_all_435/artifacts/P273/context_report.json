@@ -1,0 +1,69 @@
+{
+  "program_id": "P273",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 182,
+      "end_line": 190,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_taskloop_if",
+      "clauses": [
+        "num_threads(NUM_THREADS)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 185,
+      "end_line": 188,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_taskloop_if",
+      "clauses": [
+        "if (M == THRESHOLD)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task"
+  ],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "errors",
+    "thread_ids"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "thread_ids",
+      "expression": "thread_ids[i]",
+      "access_type": "write",
+      "line_number": 187,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_taskloop_if"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1.",
+    "Note: `#pragma omp taskloop` inside `#pragma omp parallel` without `#pragma omp single` causes every thread in the team to generate the full taskloop, writing to `thread_ids[0..NUM_TASKS-1]` concurrently."
+  ]
+}

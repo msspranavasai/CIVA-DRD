@@ -1,0 +1,120 @@
+{
+  "program_id": "P196",
+  "concurrency_model": "hybrid",
+  "detected_headers": [
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "117": 0,
+    "119": 1,
+    "121": 2,
+    "122": 2,
+    "123": 2,
+    "124": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 112,
+      "end_line": 126,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "thread_function",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 116,
+      "end_line": 124,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "thread_function",
+      "clauses": [
+        "private(i)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "a",
+    "level",
+    "iterations"
+  ],
+  "private_variables": [
+    "i",
+    "targ",
+    "arg"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "level",
+      "expression": "level = omp_get_level()",
+      "access_type": "write",
+      "line_number": 119,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread_function"
+    },
+    {
+      "variable": "iterations",
+      "expression": "i < iterations",
+      "access_type": "read",
+      "line_number": 121,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread_function"
+    },
+    {
+      "variable": "a",
+      "expression": "a++",
+      "access_type": "read",
+      "line_number": 122,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread_function"
+    },
+    {
+      "variable": "a",
+      "expression": "a++",
+      "access_type": "write",
+      "line_number": 122,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread_function"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: hybrid (Pthreads launching sequential worker threads that each execute an OpenMP parallel region).",
+    "Recommended thread ID expression inside the OpenMP region: omp_get_thread_num()",
+    "In thread_function, `a++` on line 122 (phase 2) is inside an `#pragma omp for` loop without atomic, critical, or reduction protection, creating an unsynchronized read-modify-write across OpenMP threads.",
+    "Explicit phase IDs present on source lines: [0, 1, 2]"
+  ]
+}

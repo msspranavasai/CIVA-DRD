@@ -1,0 +1,279 @@
+{
+  "program_id": "P217",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "assert.h",
+    "getopt.h",
+    "stdio.h",
+    "stdlib.h",
+    "unistd.h",
+    "sys/time.h",
+    "time.h",
+    "omp.h",
+    "math.h",
+    "string.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "178": 0,
+    "179": 0,
+    "180": 0,
+    "181": 0,
+    "183": 0,
+    "184": 0,
+    "185": 0,
+    "186": 0,
+    "187": 0,
+    "188": 0,
+    "189": 0,
+    "190": 0,
+    "191": 0,
+    "192": 0,
+    "193": 0,
+    "194": 0,
+    "195": 0,
+    "196": 0,
+    "197": 0,
+    "198": 0,
+    "199": 0,
+    "200": 0,
+    "201": 0,
+    "202": 0,
+    "203": 0,
+    "204": 0,
+    "205": 0,
+    "206": 0,
+    "207": 0,
+    "208": 0,
+    "209": 0,
+    "210": 0,
+    "211": 0,
+    "212": 0,
+    "213": 0,
+    "214": 0,
+    "215": 0,
+    "219": 1,
+    "220": 1,
+    "221": 1,
+    "222": 1,
+    "223": 1,
+    "224": 1,
+    "225": 1,
+    "226": 1,
+    "228": 1,
+    "229": 1,
+    "230": 1,
+    "231": 1,
+    "232": 1,
+    "233": 1,
+    "234": 1,
+    "236": 1,
+    "237": 1,
+    "238": 1,
+    "239": 1,
+    "241": 1,
+    "242": 1,
+    "243": 1,
+    "244": 1,
+    "245": 1,
+    "246": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 176,
+      "end_line": 215,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "lud_omp",
+      "clauses": [
+        "default(none)",
+        "private(chunk_idx)",
+        "shared(size, chunks_per_inter, chunks_in_inter_row, offset, a, sum)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 217,
+      "end_line": 246,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "lud_omp",
+      "clauses": [
+        "schedule(auto)",
+        "default(none)",
+        "private(chunk_idx)",
+        "shared(size, chunks_per_inter, chunks_in_inter_row, offset, a)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "chunks_per_inter",
+    "chunks_in_inter_row",
+    "sum",
+    "do_verify",
+    "omp_num_threads"
+  ],
+  "private_variables": [
+    "chunk_idx",
+    "i",
+    "j",
+    "k",
+    "i_global",
+    "j_global",
+    "i_here",
+    "j_here",
+    "temp",
+    "temp_top",
+    "temp_left"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "chunks_in_inter_row",
+      "expression": "chunks_in_inter_row",
+      "access_type": "read",
+      "line_number": 178,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "write",
+      "line_number": 192,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 194,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "write",
+      "line_number": 194,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 198,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "write",
+      "line_number": 205,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 207,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "write",
+      "line_number": 207,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 211,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "chunks_per_inter",
+      "expression": "chunks_per_inter",
+      "access_type": "read",
+      "line_number": 219,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "chunks_in_inter_row",
+      "expression": "chunks_in_inter_row",
+      "access_type": "read",
+      "line_number": 224,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    },
+    {
+      "variable": "chunks_in_inter_row",
+      "expression": "chunks_in_inter_row",
+      "access_type": "read",
+      "line_number": 225,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "lud_omp"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "In phase 0, scalar 'sum' is declared outside the parallel for region and explicitly listed in shared(size, chunks_per_inter, chunks_in_inter_row, offset, a, sum), making writes/reads at lines 192, 194, 198, 205, 207, 211 shared accesses.",
+    "In phase 1, 'sum' is redeclared as a block-local private array 'float sum[BS]' at line 223 inside the parallel loop body, so accesses to sum[j] in phase 1 are thread-private and excluded from candidate_accesses.",
+    "Macro BB(_i, _j) expands to a[(_i) * size + (_j)], representing shared accesses to matrix 'a'."
+  ]
+}

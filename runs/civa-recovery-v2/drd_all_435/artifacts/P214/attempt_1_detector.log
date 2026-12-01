@@ -1,0 +1,18 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 1 (line 333 and line 337)
+--- STDOUT ---
+
+
+ NAS Parallel Benchmarks (NPB3.3-OMP) - IS Benchmark
+
+ Size:  65536  (class S)
+ Iterations:  10
+ Number of available threads:  4
+
+datarace detected at parallel region: 1 (line 333 and line 337)
+
+--- STDERR ---
+

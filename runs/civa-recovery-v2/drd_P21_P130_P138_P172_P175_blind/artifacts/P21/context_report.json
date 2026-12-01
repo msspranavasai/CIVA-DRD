@@ -1,0 +1,1392 @@
+{
+  "program_id": "P21",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "sys/time.h",
+    "math.h",
+    "string.h",
+    "stdint.h",
+    "float.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 678,
+      "end_line": 696,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "shared"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 704,
+      "end_line": 735,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "shared",
+        "reduction"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1014,
+      "end_line": 1017,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1018,
+      "end_line": 1021,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1030,
+      "end_line": 1036,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1071,
+      "end_line": 1074,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1075,
+      "end_line": 1078,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1087,
+      "end_line": 1093,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1116,
+      "end_line": 1124,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1155,
+      "end_line": 1170,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "reduction"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "r",
+    "i",
+    "nthreads",
+    "n_nuclides",
+    "lookups",
+    "avg_n_poles",
+    "avg_n_windows",
+    "numL",
+    "doppler",
+    "particles",
+    "simulation_method",
+    "kernel_id",
+    "T",
+    "F",
+    "start",
+    "end",
+    "n_poles",
+    "length_n_poles",
+    "n_windows",
+    "length_n_windows",
+    "length_poles",
+    "length_windows",
+    "pseudo_K0RS",
+    "length_pseudo_K0RS",
+    "length_num_nucs",
+    "mats",
+    "length_mats",
+    "concs",
+    "length_concs",
+    "max_num_poles",
+    "max_num_windows",
+    "p_energy_samples",
+    "length_p_energy_samples",
+    "mat_samples",
+    "length_mat_samples",
+    "stop",
+    "vhash",
+    "total_resonances",
+    "f",
+    "max_poles",
+    "max_windows",
+    "space",
+    "remainder",
+    "ctr",
+    "v",
+    "default_lookups",
+    "default_particles",
+    "arg",
+    "sim_type",
+    "is_invalid",
+    "num_mats",
+    "mats1",
+    "mats2",
+    "mats3",
+    "mats10",
+    "mats11",
+    "dist",
+    "running",
+    "verification",
+    "p",
+    "micro_xs",
+    "nuc",
+    "sigT",
+    "sigA",
+    "sigF",
+    "sigE",
+    "spacing",
+    "dopp",
+    "phi",
+    "neg_1n",
+    "b",
+    "c",
+    "d",
+    "denom",
+    "x",
+    "y",
+    "j",
+    "tmp",
+    "tmp_v",
+    "cutoff",
+    "sz",
+    "total_sz",
+    "num_samples_per_mat",
+    "offsets",
+    "offset",
+    "total",
+    "data",
+    "input"
+  ],
+  "private_variables": [
+    "argc",
+    "argv",
+    "input",
+    "seed",
+    "i",
+    "j",
+    "version",
+    "s",
+    "width",
+    "a",
+    "m",
+    "num_nucs",
+    "max_num_nucs",
+    "macro_xs",
+    "max",
+    "max_idx",
+    "x",
+    "n",
+    "A",
+    "l",
+    "E",
+    "mat",
+    "macro_xs_vector"
+  ],
+  "line_private_variables": {
+    "678": [
+      "i"
+    ],
+    "679": [
+      "i"
+    ],
+    "680": [
+      "i"
+    ],
+    "681": [
+      "i"
+    ],
+    "682": [
+      "i"
+    ],
+    "683": [
+      "i"
+    ],
+    "684": [
+      "i"
+    ],
+    "685": [
+      "i"
+    ],
+    "686": [
+      "i"
+    ],
+    "687": [
+      "i"
+    ],
+    "688": [
+      "i"
+    ],
+    "689": [
+      "i"
+    ],
+    "690": [
+      "i"
+    ],
+    "691": [
+      "i"
+    ],
+    "692": [
+      "i"
+    ],
+    "693": [
+      "i"
+    ],
+    "694": [
+      "i"
+    ],
+    "695": [
+      "i"
+    ],
+    "696": [
+      "i"
+    ],
+    "704": [
+      "p",
+      "verification"
+    ],
+    "705": [
+      "p",
+      "verification"
+    ],
+    "706": [
+      "p",
+      "verification"
+    ],
+    "707": [
+      "p",
+      "verification"
+    ],
+    "708": [
+      "p",
+      "verification"
+    ],
+    "709": [
+      "p",
+      "verification"
+    ],
+    "710": [
+      "p",
+      "verification"
+    ],
+    "711": [
+      "p",
+      "verification"
+    ],
+    "712": [
+      "p",
+      "verification"
+    ],
+    "713": [
+      "p",
+      "verification"
+    ],
+    "714": [
+      "p",
+      "verification"
+    ],
+    "715": [
+      "p",
+      "verification"
+    ],
+    "716": [
+      "p",
+      "verification"
+    ],
+    "717": [
+      "p",
+      "verification"
+    ],
+    "718": [
+      "p",
+      "verification"
+    ],
+    "719": [
+      "p",
+      "verification"
+    ],
+    "720": [
+      "p",
+      "verification"
+    ],
+    "721": [
+      "p",
+      "verification"
+    ],
+    "722": [
+      "p",
+      "verification"
+    ],
+    "723": [
+      "p",
+      "verification"
+    ],
+    "724": [
+      "p",
+      "verification"
+    ],
+    "725": [
+      "p",
+      "verification"
+    ],
+    "726": [
+      "p",
+      "verification"
+    ],
+    "727": [
+      "p",
+      "verification"
+    ],
+    "728": [
+      "p",
+      "verification"
+    ],
+    "729": [
+      "p",
+      "verification"
+    ],
+    "730": [
+      "p",
+      "verification"
+    ],
+    "731": [
+      "p",
+      "verification"
+    ],
+    "732": [
+      "p",
+      "verification"
+    ],
+    "733": [
+      "p",
+      "verification"
+    ],
+    "734": [
+      "p",
+      "verification"
+    ],
+    "735": [
+      "p",
+      "verification"
+    ],
+    "1116": [
+      "i"
+    ],
+    "1117": [
+      "i"
+    ],
+    "1118": [
+      "i"
+    ],
+    "1119": [
+      "i"
+    ],
+    "1120": [
+      "i"
+    ],
+    "1121": [
+      "i"
+    ],
+    "1122": [
+      "i"
+    ],
+    "1123": [
+      "i"
+    ],
+    "1124": [
+      "i"
+    ],
+    "1155": [
+      "i",
+      "verification"
+    ],
+    "1156": [
+      "i",
+      "verification"
+    ],
+    "1157": [
+      "i",
+      "verification"
+    ],
+    "1158": [
+      "i",
+      "verification"
+    ],
+    "1159": [
+      "i",
+      "verification"
+    ],
+    "1160": [
+      "i",
+      "verification"
+    ],
+    "1161": [
+      "i",
+      "verification"
+    ],
+    "1162": [
+      "i",
+      "verification"
+    ],
+    "1163": [
+      "i",
+      "verification"
+    ],
+    "1164": [
+      "i",
+      "verification"
+    ],
+    "1165": [
+      "i",
+      "verification"
+    ],
+    "1166": [
+      "i",
+      "verification"
+    ],
+    "1167": [
+      "i",
+      "verification"
+    ],
+    "1168": [
+      "i",
+      "verification"
+    ],
+    "1169": [
+      "i",
+      "verification"
+    ],
+    "1170": [
+      "i",
+      "verification"
+    ]
+  },
+  "candidate_accesses": [
+    {
+      "variable": "input",
+      "expression": "input",
+      "access_type": "read",
+      "line_number": 686,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 686,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 691,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 692,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "verification",
+      "expression": "verification",
+      "access_type": "read",
+      "line_number": 695,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "verification",
+      "expression": "verification",
+      "access_type": "write",
+      "line_number": 695,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "input.lookups",
+      "expression": "input.lookups",
+      "access_type": "read",
+      "line_number": 708,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "input",
+      "expression": "input",
+      "access_type": "read",
+      "line_number": 713,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 713,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 718,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 719,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 1016,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1016,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "read",
+      "line_number": 1020,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1020,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1034,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 1073,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1073,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "read",
+      "line_number": 1077,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1077,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1091,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 1165,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 1166,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "input.lookups",
+      "expression": "input.lookups",
+      "access_type": "read",
+      "line_number": 711,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.num_nucs",
+      "expression": "data.num_nucs[mat]",
+      "access_type": "read",
+      "line_number": 743,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.mats",
+      "expression": "data.mats[mat * data.max_num_nucs + i]",
+      "access_type": "read",
+      "line_number": 745,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.concs",
+      "expression": "data.concs[mat * data.max_num_nucs + i]",
+      "access_type": "read",
+      "line_number": 752,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.n_windows",
+      "expression": "data.n_windows[nuc]",
+      "access_type": "read",
+      "line_number": 762,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.n_windows",
+      "expression": "data.n_windows[nuc]",
+      "access_type": "read",
+      "line_number": 764,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.windows",
+      "expression": "data.windows[nuc * data.max_num_windows + window]",
+      "access_type": "read",
+      "line_number": 769,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.poles",
+      "expression": "data.poles[nuc * data.max_num_poles + i]",
+      "access_type": "read",
+      "line_number": 776,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.n_windows",
+      "expression": "data.n_windows[nuc]",
+      "access_type": "read",
+      "line_number": 798,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.n_windows",
+      "expression": "data.n_windows[nuc]",
+      "access_type": "read",
+      "line_number": 800,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.windows",
+      "expression": "data.windows[nuc * data.max_num_windows + window]",
+      "access_type": "read",
+      "line_number": 805,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.poles",
+      "expression": "data.poles[nuc * data.max_num_poles + i]",
+      "access_type": "read",
+      "line_number": 811,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.pseudo_K0RS",
+      "expression": "data.pseudo_K0RS[nuc * input.numL + i]",
+      "access_type": "read",
+      "line_number": 830,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[(left + right) / 2]",
+      "expression": "key[(left + right) / 2]",
+      "access_type": "read",
+      "line_number": 985,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[i]",
+      "expression": "key[i]",
+      "access_type": "read",
+      "line_number": 988,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[j]",
+      "expression": "key[j]",
+      "access_type": "read",
+      "line_number": 991,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[i]",
+      "expression": "key[i]",
+      "access_type": "read",
+      "line_number": 995,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[i]",
+      "expression": "key[i]",
+      "access_type": "write",
+      "line_number": 996,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[j]",
+      "expression": "key[j]",
+      "access_type": "read",
+      "line_number": 996,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[j]",
+      "expression": "key[j]",
+      "access_type": "write",
+      "line_number": 997,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "value[i]",
+      "expression": "value[i]",
+      "access_type": "read",
+      "line_number": 998,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "value[i]",
+      "expression": "value[i]",
+      "access_type": "write",
+      "line_number": 999,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "value[j]",
+      "expression": "value[j]",
+      "access_type": "read",
+      "line_number": 999,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "value[j]",
+      "expression": "value[j]",
+      "access_type": "write",
+      "line_number": 1000,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key",
+      "expression": "key",
+      "access_type": "read",
+      "line_number": 1034,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "value",
+      "expression": "value",
+      "access_type": "read",
+      "line_number": 1034,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "lenArray",
+      "expression": "lenArray",
+      "access_type": "read",
+      "line_number": 1034,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[(left + right) / 2]",
+      "expression": "key[(left + right) / 2]",
+      "access_type": "read",
+      "line_number": 1042,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[i]",
+      "expression": "key[i]",
+      "access_type": "read",
+      "line_number": 1045,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[j]",
+      "expression": "key[j]",
+      "access_type": "read",
+      "line_number": 1048,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[i]",
+      "expression": "key[i]",
+      "access_type": "read",
+      "line_number": 1052,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[i]",
+      "expression": "key[i]",
+      "access_type": "write",
+      "line_number": 1053,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[j]",
+      "expression": "key[j]",
+      "access_type": "read",
+      "line_number": 1053,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key[j]",
+      "expression": "key[j]",
+      "access_type": "write",
+      "line_number": 1054,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "value[i]",
+      "expression": "value[i]",
+      "access_type": "read",
+      "line_number": 1055,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "value[i]",
+      "expression": "value[i]",
+      "access_type": "write",
+      "line_number": 1056,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "value[j]",
+      "expression": "value[j]",
+      "access_type": "read",
+      "line_number": 1056,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "value[j]",
+      "expression": "value[j]",
+      "access_type": "write",
+      "line_number": 1057,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "key",
+      "expression": "key",
+      "access_type": "read",
+      "line_number": 1091,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "value",
+      "expression": "value",
+      "access_type": "read",
+      "line_number": 1091,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "lenArray",
+      "expression": "lenArray",
+      "access_type": "read",
+      "line_number": 1091,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in.lookups",
+      "expression": "in.lookups",
+      "access_type": "read",
+      "line_number": 1117,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "SD.p_energy_samples",
+      "expression": "SD.p_energy_samples",
+      "access_type": "read",
+      "line_number": 1122,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "SD.p_energy_samples[i]",
+      "expression": "SD.p_energy_samples[i]",
+      "access_type": "write",
+      "line_number": 1122,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "SD.mat_samples",
+      "expression": "SD.mat_samples",
+      "access_type": "read",
+      "line_number": 1123,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "SD.mat_samples[i]",
+      "expression": "SD.mat_samples[i]",
+      "access_type": "write",
+      "line_number": 1123,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "offset",
+      "expression": "offset",
+      "access_type": "read",
+      "line_number": 1156,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "num_samples_per_mat[m]",
+      "expression": "num_samples_per_mat[m]",
+      "access_type": "read",
+      "line_number": 1156,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "m",
+      "expression": "m",
+      "access_type": "read",
+      "line_number": 1156,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "SD.p_energy_samples",
+      "expression": "SD.p_energy_samples",
+      "access_type": "read",
+      "line_number": 1157,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "SD.p_energy_samples[i]",
+      "expression": "SD.p_energy_samples[i]",
+      "access_type": "read",
+      "line_number": 1157,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "SD.mat_samples",
+      "expression": "SD.mat_samples",
+      "access_type": "read",
+      "line_number": 1158,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "SD.mat_samples[i]",
+      "expression": "SD.mat_samples[i]",
+      "access_type": "read",
+      "line_number": 1158,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in",
+      "expression": "in",
+      "access_type": "read",
+      "line_number": 1160,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "SD",
+      "expression": "SD",
+      "access_type": "read",
+      "line_number": 1160,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1."
+  ]
+}

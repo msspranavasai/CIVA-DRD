@@ -1,0 +1,355 @@
+{
+  "experiment_id": "drd_all435_bounded_blind_20261130",
+  "program_id": "P59",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P59.c",
+  "concurrency_model": "pthreads",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.1-windowed",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P59/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P59/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P59/attempt_2_instrumented.c",
+  "first_attempt_verdict": "VALIDATION_ERROR",
+  "final_verdict": "RACE",
+  "total_attempts": 2,
+  "repair_attempts_used": 1,
+  "compile_succeeded": true,
+  "validation_passed": true,
+  "runtime_succeeded": true,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "Phoenix"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "VALIDATION_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "TP",
+    "discrepancy_feedback": null
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all435_bounded_blind_20261130",
+      "program_id": "P59",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "2755e3a41239d123",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P59/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "incomplete": false,
+        "used_fallback": false,
+        "agent_error": null,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "instrumentation_coverage",
+            "line_number": null,
+            "message": "These shared accesses have no `drace_*` call for that location and line: value (read, line 254), value (read, line 255), value (read, line 263), value (read, line 264), value (write, line 253), value (write, line 262). Instrument every listed access, including accesses inside locked regions."
+          }
+        ],
+        "summary": "Found 1 validation error(s): These shared accesses have no `drace_*` call for that location and line: value (read, line 254), value (read, line 255), value (read, line 263), value (read, line 264), value (write, line 253), value (write, line 262). Instrument every listed access, including accesses inside locked regions.",
+        "suggested_fixes": [
+          "These shared accesses have no `drace_*` call for that location and line: value (read, line 254), value (read, line 255), value (read, line 263), value (read, line 264), value (write, line 253), value (write, line 262). Instrument every listed access, including accesses inside locked regions."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 8,
+              "memory_event_calls": 4
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0,
+                1
+              ],
+              "instrumented_comment_phases": [
+                0,
+                1
+              ],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {},
+              "instrumented_pragmas": {},
+              "original_sync_calls": {
+                "pthread_create": 1,
+                "pthread_join": 1
+              },
+              "instrumented_sync_calls": {
+                "pthread_create": 1,
+                "pthread_join": 1
+              }
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": false,
+            "errors": [
+              "These shared accesses have no `drace_*` call for that location and line: value (read, line 254), value (read, line 255), value (read, line 263), value (read, line 264), value (write, line 253), value (write, line 262). Instrument every listed access, including accesses inside locked regions."
+            ],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 10,
+              "inserted_memory_calls_count": 4
+            }
+          }
+        },
+        "all_errors": [
+          "These shared accesses have no `drace_*` call for that location and line: value (read, line 254), value (read, line 255), value (read, line 263), value (read, line 264), value (write, line 253), value (write, line 262). Instrument every listed access, including accesses inside locked regions."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0285
+    },
+    {
+      "experiment_id": "drd_all435_bounded_blind_20261130",
+      "program_id": "P59",
+      "attempt_number": 2,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "e80e82ef2d3a4227",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P59/attempt_2_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "incomplete": false,
+        "used_fallback": false,
+        "agent_error": null,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": true,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 20,
+              "memory_event_calls": 10
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0,
+                1
+              ],
+              "instrumented_comment_phases": [
+                0,
+                1
+              ],
+              "call_phase_arguments": [
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {},
+              "instrumented_pragmas": {},
+              "original_sync_calls": {
+                "pthread_create": 1,
+                "pthread_join": 1
+              },
+              "instrumented_sync_calls": {
+                "pthread_create": 1,
+                "pthread_join": 1
+              }
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 10,
+              "inserted_memory_calls_count": 10
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                80
+              ],
+              "verdict": "RACE"
+            }
+          }
+        },
+        "all_errors": [],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-fopenmp-version=60",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P59_a2_z4ppae68/P59.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P59_a2_z4ppae68/P59.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P59_a2_z4ppae68/P59.out",
+        "duration_sec": 0.202,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": 80,
+            "stdout": "MatrixMult_pthreads: Side of the matrix is 16\nMatrixMult_pthreads: Running...\nCreating files\n7  8  2  9  2  3  7  0  6  10  10  3  6  6  1  9  \n6  4  1  3  1  2  3  5  7  5  1  7  7  7  1  4  \n6  5  7  5  1  10  2  7  10  0  10  8  1  6  6  7  \n0  3  6  6  8  9  5  9  4  8  2  2  10  4  3  4  \n9  2  10  9  0  8  8  0  1  4  5  3  9  9  3  8  \n2  1  4  6  1  9  4  1  6  5  3  9  5  7  2  5  \n5  0  1  1  8  1  9  9  3  9  10  3  7  7  10  4  \n0  2  7  4  4  10  5  2  10  4  6  7  9  0  0  5  \n0  2  5  6  2  10  3  1  0  9  4  5  10  7  4  6  \n2  1  5  2  8  0  9  0  0  7  6  3  9  10  9  1  \n1  3  0  6  3  7  4  7  1  2  3  3  2  3  10  7  \n8  2  6  2  1  0  8  1  1  5  7  2  6  1  0  4  \n1  9  1  3  0  10  1  6  7  2  2  4  7  3  0  2  \n1  0  2  2  10  7  10  9  7  10  4  6  7  7  9  6  \n6  8  4  10  2  3  7  0  8  8  8  10  10  8  9  2  \n6  5  8  8  5  6  7  10  10  6  5  3  0  0  7  8  \n\n6  1  5  4  4  4  10  3  0  8  2  10  9  2  3  5  \n7  8  6  2  1  2  0  7  9  5  1  2  4  1  5  6  \n7  10  7  8  7  3  4  0  7  0  6  5  10  6  9  1  \n1  6  4  6  3  0  7  10  0  3  7  4  0  4  0  0  \n5  2  1  9  3  9  2  7  10  8  0  10  2  3  3  9  \n5  7  5  2  10  8  8  1  7  0  6  10  1  9  7  10  \n4  1  8  1  7  4  1  1  2  6  1  8  5  3  2  4  \n5  10  7  2  2  4  2  2  0  10  10  9  4  8  4  3  \n8  8  8  1  5  4  2  0  2  6  5  5  10  4  3  8  \n0  6  8  5  10  7  3  10  1  7  10  3  1  8  7  2  \n2  2  0  7  2  9  1  3  5  0  2  6  10  4  10  8  \n9  1  6  5  4  3  9  1  5  7  7  2  5  0  4  6  \n3  6  9  10  8  4  7  8  8  2  7  3  0  10  2  5  \n7  8  0  8  9  1  9  5  9  4  2  4  9  8  5  7  \n3  2  4  2  8  0  6  2  10  6  5  3  7  6  2  6  \n9  8  6  8  6  3  10  2  10  1  2  10  4  6  10  6  \nMatrixMult_pthreads: Calling MapReduce Scheduler Matrix Multiplication\nTHe number of processors is 16\nAllocated rows is 1 data->row_num is 1\nAllocated rows is 1 data->row_num is 2\nAllocated rows is 1 data->row_num is 3\ndatarace detected at parallel region: Allocated rows is 1 data->row_num is 4\n1 (line 205 and line 203)\n",
+            "stderr": "***** file size is 1024\n",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.1971,
+            "output_limited": false,
+            "program_args": [
+              "16",
+              "1"
+            ]
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": false,
+        "total_duration_sec": 0.1982
+      },
+      "detector_result": {
+        "verdict": "RACE",
+        "races_detected": [],
+        "raw_stdout": "MatrixMult_pthreads: Side of the matrix is 16\nMatrixMult_pthreads: Running...\nCreating files\n7  8  2  9  2  3  7  0  6  10  10  3  6  6  1  9  \n6  4  1  3  1  2  3  5  7  5  1  7  7  7  1  4  \n6  5  7  5  1  10  2  7  10  0  10  8  1  6  6  7  \n0  3  6  6  8  9  5  9  4  8  2  2  10  4  3  4  \n9  2  10  9  0  8  8  0  1  4  5  3  9  9  3  8  \n2  1  4  6  1  9  4  1  6  5  3  9  5  7  2  5  \n5  0  1  1  8  1  9  9  3  9  10  3  7  7  10  4  \n0  2  7  4  4  10  5  2  10  4  6  7  9  0  0  5  \n0  2  5  6  2  10  3  1  0  9  4  5  10  7  4  6  \n2  1  5  2  8  0  9  0  0  7  6  3  9  10  9  1  \n1  3  0  6  3  7  4  7  1  2  3  3  2  3  10  7  \n8  2  6  2  1  0  8  1  1  5  7  2  6  1  0  4  \n1  9  1  3  0  10  1  6  7  2  2  4  7  3  0  2  \n1  0  2  2  10  7  10  9  7  10  4  6  7  7  9  6  \n6  8  4  10  2  3  7  0  8  8  8  10  10  8  9  2  \n6  5  8  8  5  6  7  10  10  6  5  3  0  0  7  8  \n\n6  1  5  4  4  4  10  3  0  8  2  10  9  2  3  5  \n7  8  6  2  1  2  0  7  9  5  1  2  4  1  5  6  \n7  10  7  8  7  3  4  0  7  0  6  5  10  6  9  1  \n1  6  4  6  3  0  7  10  0  3  7  4  0  4  0  0  \n5  2  1  9  3  9  2  7  10  8  0  10  2  3  3  9  \n5  7  5  2  10  8  8  1  7  0  6  10  1  9  7  10  \n4  1  8  1  7  4  1  1  2  6  1  8  5  3  2  4  \n5  10  7  2  2  4  2  2  0  10  10  9  4  8  4  3  \n8  8  8  1  5  4  2  0  2  6  5  5  10  4  3  8  \n0  6  8  5  10  7  3  10  1  7  10  3  1  8  7  2  \n2  2  0  7  2  9  1  3  5  0  2  6  10  4  10  8  \n9  1  6  5  4  3  9  1  5  7  7  2  5  0  4  6  \n3  6  9  10  8  4  7  8  8  2  7  3  0  10  2  5  \n7  8  0  8  9  1  9  5  9  4  2  4  9  8  5  7  \n3  2  4  2  8  0  6  2  10  6  5  3  7  6  2  6  \n9  8  6  8  6  3  10  2  10  1  2  10  4  6  10  6  \nMatrixMult_pthreads: Calling MapReduce Scheduler Matrix Multiplication\nTHe number of processors is 16\nAllocated rows is 1 data->row_num is 1\nAllocated rows is 1 data->row_num is 2\nAllocated rows is 1 data->row_num is 3\ndatarace detected at parallel region: Allocated rows is 1 data->row_num is 4\n1 (line 205 and line 203)\n",
+        "raw_stderr": "***** file size is 1024\n",
+        "exit_codes": [
+          80
+        ],
+        "error_reason": null
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "RACE",
+        "verdict_matches": true,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "TP",
+        "discrepancy_feedback": null
+      },
+      "verdict": "RACE",
+      "duration_sec": 0.433
+    }
+  ],
+  "total_duration_sec": 111.9183,
+  "timestamp_utc": "2026-11-30T17:22:06.978481+00:00",
+  "tags": [
+    "pthreads",
+    "race",
+    "Phoenix",
+    "c",
+    "workload:bounded"
+  ],
+  "agent_error": null
+}

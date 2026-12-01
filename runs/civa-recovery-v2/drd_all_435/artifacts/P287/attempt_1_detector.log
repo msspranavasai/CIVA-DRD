@@ -1,0 +1,12 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+[TEST_RESULT: P287.c] Test passed.
+
+[TEST_RESULT: P287.c] Test passed.
+
+--- STDERR ---
+

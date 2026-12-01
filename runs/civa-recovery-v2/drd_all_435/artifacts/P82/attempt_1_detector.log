@@ -1,0 +1,12 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+y[0],y[N-1]:     3  3000
+
+y[0],y[N-1]:     3  3000
+
+--- STDERR ---
+

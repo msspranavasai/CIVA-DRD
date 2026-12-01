@@ -1,0 +1,611 @@
+{
+  "program_id": "P61",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "math.h",
+    "stdlib.h",
+    "omp.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1,
+    0
+  ],
+  "line_to_phase_map": {
+    "107": 1,
+    "108": 1,
+    "109": 1,
+    "110": 1,
+    "111": 1,
+    "112": 1,
+    "113": 1,
+    "122": 0,
+    "123": 0,
+    "124": 0,
+    "125": 0,
+    "127": 1,
+    "128": 1,
+    "130": 1,
+    "131": 1,
+    "133": 1,
+    "134": 1,
+    "135": 1,
+    "137": 1,
+    "138": 1,
+    "139": 1,
+    "140": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 121,
+      "end_line": 140,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_for_private",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_flush",
+    "omp_critical",
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "sum",
+    "sum0"
+  ],
+  "private_variables": [
+    "sum1",
+    "i"
+  ],
+  "line_private_variables": {
+    "1": [
+      "sum1"
+    ],
+    "2": [
+      "sum1"
+    ],
+    "3": [
+      "sum1"
+    ],
+    "4": [
+      "sum1"
+    ],
+    "5": [
+      "sum1"
+    ],
+    "6": [
+      "sum1"
+    ],
+    "7": [
+      "sum1"
+    ],
+    "8": [
+      "sum1"
+    ],
+    "9": [
+      "sum1"
+    ],
+    "10": [
+      "sum1"
+    ],
+    "11": [
+      "sum1"
+    ],
+    "12": [
+      "sum1"
+    ],
+    "13": [
+      "sum1"
+    ],
+    "14": [
+      "sum1"
+    ],
+    "15": [
+      "sum1"
+    ],
+    "16": [
+      "sum1"
+    ],
+    "17": [
+      "sum1"
+    ],
+    "18": [
+      "sum1"
+    ],
+    "19": [
+      "sum1"
+    ],
+    "20": [
+      "sum1"
+    ],
+    "21": [
+      "sum1"
+    ],
+    "22": [
+      "sum1"
+    ],
+    "23": [
+      "sum1"
+    ],
+    "24": [
+      "sum1"
+    ],
+    "25": [
+      "sum1"
+    ],
+    "26": [
+      "sum1"
+    ],
+    "27": [
+      "sum1"
+    ],
+    "28": [
+      "sum1"
+    ],
+    "29": [
+      "sum1"
+    ],
+    "30": [
+      "sum1"
+    ],
+    "31": [
+      "sum1"
+    ],
+    "32": [
+      "sum1"
+    ],
+    "33": [
+      "sum1"
+    ],
+    "34": [
+      "sum1"
+    ],
+    "35": [
+      "sum1"
+    ],
+    "36": [
+      "sum1"
+    ],
+    "37": [
+      "sum1"
+    ],
+    "38": [
+      "sum1"
+    ],
+    "39": [
+      "sum1"
+    ],
+    "40": [
+      "sum1"
+    ],
+    "41": [
+      "sum1"
+    ],
+    "42": [
+      "sum1"
+    ],
+    "43": [
+      "sum1"
+    ],
+    "44": [
+      "sum1"
+    ],
+    "45": [
+      "sum1"
+    ],
+    "46": [
+      "sum1"
+    ],
+    "47": [
+      "sum1"
+    ],
+    "48": [
+      "sum1"
+    ],
+    "49": [
+      "sum1"
+    ],
+    "50": [
+      "sum1"
+    ],
+    "51": [
+      "sum1"
+    ],
+    "52": [
+      "sum1"
+    ],
+    "53": [
+      "sum1"
+    ],
+    "54": [
+      "sum1"
+    ],
+    "55": [
+      "sum1"
+    ],
+    "56": [
+      "sum1"
+    ],
+    "57": [
+      "sum1"
+    ],
+    "58": [
+      "sum1"
+    ],
+    "59": [
+      "sum1"
+    ],
+    "60": [
+      "sum1"
+    ],
+    "61": [
+      "sum1"
+    ],
+    "62": [
+      "sum1"
+    ],
+    "63": [
+      "sum1"
+    ],
+    "64": [
+      "sum1"
+    ],
+    "65": [
+      "sum1"
+    ],
+    "66": [
+      "sum1"
+    ],
+    "67": [
+      "sum1"
+    ],
+    "68": [
+      "sum1"
+    ],
+    "69": [
+      "sum1"
+    ],
+    "70": [
+      "sum1"
+    ],
+    "71": [
+      "sum1"
+    ],
+    "72": [
+      "sum1"
+    ],
+    "73": [
+      "sum1"
+    ],
+    "74": [
+      "sum1"
+    ],
+    "75": [
+      "sum1"
+    ],
+    "76": [
+      "sum1"
+    ],
+    "77": [
+      "sum1"
+    ],
+    "78": [
+      "sum1"
+    ],
+    "79": [
+      "sum1"
+    ],
+    "80": [
+      "sum1"
+    ],
+    "81": [
+      "sum1"
+    ],
+    "82": [
+      "sum1"
+    ],
+    "83": [
+      "sum1"
+    ],
+    "84": [
+      "sum1"
+    ],
+    "85": [
+      "sum1"
+    ],
+    "86": [
+      "sum1"
+    ],
+    "87": [
+      "sum1"
+    ],
+    "88": [
+      "sum1"
+    ],
+    "89": [
+      "sum1"
+    ],
+    "90": [
+      "sum1"
+    ],
+    "91": [
+      "sum1"
+    ],
+    "92": [
+      "sum1"
+    ],
+    "93": [
+      "sum1"
+    ],
+    "94": [
+      "sum1"
+    ],
+    "95": [
+      "sum1"
+    ],
+    "96": [
+      "sum1"
+    ],
+    "97": [
+      "sum1"
+    ],
+    "98": [
+      "sum1"
+    ],
+    "99": [
+      "sum1"
+    ],
+    "100": [
+      "sum1"
+    ],
+    "101": [
+      "sum1"
+    ],
+    "102": [
+      "sum1"
+    ],
+    "103": [
+      "sum1"
+    ],
+    "104": [
+      "sum1"
+    ],
+    "105": [
+      "sum1"
+    ],
+    "106": [
+      "sum1"
+    ],
+    "107": [
+      "sum1"
+    ],
+    "108": [
+      "sum1"
+    ],
+    "109": [
+      "sum1"
+    ],
+    "110": [
+      "sum1"
+    ],
+    "111": [
+      "sum1"
+    ],
+    "112": [
+      "sum1"
+    ],
+    "113": [
+      "sum1"
+    ],
+    "114": [
+      "sum1"
+    ],
+    "115": [
+      "sum1"
+    ],
+    "116": [
+      "sum1"
+    ],
+    "117": [
+      "sum1"
+    ],
+    "118": [
+      "sum1"
+    ],
+    "119": [
+      "sum1"
+    ],
+    "120": [
+      "sum1"
+    ],
+    "121": [
+      "sum1"
+    ],
+    "122": [
+      "sum1"
+    ],
+    "123": [
+      "sum1"
+    ],
+    "124": [
+      "sum1"
+    ],
+    "125": [
+      "sum1"
+    ],
+    "126": [
+      "i",
+      "sum1"
+    ],
+    "127": [
+      "i",
+      "sum1"
+    ],
+    "128": [
+      "i",
+      "sum1"
+    ],
+    "129": [
+      "i",
+      "sum1"
+    ],
+    "130": [
+      "i",
+      "sum1"
+    ],
+    "131": [
+      "i",
+      "sum1"
+    ],
+    "132": [
+      "i",
+      "sum1"
+    ],
+    "133": [
+      "i",
+      "sum1"
+    ],
+    "134": [
+      "i",
+      "sum1"
+    ],
+    "135": [
+      "sum1"
+    ],
+    "136": [
+      "sum1"
+    ],
+    "137": [
+      "sum1"
+    ],
+    "138": [
+      "sum1"
+    ],
+    "139": [
+      "sum1"
+    ],
+    "140": [
+      "sum1"
+    ],
+    "141": [
+      "sum1"
+    ],
+    "142": [
+      "sum1"
+    ],
+    "143": [
+      "sum1"
+    ],
+    "144": [
+      "sum1"
+    ],
+    "145": [
+      "sum1"
+    ],
+    "146": [
+      "sum1"
+    ],
+    "147": [
+      "sum1"
+    ],
+    "148": [
+      "sum1"
+    ],
+    "149": [
+      "sum1"
+    ],
+    "150": [
+      "sum1"
+    ],
+    "151": [
+      "sum1"
+    ],
+    "152": [
+      "sum1"
+    ],
+    "153": [
+      "sum1"
+    ]
+  },
+  "candidate_accesses": [
+    {
+      "variable": "sum0",
+      "expression": "sum0",
+      "access_type": "write",
+      "line_number": 128,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_private"
+    },
+    {
+      "variable": "sum0",
+      "expression": "sum0",
+      "access_type": "read",
+      "line_number": 130,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_private"
+    },
+    {
+      "variable": "sum0",
+      "expression": "sum0",
+      "access_type": "write",
+      "line_number": 130,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_private"
+    },
+    {
+      "variable": "sum0",
+      "expression": "sum0",
+      "access_type": "read",
+      "line_number": 133,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_private"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 138,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_private"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "write",
+      "line_number": 138,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_private"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "sum1 is threadprivate and i is declared locally inside the parallel region; local variables in do_some_work() are private to each thread stack frame.",
+    "sum0 and sum are declared outside the parallel region in test_omp_for_private() and are shared across threads."
+  ]
+}

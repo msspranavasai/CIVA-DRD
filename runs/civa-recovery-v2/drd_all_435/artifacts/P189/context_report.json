@@ -1,0 +1,212 @@
+{
+  "program_id": "P189",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h",
+    "errno.h",
+    "time.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 16,
+      "end_line": 20,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 24,
+      "end_line": 28,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 32,
+      "end_line": 36,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go_parallel_spread",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 40,
+      "end_line": 44,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go_parallel_close",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 48,
+      "end_line": 52,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go_parallel_master",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 133,
+      "end_line": 155,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_omp_task_final",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 140,
+      "end_line": 152,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_omp_task_final",
+      "clauses": [
+        "final"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 145,
+      "end_line": 149,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_omp_task_final",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_single",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "tids",
+    "includedtids",
+    "i",
+    "error"
+  ],
+  "private_variables": [
+    "nthreads",
+    "sleeptime",
+    "myi",
+    "included"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "i",
+      "expression": "i = 0",
+      "access_type": "write",
+      "line_number": 137,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_final"
+    },
+    {
+      "variable": "i",
+      "expression": "i < NUM_TASKS",
+      "access_type": "read",
+      "line_number": 137,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_final"
+    },
+    {
+      "variable": "i",
+      "expression": "i++",
+      "access_type": "write",
+      "line_number": 137,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_final"
+    },
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "read",
+      "line_number": 139,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_final"
+    },
+    {
+      "variable": "i",
+      "expression": "i >= 10",
+      "access_type": "read",
+      "line_number": 140,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_final"
+    },
+    {
+      "variable": "tids",
+      "expression": "tids[myi]",
+      "access_type": "write",
+      "line_number": 142,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_final"
+    },
+    {
+      "variable": "includedtids",
+      "expression": "includedtids[included]",
+      "access_type": "write",
+      "line_number": 148,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_final"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Variables `myi` and `included` are block-scoped inside `#pragma omp single` and outer `#pragma omp task` respectively, making them `firstprivate` by default in their enclosed `#pragma omp task` constructs.",
+    "Arrays `tids` and `includedtids` are declared in `test_omp_task_final()` prior to `#pragma omp parallel`, so they are shared across all threads and explicit tasks.",
+    "No explicit `//phase id:N` comments found; using default phase 1."
+  ]
+}

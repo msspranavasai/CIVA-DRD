@@ -1,0 +1,11 @@
+{
+  "profile": "standard",
+  "program_args": [
+    "-s",
+    "small",
+    "-l",
+    "100",
+    "-t",
+    "4"
+  ]
+}

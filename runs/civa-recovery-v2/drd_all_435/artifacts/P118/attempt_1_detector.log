@@ -1,0 +1,48 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+full4
+part3
+i=1 j=0
+i=1 j=1
+i=2 j=0
+i=2 j=1
+i=1 j=2
+i=1 j=3
+i=2 j=2
+i=2 j=3
+i=1 j=0
+i=1 j=1
+i=2 j=0
+i=2 j=1
+i=1 j=2
+i=1 j=3
+i=2 j=2
+i=2 j=3
+done
+
+full4
+part3
+i=1 j=0
+i=1 j=1
+i=2 j=0
+i=2 j=1
+i=1 j=2
+i=1 j=3
+i=2 j=2
+i=2 j=3
+i=1 j=0
+i=1 j=1
+i=2 j=0
+i=2 j=1
+i=1 j=2
+i=1 j=3
+i=2 j=2
+i=2 j=3
+done
+
+--- STDERR ---
+

@@ -1,0 +1,130 @@
+{
+  "program_id": "P428",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h",
+    "assert.h",
+    "string.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    2,
+    1,
+    0
+  ],
+  "line_to_phase_map": {
+    "13": 2,
+    "19": 2,
+    "20": 2,
+    "21": 2,
+    "22": 2,
+    "23": 2,
+    "24": 2,
+    "25": 2,
+    "26": 2,
+    "27": 2,
+    "45": 1,
+    "46": 1,
+    "47": 1,
+    "48": 1,
+    "49": 1,
+    "50": 1,
+    "51": 1,
+    "52": 1,
+    "53": 1,
+    "54": 1,
+    "55": 1,
+    "56": 1,
+    "57": 1,
+    "58": 1,
+    "59": 0,
+    "60": 0,
+    "61": 1,
+    "62": 1,
+    "63": 2,
+    "64": 2,
+    "65": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 29,
+      "end_line": 32,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "thread1",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 33,
+      "end_line": 38,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "thread2",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 39,
+      "end_line": 44,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "thread3",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 45,
+      "end_line": 58,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "thread0",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "v"
+  ],
+  "private_variables": [
+    "expression",
+    "arg",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "v",
+      "expression": "v[0]",
+      "access_type": "read",
+      "line_number": 63,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "Only lines with explicit //phase id:N comments are included in candidate_accesses per rule."
+  ]
+}

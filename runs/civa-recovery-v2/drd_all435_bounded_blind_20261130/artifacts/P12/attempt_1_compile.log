@@ -1,0 +1,18 @@
+COMMAND: /opt/homebrew/opt/llvm/bin/clang -g -O0 -fopenmp -fopenmp-version=60 -Wno-return-type -Wno-int-conversion -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-implicit-int -Wno-deprecated-declarations -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P12_a1_y3oix_o1/P12.c /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so -L/opt/homebrew/opt/llvm/lib -Wl,-rpath,/opt/homebrew/opt/llvm/lib -Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build -lpthread -lm -o /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P12_a1_y3oix_o1/P12.out
+RETURN_CODE: 0
+SUCCEEDED: True
+DURATION_SEC: 0.1938
+--- STDOUT ---
+
+--- STDERR ---
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P12_a1_y3oix_o1/P12.c:18:7: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+   18 |   i = (int)arg; //phase id:1
+      |       ^~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P12_a1_y3oix_o1/P12.c:53:7: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+   53 |   i = (int)arg; //phase id:1
+      |       ^~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P12_a1_y3oix_o1/P12.c:98:49: warning: cast to 'void *' from smaller integer type 'int' [-Wint-to-void-pointer-cast]
+   98 |     pthread_create(&tids[i], NULL, Philosopher, (void *)(i)); //phase id:1
+      |                                                 ^~~~~~~~~~~
+3 warnings generated.
+

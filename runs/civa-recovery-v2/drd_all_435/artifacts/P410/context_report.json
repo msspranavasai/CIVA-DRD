@@ -1,0 +1,74 @@
+{
+  "program_id": "P410",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "assert.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "173": 0,
+    "174": 0,
+    "175": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 172,
+      "end_line": 175,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_parallel_for_simd_atomic",
+      "clauses": [
+        "shared(x)",
+        "num_threads(TEST_NUM_THREADS_HOST)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "errors",
+    "x"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "x",
+      "expression": "x += 1",
+      "access_type": "read",
+      "line_number": 174,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_parallel_for_simd_atomic"
+    },
+    {
+      "variable": "x",
+      "expression": "x += 1",
+      "access_type": "write",
+      "line_number": 174,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_parallel_for_simd_atomic"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Variable x is explicitly shared across threads and SIMD lanes in '#pragma omp parallel for simd shared(x)' and updated without atomic protection on line 174."
+  ]
+}

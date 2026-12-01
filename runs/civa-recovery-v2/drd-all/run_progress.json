@@ -1,0 +1,18 @@
+{
+  "experiment_id": "drd-all",
+  "status": "interrupted",
+  "total_selected": 435,
+  "completed_selected": 4,
+  "recorded_programs": 4,
+  "current_program_id": "P5",
+  "workers": 1,
+  "active_program_ids": [
+    "P5"
+  ],
+  "verdict_counts": {
+    "COMPILE_ERROR": 1,
+    "NO_RACE": 1,
+    "RACE": 1,
+    "TIMEOUT": 1
+  }
+}

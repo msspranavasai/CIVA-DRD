@@ -1,0 +1,231 @@
+{
+  "program_id": "P21",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "float.h",
+    "math.h",
+    "omp.h",
+    "stdint.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "sys/time.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 678,
+      "end_line": 696,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "run_event_based_simulation",
+      "clauses": [
+        "schedule(dynamic, 1000)",
+        "default(none)",
+        "shared(input, data, verification)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 704,
+      "end_line": 735,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "run_history_based_simulation",
+      "clauses": [
+        "schedule(dynamic, 1000)",
+        "default(none)",
+        "shared(input, data)",
+        "reduction(+ : verification)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1014,
+      "end_line": 1017,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "quickSort_parallel_internal_i_d",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1018,
+      "end_line": 1021,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "quickSort_parallel_internal_i_d",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1030,
+      "end_line": 1036,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "quickSort_parallel_i_d",
+      "clauses": [
+        "num_threads(numThreads)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1071,
+      "end_line": 1074,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "quickSort_parallel_internal_d_i",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1075,
+      "end_line": 1078,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "quickSort_parallel_internal_d_i",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1087,
+      "end_line": 1093,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "quickSort_parallel_d_i",
+      "clauses": [
+        "num_threads(numThreads)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1116,
+      "end_line": 1124,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "run_event_based_simulation_optimization_1",
+      "clauses": [
+        "schedule(dynamic, 1000)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1155,
+      "end_line": 1170,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "run_event_based_simulation_optimization_1",
+      "clauses": [
+        "schedule(dynamic, 100)",
+        "reduction(+ : verification)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "data",
+    "verification",
+    "num_samples_per_mat",
+    "offset"
+  ],
+  "private_variables": [
+    "i",
+    "p",
+    "seed",
+    "E",
+    "mat",
+    "macro_xs",
+    "max",
+    "max_idx",
+    "x",
+    "n_forward",
+    "p_energy",
+    "macro_xs_vector",
+    "j",
+    "left",
+    "right",
+    "cutoff",
+    "tmp",
+    "tmp_v",
+    "pivot"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 686,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "run_event_based_simulation"
+    },
+    {
+      "variable": "verification",
+      "expression": "verification += max_idx + 1",
+      "access_type": "read",
+      "line_number": 695,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "run_event_based_simulation"
+    },
+    {
+      "variable": "verification",
+      "expression": "verification += max_idx + 1",
+      "access_type": "write",
+      "line_number": 695,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "run_event_based_simulation"
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 713,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "run_history_based_simulation"
+    },
+    {
+      "variable": "offset",
+      "expression": "offset",
+      "access_type": "read",
+      "line_number": 1156,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "run_event_based_simulation_optimization_1"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1.",
+    "In run_event_based_simulation (line 678), `verification` is listed in `shared(input, data, verification)` without a reduction clause or synchronization on line 695 (`verification += max_idx + 1;`)."
+  ]
+}

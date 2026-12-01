@@ -1,0 +1,160 @@
+{
+  "program_id": "P145",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "iostream",
+    "math.h",
+    "stdio.h",
+    "stdlib.h",
+    "assert.h",
+    "cstring",
+    "pthread.h",
+    "tbb/blocked_range.h",
+    "tbb/cache_aligned_allocator.h",
+    "tbb/parallel_for.h",
+    "tbb/task_scheduler_init.h",
+    "hooks.h",
+    "time.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 146,
+      "end_line": 167,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "worker",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "NUM_TRIALS",
+    "nThreads",
+    "nSwaptions",
+    "dSumSimSwaptionPrice_global_ptr",
+    "dSumSquareSimSwaptionPrice_global_ptr"
+  ],
+  "private_variables": [
+    "tid",
+    "pdSwaptionPrice",
+    "chunksize",
+    "beg",
+    "end",
+    "i",
+    "arg",
+    "iSuccess",
+    "argc",
+    "argv",
+    "j",
+    "k",
+    "threadIDs",
+    "threadID",
+    "BLOCKSIZE",
+    "b",
+    "pdZ",
+    "randZ",
+    "l",
+    "dTotalShock",
+    "ddelt",
+    "sqrt_ddelt",
+    "s",
+    "pdForward",
+    "pdTotalDrift",
+    "dSumVol",
+    "pdTotalVol",
+    "pdexpRes",
+    "x",
+    "r",
+    "ix",
+    "k1",
+    "dRes",
+    "dStrikeCont",
+    "iSwapVectorLength",
+    "pdDiscountingRatePath",
+    "pdPayoffDiscountFactors",
+    "pdSwapRatePath",
+    "pdSwapDiscountFactors",
+    "pdSwapPayoffs",
+    "iSwapStartTimeIndex",
+    "iSwapTimePoints",
+    "dSwapVectorYears",
+    "dSwaptionPayoff",
+    "dDiscSwaptionPayoff",
+    "dFixedLegValue",
+    "dSumSimSwaptionPrice",
+    "dSumSquareSimSwaptionPrice",
+    "dSimSwaptionMeanPrice",
+    "dSimSwaptionStdError"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "nSwaptions",
+      "expression": "int chunksize = nSwaptions / nThreads;",
+      "access_type": "read",
+      "line_number": 149,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "worker"
+    },
+    {
+      "variable": "nThreads",
+      "expression": "int chunksize = nSwaptions / nThreads;",
+      "access_type": "read",
+      "line_number": 149,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "worker"
+    },
+    {
+      "variable": "nThreads",
+      "expression": "if (tid == nThreads - 1)",
+      "access_type": "read",
+      "line_number": 152,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "worker"
+    },
+    {
+      "variable": "nSwaptions",
+      "expression": "end = nSwaptions;",
+      "access_type": "read",
+      "line_number": 153,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "worker"
+    },
+    {
+      "variable": "NUM_TRIALS",
+      "expression": "NUM_TRIALS",
+      "access_type": "read",
+      "line_number": 161,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "worker"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "No explicit `//phase id:N` comments found; use default phase 0.",
+    "In worker(), end is computed as (tid + 1) * chunksize + 1 for tid < nThreads - 1, overlapping index (tid + 1) * chunksize with the next thread's beg."
+  ]
+}

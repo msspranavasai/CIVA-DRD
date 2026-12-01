@@ -1,0 +1,6 @@
+{
+  "original_source": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P21_P130_P138_P172_P175_blind/artifacts/P172/original_source.cpp",
+  "phase_b_checkpoint": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P21_P130_P138_P172_P175_blind/artifacts/P172/phase_b_augmented.c",
+  "context_checkpoint": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P21_P130_P138_P172_P175_blind/artifacts/P172/context_report.json",
+  "workload": "supplemental -s 5 -i 2; saved Phase A trace"
+}

@@ -1,0 +1,141 @@
+{
+  "program_id": "P244",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "assert.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "173": 0,
+    "174": 0,
+    "175": 0,
+    "176": 0,
+    "177": 0,
+    "178": 0,
+    "191": 1,
+    "192": 1,
+    "193": 1,
+    "194": 1,
+    "196": 1,
+    "197": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 172,
+      "end_line": 178,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_atomic_with_used_enum_value",
+      "clauses": [
+        "num_threads(2)",
+        "default(shared)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 190,
+      "end_line": 197,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_atomic_with_unused_enum_value",
+      "clauses": [
+        "num_threads(TEST_NUM_THREADS_HOST)",
+        "default(shared)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic"
+  ],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "x",
+    "num_threads"
+  ],
+  "private_variables": [],
+  "candidate_accesses": [
+    {
+      "variable": "num_threads",
+      "expression": "num_threads",
+      "access_type": "write",
+      "line_number": 175,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_atomic_with_used_enum_value"
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 177,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_atomic_with_used_enum_value"
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "write",
+      "line_number": 177,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_atomic_with_used_enum_value"
+    },
+    {
+      "variable": "num_threads",
+      "expression": "num_threads",
+      "access_type": "write",
+      "line_number": 193,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_atomic_with_unused_enum_value"
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "atomic_read",
+      "line_number": 196,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_atomic_with_unused_enum_value"
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "atomic_write",
+      "line_number": 196,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_atomic_with_unused_enum_value"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "Explicit phase IDs present on source lines: [0, 1]"
+  ]
+}

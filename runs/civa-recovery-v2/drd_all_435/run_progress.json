@@ -1,0 +1,18 @@
+{
+  "experiment_id": "drd_all_435",
+  "status": "complete",
+  "total_selected": 435,
+  "completed_selected": 435,
+  "recorded_programs": 435,
+  "current_program_id": null,
+  "workers": 4,
+  "active_program_ids": [],
+  "verdict_counts": {
+    "COMPILE_ERROR": 9,
+    "NO_RACE": 189,
+    "RACE": 215,
+    "RUNTIME_ERROR": 10,
+    "TIMEOUT": 5,
+    "VALIDATION_ERROR": 7
+  }
+}

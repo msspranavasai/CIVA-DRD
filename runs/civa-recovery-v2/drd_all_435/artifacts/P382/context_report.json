@@ -1,0 +1,67 @@
+{
+  "program_id": "P382",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 181,
+      "end_line": 189,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_taskloop_firstprivate",
+      "clauses": [
+        "num_threads(NUM_THREADS)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 184,
+      "end_line": 187,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_taskloop_firstprivate",
+      "clauses": [
+        "firstprivate(private_var)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "task_vals"
+  ],
+  "private_variables": [
+    "private_var",
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "task_vals",
+      "expression": "task_vals[i]",
+      "access_type": "write",
+      "line_number": 186,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1.",
+    "`#pragma omp taskloop` at line 184 is executed inside `#pragma omp parallel` without `#pragma omp single` or `#pragma omp master`, causing every thread in the parallel region to generate a taskloop writing to `task_vals[i]`."
+  ]
+}

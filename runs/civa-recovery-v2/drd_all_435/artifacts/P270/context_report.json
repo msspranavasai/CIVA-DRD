@@ -1,0 +1,109 @@
+{
+  "program_id": "P270",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "math.h",
+    "omp.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "180": 0,
+    "182": 1,
+    "183": 1,
+    "184": 1,
+    "185": 1,
+    "187": 2,
+    "188": 2,
+    "189": 2,
+    "190": 2,
+    "191": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 179,
+      "end_line": 191,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "test_case",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "x",
+    "y",
+    "errors",
+    "test_x",
+    "test_y",
+    "xy_memspace",
+    "xy_traits"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "x",
+      "expression": "x[i]",
+      "access_type": "write",
+      "line_number": 183,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_case"
+    },
+    {
+      "variable": "y",
+      "expression": "y[i]",
+      "access_type": "write",
+      "line_number": 184,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_case"
+    },
+    {
+      "variable": "x",
+      "expression": "x[i]",
+      "access_type": "write",
+      "line_number": 188,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_case"
+    },
+    {
+      "variable": "y",
+      "expression": "y[i]",
+      "access_type": "write",
+      "line_number": 189,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_case"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]"
+  ]
+}

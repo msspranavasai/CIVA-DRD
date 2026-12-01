@@ -1,0 +1,10 @@
+VERDICT: RUNTIME_ERROR
+EXIT_CODES: [1]
+ERROR_REASON: Process failed with return code 1.
+RACES_DETECTED (0):
+
+--- STDOUT ---
+	a[0] = -1610271784, b[0] = 0
+
+--- STDERR ---
+

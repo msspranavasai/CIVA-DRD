@@ -1,0 +1,27 @@
+COMMAND: /opt/homebrew/opt/llvm/bin/clang++ -g -O0 -fopenmp -fopenmp-version=60 -Wno-return-type -Wno-deprecated-declarations -Wno-writable-strings -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a4_8_i8gayi/P172.cpp /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so -L/opt/homebrew/opt/llvm/lib -Wl,-rpath,/opt/homebrew/opt/llvm/lib -Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build -lpthread -lm -o /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a4_8_i8gayi/P172.out
+RETURN_CODE: 1
+SUCCEEDED: False
+DURATION_SEC: 0.3604
+--- STDOUT ---
+
+--- STDERR ---
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a4_8_i8gayi/P172.cpp:1401:28: error: 'm_symmX' is a private member of 'Domain'
+ 1401 |         drace_read(&domain.m_symmX[i], omp_get_thread_num(), 9, 1128);
+      |                            ^
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a4_8_i8gayi/P172.cpp:294:24: note: declared private here
+  294 |   std::vector<Index_t> m_symmX;
+      |                        ^
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a4_8_i8gayi/P172.cpp:1409:28: error: 'm_symmY' is a private member of 'Domain'
+ 1409 |         drace_read(&domain.m_symmY[i], omp_get_thread_num(), 9, 1134);
+      |                            ^
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a4_8_i8gayi/P172.cpp:295:24: note: declared private here
+  295 |   std::vector<Index_t> m_symmY;
+      |                        ^
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a4_8_i8gayi/P172.cpp:1417:28: error: 'm_symmZ' is a private member of 'Domain'
+ 1417 |         drace_read(&domain.m_symmZ[i], omp_get_thread_num(), 9, 1140);
+      |                            ^
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a4_8_i8gayi/P172.cpp:296:24: note: declared private here
+  296 |   std::vector<Index_t> m_symmZ;
+      |                        ^
+3 errors generated.
+

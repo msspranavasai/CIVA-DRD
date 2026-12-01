@@ -1,0 +1,137 @@
+{
+  "program_id": "P79",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "omp.h",
+    "stdio.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "35": 0,
+    "37": 1,
+    "38": 1,
+    "39": 1,
+    "40": 1,
+    "42": 2,
+    "43": 2,
+    "44": 2,
+    "45": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 20,
+      "end_line": 31,
+      "phase_ids": [],
+      "function_name": "main",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 34,
+      "end_line": 45,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "main",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "nteams_required",
+    "max_thrds",
+    "sp_x",
+    "sp_y",
+    "sp_a",
+    "dp_x",
+    "dp_y",
+    "dp_a"
+  ],
+  "private_variables": [
+    "tm_id",
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "dp_x",
+      "expression": "dp_x[i]",
+      "access_type": "write",
+      "line_number": 38,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "dp_y",
+      "expression": "dp_y[i]",
+      "access_type": "write",
+      "line_number": 39,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "dp_a",
+      "expression": "dp_a",
+      "access_type": "read",
+      "line_number": 43,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "dp_x",
+      "expression": "dp_x[i]",
+      "access_type": "read",
+      "line_number": 43,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "dp_y",
+      "expression": "dp_y[i]",
+      "access_type": "read",
+      "line_number": 43,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "dp_x",
+      "expression": "dp_x[i]",
+      "access_type": "write",
+      "line_number": 43,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]"
+  ]
+}

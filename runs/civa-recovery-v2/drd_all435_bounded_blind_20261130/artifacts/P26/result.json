@@ -1,0 +1,175 @@
+{
+  "experiment_id": "drd_all435_bounded_blind_20261130",
+  "program_id": "P26",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P26.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.1-windowed",
+  "phase_a_executed": false,
+  "phase_b_source_path": null,
+  "source_map_path": null,
+  "final_instrumented_source_path": null,
+  "first_attempt_verdict": "VALIDATION_ERROR",
+  "final_verdict": "AGENT_ERROR",
+  "total_attempts": 1,
+  "repair_attempts_used": 0,
+  "compile_succeeded": false,
+  "validation_passed": false,
+  "runtime_succeeded": false,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "Proxy"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "VALIDATION_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "AGENT_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `AGENT_ERROR` whereas expected verdict is `RACE`."
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all435_bounded_blind_20261130",
+      "program_id": "P26",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "170e2e348ace0119",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P26/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "incomplete": false,
+        "used_fallback": false,
+        "agent_error": null,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "phase_id_preservation",
+            "line_number": null,
+            "message": "Instrumented calls use phase IDs [1] that do not exist in Phase B source phases [0]."
+          }
+        ],
+        "summary": "Found 1 validation error(s): Instrumented calls use phase IDs [1] that do not exist in Phase B source phases [0].",
+        "suggested_fixes": [
+          "Instrumented calls use phase IDs [1] that do not exist in Phase B source phases [0]."
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 91,
+              "memory_event_calls": 91
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": false,
+            "errors": [
+              "Instrumented calls use phase IDs [1] that do not exist in Phase B source phases [0]."
+            ],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0
+              ],
+              "instrumented_comment_phases": [
+                0
+              ],
+              "call_phase_arguments": [
+                0,
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 7,
+                "task": 4,
+                "single": 2
+              },
+              "instrumented_pragmas": {
+                "parallel": 7,
+                "task": 4,
+                "single": 2
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 51,
+              "inserted_memory_calls_count": 91
+            }
+          }
+        },
+        "all_errors": [
+          "Instrumented calls use phase IDs [1] that do not exist in Phase B source phases [0]."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.1408
+    }
+  ],
+  "total_duration_sec": 300.0069,
+  "timestamp_utc": "2026-11-30T17:16:32.194838+00:00",
+  "tags": [
+    "openmp",
+    "race",
+    "Proxy",
+    "c",
+    "budget:exhausted"
+  ],
+  "agent_error": "ProgramBudgetExceeded: Program exceeded its 300s total budget during review and validation."
+}

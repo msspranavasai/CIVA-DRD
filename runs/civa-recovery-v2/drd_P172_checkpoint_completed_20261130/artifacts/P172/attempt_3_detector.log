@@ -1,0 +1,52 @@
+VERDICT: RACE
+EXIT_CODES: [0, 80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 32 (line 2141 and line 2142)
+    phase 32: /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P21_P130_P138_P172_P175_blind/artifacts/P172/phase_b_augmented.c:2141 & /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P21_P130_P138_P172_P175_blind/artifacts/P172/phase_b_augmented.c:2142
+--- STDOUT ---
+Running problem size 5^3 per domain until completion
+Num processors: 1
+Num threads: 4
+Total number of elements: 125 
+
+To run other sizes, use -s <integer>.
+To run a fixed number of iterations, use -i <integer>.
+To run a more or less balanced region set, use -b <integer>.
+To change the relative costs of regions, use -c <integer>.
+To print out progress, use -p
+To write an output file for VisIt, use -v
+See help (-h) for more options
+
+Run completed:
+   Problem size        =  5
+   MPI tasks           =  1
+   Iteration count     =  2
+   Final Origin Energy =  4.756336e+04
+   Testing Plane 0 of Energy Array on rank 0:
+        MaxAbsDiff   = 2.735590e-13
+        TotalAbsDiff = 2.735590e-13
+        MaxRelDiff   = 1.252017e-14
+
+Elapsed time         =       0.26 (s)
+Grind time (us/z/c)  =   1034.404 (per dom)  (  0.258601 overall)
+FOM                  = 0.96674027 (z/s)
+
+
+Running problem size 5^3 per domain until completion
+Num processors: 1
+Num threads: 4
+Total number of elements: 125 
+
+To run other sizes, use -s <integer>.
+To run a fixed number of iterations, use -i <integer>.
+To run a more or less balanced region set, use -b <integer>.
+To change the relative costs of regions, use -c <integer>.
+To print out progress, use -p
+To write an output file for VisIt, use -v
+See help (-h) for more options
+
+datarace detected at parallel region: 32 (line 2141 and line 2142)
+
+--- STDERR ---
+

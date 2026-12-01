@@ -1,0 +1,206 @@
+{
+  "program_id": "P221",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "line_to_phase_map": {
+    "112": 0,
+    "113": 1,
+    "114": 1,
+    "125": 2,
+    "126": 3,
+    "127": 3,
+    "138": 4,
+    "139": 5,
+    "140": 5,
+    "152": 6,
+    "154": 7,
+    "155": 7,
+    "156": 7,
+    "158": 7,
+    "159": 7,
+    "160": 7,
+    "161": 7,
+    "168": 8,
+    "169": 9,
+    "170": 9
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 111,
+      "end_line": 114,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_parallel_copyin",
+      "clauses": [
+        "copyin(x1)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 124,
+      "end_line": 127,
+      "phase_ids": [
+        2,
+        3
+      ],
+      "function_name": "test_omp_parallel_for_copyin",
+      "clauses": [
+        "copyin(x2)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 137,
+      "end_line": 140,
+      "phase_ids": [
+        4,
+        5
+      ],
+      "function_name": "test_omp_parallel_for_simd_copyin",
+      "clauses": [
+        "copyin(x3)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 151,
+      "end_line": 161,
+      "phase_ids": [
+        6,
+        7
+      ],
+      "function_name": "test_omp_parallel_sections_copyin",
+      "clauses": [
+        "copyin(x4)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 167,
+      "end_line": 170,
+      "phase_ids": [
+        8,
+        9
+      ],
+      "function_name": "test_omp_parallel_master_copyin",
+      "clauses": [
+        "copyin(x5)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_master",
+    "omp_sections"
+  ],
+  "shared_variables": [
+    "a",
+    "b"
+  ],
+  "private_variables": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "i",
+    "sum",
+    "num_failed"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "a",
+      "expression": "a[i]",
+      "access_type": "write",
+      "line_number": 113,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_copyin"
+    },
+    {
+      "variable": "a",
+      "expression": "a[i]",
+      "access_type": "write",
+      "line_number": 126,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_for_copyin"
+    },
+    {
+      "variable": "a",
+      "expression": "a[i]",
+      "access_type": "write",
+      "line_number": 139,
+      "phase_id": 5,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_for_simd_copyin"
+    },
+    {
+      "variable": "a",
+      "expression": "a",
+      "access_type": "write",
+      "line_number": 155,
+      "phase_id": 7,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_copyin"
+    },
+    {
+      "variable": "b",
+      "expression": "b",
+      "access_type": "write",
+      "line_number": 159,
+      "phase_id": 7,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_copyin"
+    },
+    {
+      "variable": "a",
+      "expression": "a[i]",
+      "access_type": "write",
+      "line_number": 169,
+      "phase_id": 9,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_master_copyin"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Variables x1, x2, x3, x4, x5 are declared threadprivate and copied in via copyin(...), so they are excluded from shared candidate_accesses.",
+    "Explicit phase IDs present on source lines: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  ]
+}

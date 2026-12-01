@@ -15,6 +15,7 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Experiment outputs
-runs/
+# Experiment outputs; only curated version snapshots are tracked
+runs/*
+!runs/civa-recovery-v2/
 backups/

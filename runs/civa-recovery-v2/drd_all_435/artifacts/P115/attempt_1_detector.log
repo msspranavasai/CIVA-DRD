@@ -1,0 +1,18 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+philosopher 2 thinks 
+philosopher 1 thinks 
+philosopher 0 thinks 
+philosopher 3 thinks
+
+philosopher 2 thinks 
+philosopher 1 thinks 
+philosopher 0 thinks 
+philosopher 3 thinks
+
+--- STDERR ---
+

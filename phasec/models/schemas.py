@@ -335,6 +335,8 @@ class ModelConfig(BaseModel):
 
 class SourceContextConfig(BaseModel):
     enabled: bool = False
+    compiler_private_scopes: bool = False
+    deterministic_read_repairs: bool = False
     context_llm_budget_sec: float = Field(default=90.0, gt=0, allow_inf_nan=False)
     # Character budgets are conservative, tokenizer-independent bounds.
     inline_max_chars: int = Field(default=24000, ge=1000)

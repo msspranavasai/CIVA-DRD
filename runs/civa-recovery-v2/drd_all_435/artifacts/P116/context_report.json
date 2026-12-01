@@ -1,0 +1,90 @@
+{
+  "program_id": "P116",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "113": 0,
+    "115": 0,
+    "116": 0,
+    "120": 1,
+    "121": 1,
+    "122": 1,
+    "123": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 112,
+      "end_line": 116,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_omp_parallel_num_threads",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 119,
+      "end_line": 123,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_omp_parallel_num_threads",
+      "clauses": [
+        "reduction(+ : num_failed)",
+        "num_threads(threads)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_master"
+  ],
+  "shared_variables": [
+    "threads",
+    "max_threads"
+  ],
+  "private_variables": [
+    "num_failed"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "max_threads",
+      "expression": "max_threads",
+      "access_type": "write",
+      "line_number": 115,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_num_threads"
+    },
+    {
+      "variable": "threads",
+      "expression": "threads",
+      "access_type": "read",
+      "line_number": 121,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_num_threads"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "num_failed is privatized via reduction(+ : num_failed) on line 119 and excluded from candidate_accesses.",
+    "Explicit phase IDs present on source lines: [0, 1]"
+  ]
+}

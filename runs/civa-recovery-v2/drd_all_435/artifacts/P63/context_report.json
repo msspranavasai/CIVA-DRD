@@ -1,0 +1,127 @@
+{
+  "program_id": "P63",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "120": 0,
+    "121": 0,
+    "122": 0,
+    "123": 0,
+    "125": 0,
+    "126": 0,
+    "128": 0,
+    "130": 0,
+    "131": 0,
+    "132": 0,
+    "133": 1,
+    "135": 1,
+    "136": 1,
+    "137": 1,
+    "138": 1,
+    "139": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 119,
+      "end_line": 139,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_single_private",
+      "clauses": [
+        "private(i)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_flush",
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "nr_threads_in_single",
+    "result",
+    "nr_iterations"
+  ],
+  "private_variables": [
+    "i",
+    "myit",
+    "myresult"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "nr_threads_in_single",
+      "expression": "nr_threads_in_single",
+      "access_type": "read",
+      "line_number": 136,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_private"
+    },
+    {
+      "variable": "result",
+      "expression": "result",
+      "access_type": "read",
+      "line_number": 136,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_private"
+    },
+    {
+      "variable": "result",
+      "expression": "result",
+      "access_type": "write",
+      "line_number": 136,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_private"
+    },
+    {
+      "variable": "nr_iterations",
+      "expression": "nr_iterations",
+      "access_type": "read",
+      "line_number": 137,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_private"
+    },
+    {
+      "variable": "nr_iterations",
+      "expression": "nr_iterations",
+      "access_type": "write",
+      "line_number": 137,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_private"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "myit and myresult are threadprivate; nr_threads_in_single is privatized inside the omp single construct (phase 0) and shared in the critical section (phase 1).",
+    "Explicit phase IDs present on source lines: [0, 1]"
+  ]
+}

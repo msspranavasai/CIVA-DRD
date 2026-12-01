@@ -1,0 +1,513 @@
+{
+  "program_id": "P21",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "float.h",
+    "math.h",
+    "omp.h",
+    "stdint.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "sys/time.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 678,
+      "end_line": 696,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "shared"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 704,
+      "end_line": 735,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "shared",
+        "reduction"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1014,
+      "end_line": 1017,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1018,
+      "end_line": 1021,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1030,
+      "end_line": 1036,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1071,
+      "end_line": 1074,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1075,
+      "end_line": 1078,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1087,
+      "end_line": 1093,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1116,
+      "end_line": 1124,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 1155,
+      "end_line": 1170,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "reduction"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "r",
+    "i",
+    "nthreads",
+    "n_nuclides",
+    "lookups",
+    "avg_n_poles",
+    "avg_n_windows",
+    "numL",
+    "doppler",
+    "particles",
+    "simulation_method",
+    "kernel_id",
+    "T",
+    "F",
+    "start",
+    "end",
+    "n_poles",
+    "length_n_poles",
+    "n_windows",
+    "length_n_windows",
+    "length_poles",
+    "length_windows",
+    "pseudo_K0RS",
+    "length_pseudo_K0RS",
+    "length_num_nucs",
+    "mats",
+    "length_mats",
+    "concs",
+    "length_concs",
+    "max_num_poles",
+    "max_num_windows",
+    "p_energy_samples",
+    "length_p_energy_samples",
+    "mat_samples",
+    "length_mat_samples",
+    "stop",
+    "vhash",
+    "total_resonances",
+    "f",
+    "max_poles",
+    "max_windows",
+    "space",
+    "remainder",
+    "ctr",
+    "v",
+    "default_lookups",
+    "default_particles",
+    "arg",
+    "sim_type",
+    "is_invalid",
+    "num_mats",
+    "mats1",
+    "mats2",
+    "mats3",
+    "mats10",
+    "mats11",
+    "dist",
+    "running",
+    "verification",
+    "p",
+    "micro_xs",
+    "nuc",
+    "sigT",
+    "sigA",
+    "sigF",
+    "sigE",
+    "spacing",
+    "dopp",
+    "phi",
+    "neg_1n",
+    "b",
+    "c",
+    "d",
+    "denom",
+    "x",
+    "y",
+    "j",
+    "tmp",
+    "tmp_v",
+    "cutoff",
+    "sz",
+    "total_sz",
+    "num_samples_per_mat",
+    "offsets",
+    "offset",
+    "total",
+    "data",
+    "input"
+  ],
+  "private_variables": [
+    "argc",
+    "argv",
+    "input",
+    "seed",
+    "i",
+    "j",
+    "version",
+    "s",
+    "width",
+    "a",
+    "m",
+    "num_nucs",
+    "max_num_nucs",
+    "macro_xs",
+    "max",
+    "max_idx",
+    "x",
+    "n",
+    "A",
+    "l",
+    "E",
+    "mat",
+    "macro_xs_vector"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "input",
+      "expression": "input",
+      "access_type": "read",
+      "line_number": 686,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 686,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 691,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 692,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "verification",
+      "expression": "verification",
+      "access_type": "read",
+      "line_number": 695,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "verification",
+      "expression": "verification",
+      "access_type": "write",
+      "line_number": 695,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "input",
+      "expression": "input.lookups",
+      "access_type": "read",
+      "line_number": 708,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "input",
+      "expression": "input",
+      "access_type": "read",
+      "line_number": 713,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data",
+      "expression": "data",
+      "access_type": "read",
+      "line_number": 713,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 718,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 719,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 1016,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1016,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "read",
+      "line_number": 1020,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1020,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1034,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 1073,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1073,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "read",
+      "line_number": 1077,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1077,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "cutoff",
+      "expression": "cutoff",
+      "access_type": "read",
+      "line_number": 1091,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 1165,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 1166,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1.",
+    "Window 1-288: deterministic analysis (TimeoutError).",
+    "Window 289-612: deterministic analysis (RuntimeError).",
+    "Window 613-901: deterministic analysis (RuntimeError).",
+    "Window 902-1197: deterministic analysis (RuntimeError)."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "program_id": "P329",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "174": 0,
+    "175": 0,
+    "177": 0,
+    "178": 0,
+    "179": 0,
+    "180": 0,
+    "182": 0,
+    "183": 0,
+    "184": 0,
+    "186": 0,
+    "187": 0,
+    "188": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 173,
+      "end_line": 188,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_masked",
+      "clauses": [
+        "num_threads"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_masked"
+  ],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "errors",
+    "ct",
+    "total",
+    "threads"
+  ],
+  "private_variables": [
+    "tot",
+    "_test_conditionEval"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "total",
+      "expression": "total",
+      "access_type": "atomic_read",
+      "line_number": 177,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_masked"
+    },
+    {
+      "variable": "errors",
+      "expression": "errors",
+      "access_type": "read",
+      "line_number": 183,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_masked"
+    },
+    {
+      "variable": "errors",
+      "expression": "errors",
+      "access_type": "write",
+      "line_number": 183,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_masked"
+    },
+    {
+      "variable": "ct",
+      "expression": "ct",
+      "access_type": "read",
+      "line_number": 184,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_masked"
+    },
+    {
+      "variable": "ct",
+      "expression": "ct",
+      "access_type": "write",
+      "line_number": 184,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_masked"
+    },
+    {
+      "variable": "total",
+      "expression": "total",
+      "access_type": "atomic_read",
+      "line_number": 186,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_masked"
+    },
+    {
+      "variable": "total",
+      "expression": "total",
+      "access_type": "atomic_write",
+      "line_number": 186,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_masked"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "TEST_TEST_AND_SET_VERBOSE(errors, ...) on line 183 expands to `errors += (_test_conditionEval);`, which performs both a read and a write to `errors` inside `#pragma omp masked`.",
+    "Explicit phase IDs present on source lines: [0]"
+  ]
+}

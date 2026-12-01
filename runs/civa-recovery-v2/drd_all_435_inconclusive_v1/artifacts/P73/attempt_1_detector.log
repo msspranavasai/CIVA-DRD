@@ -1,0 +1,38 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+MiniFE Mini-App, OpenMP Peer Implementation
+Creating OpenMP Thread Pool...
+Counted: 4 threads.
+Running MiniFE Mini-App...
+      creating/filling mesh...0.000361204s, total time: 0.000361204
+generating matrix structure...0.079097s, total time: 0.0794582
+         assembling FE data...0.211064s, total time: 0.290522
+      imposing Dirichlet BC...0.0197949s, total time: 0.310317
+      imposing Dirichlet BC...0.0250409s, total time: 0.335358
+making matrix indices local...0s, total time: 0.335358
+Starting CG solver ... 
+Initial Residual = 11.0289
+Iteration = 20   Residual = 1.23424e-08
+Final Resid Norm: 2.07038e-16
+
+MiniFE Mini-App, OpenMP Peer Implementation
+Creating OpenMP Thread Pool...
+Counted: 4 threads.
+Running MiniFE Mini-App...
+      creating/filling mesh...0.000346899s, total time: 0.000346899
+generating matrix structure...0.0802679s, total time: 0.0806148
+         assembling FE data...0.183595s, total time: 0.26421
+      imposing Dirichlet BC...0.0125031s, total time: 0.276713
+      imposing Dirichlet BC...0.0226169s, total time: 0.29933
+making matrix indices local...0s, total time: 0.29933
+Starting CG solver ... 
+Initial Residual = 11.0289
+Iteration = 20   Residual = 1.23424e-08
+Final Resid Norm: 2.06982e-16
+
+--- STDERR ---
+

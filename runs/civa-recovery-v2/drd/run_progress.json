@@ -1,0 +1,16 @@
+{
+  "experiment_id": "drd",
+  "status": "interrupted",
+  "total_selected": 435,
+  "completed_selected": 2,
+  "recorded_programs": 2,
+  "current_program_id": "P3",
+  "workers": 1,
+  "active_program_ids": [
+    "P3"
+  ],
+  "verdict_counts": {
+    "COMPILE_ERROR": 1,
+    "NO_RACE": 1
+  }
+}

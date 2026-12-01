@@ -1,0 +1,2 @@
+STATUS: EMPTY_TRACE
+WARNING: Phase A failed (EMPTY_TRACE: output_log.txt is empty; exit code 2). No //phase id:N annotations were produced; defaulting unannotated regions to phase 1 (OpenMP) or phase 0 (Pthreads).

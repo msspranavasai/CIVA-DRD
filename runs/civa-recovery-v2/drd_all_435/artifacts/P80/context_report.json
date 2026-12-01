@@ -1,0 +1,119 @@
+{
+  "program_id": "P80",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "string.h",
+    "unistd.h",
+    "stdlib.h",
+    "assert.h",
+    "sched.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "time.h",
+    "omp.h",
+    "papi.h",
+    "papi_counters.list"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "264": 0,
+    "266": 1,
+    "267": 1,
+    "268": 1,
+    "269": 1,
+    "270": 1,
+    "272": 2,
+    "273": 2,
+    "274": 2,
+    "275": 2,
+    "276": 2,
+    "277": 2,
+    "278": 2,
+    "279": 2,
+    "280": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 263,
+      "end_line": 280,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "kernel_syr2k",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_for",
+      "start_line": 265,
+      "end_line": 270,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "kernel_syr2k",
+      "clauses": [
+        "private(j)",
+        "schedule(static)"
+      ]
+    },
+    {
+      "construct_type": "omp_for",
+      "start_line": 271,
+      "end_line": 279,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "kernel_syr2k",
+      "clauses": [
+        "private(j)",
+        "schedule(static)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 366,
+      "end_line": 370,
+      "phase_ids": [],
+      "function_name": "polybench_flush_cache",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "nj"
+  ],
+  "private_variables": [
+    "i",
+    "j"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "nj",
+      "expression": "k < _PB_NJ",
+      "access_type": "read",
+      "line_number": 274,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_syr2k"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "In kernel_syr2k, loop index i is implicitly private to #pragma omp for, j is explicitly private(j), while k is declared before #pragma omp parallel and not listed in private(...), making k shared across threads in phase 2."
+  ]
+}

@@ -1,0 +1,20 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+Start Needleman-Wunsch
+Num of threads: 4
+Processing top-left matrix
+Processing bottom-right matrix
+Total time: 0.003 seconds
+
+Start Needleman-Wunsch
+Num of threads: 4
+Processing top-left matrix
+Processing bottom-right matrix
+Total time: 0.003 seconds
+
+--- STDERR ---
+

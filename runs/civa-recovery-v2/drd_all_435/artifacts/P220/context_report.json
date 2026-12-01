@@ -1,0 +1,114 @@
+{
+  "program_id": "P220",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "string.h",
+    "unistd.h",
+    "stdlib.h",
+    "assert.h",
+    "sched.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "time.h",
+    "omp.h",
+    "papi.h",
+    "papi_counters.list"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "254": 0,
+    "256": 1,
+    "257": 1,
+    "258": 1,
+    "259": 1,
+    "260": 1,
+    "261": 1,
+    "262": 1,
+    "263": 1,
+    "264": 1,
+    "265": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 253,
+      "end_line": 265,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "kernel_gesummv",
+      "clauses": [
+        "private(j)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_for_implicit_barrier"
+  ],
+  "shared_variables": [
+    "tmp"
+  ],
+  "private_variables": [
+    "i",
+    "j"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "tmp",
+      "expression": "tmp[i]",
+      "access_type": "write",
+      "line_number": 257,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[i]",
+      "access_type": "read",
+      "line_number": 260,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[i]",
+      "access_type": "write",
+      "line_number": 260,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[i]",
+      "access_type": "read",
+      "line_number": 263,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Loop induction variable i is implicitly privatized by #pragma omp for and j is explicitly privatized via private(j)."
+  ]
+}

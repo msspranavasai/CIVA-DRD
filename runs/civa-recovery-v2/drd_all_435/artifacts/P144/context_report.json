@@ -1,0 +1,25 @@
+{
+  "program_id": "P144",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "iostream"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "res",
+    "data"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No multi-threaded parallel region exists (`#pragma omp target` without `parallel`, `teams`, or `nowait` executes sequentially with a single thread on the target device and blocks the host thread)."
+  ]
+}

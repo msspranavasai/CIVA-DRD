@@ -1,0 +1,340 @@
+{
+  "program_id": "P32",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "line_to_phase_map": {
+    "142": 0,
+    "143": 0,
+    "144": 0,
+    "154": 1,
+    "155": 1,
+    "156": 1,
+    "171": 2,
+    "172": 2,
+    "173": 2,
+    "188": 3,
+    "189": 3,
+    "190": 3,
+    "199": 4,
+    "200": 4,
+    "201": 4,
+    "215": 5,
+    "216": 5,
+    "217": 5,
+    "226": 6,
+    "227": 6,
+    "228": 6,
+    "238": 7,
+    "239": 7,
+    "240": 7,
+    "249": 8,
+    "250": 8,
+    "251": 8,
+    "260": 9,
+    "261": 9,
+    "262": 9,
+    "270": 10,
+    "271": 10,
+    "272": 10,
+    "281": 11,
+    "282": 11,
+    "283": 11,
+    "291": 12,
+    "292": 12,
+    "293": 12,
+    "303": 13,
+    "304": 13,
+    "305": 13,
+    "314": 14,
+    "315": 14,
+    "316": 14
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 141,
+      "end_line": 144,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(+ : sum)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 153,
+      "end_line": 156,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(- : diff)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 170,
+      "end_line": 173,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(+ : dsum)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 187,
+      "end_line": 190,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(- : ddiff)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 198,
+      "end_line": 201,
+      "phase_ids": [
+        4
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(* : product)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 213,
+      "end_line": 217,
+      "phase_ids": [
+        5
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(&& : logic_and)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 224,
+      "end_line": 228,
+      "phase_ids": [
+        6
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(&& : logic_and)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 236,
+      "end_line": 240,
+      "phase_ids": [
+        7
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(|| : logic_or)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 247,
+      "end_line": 251,
+      "phase_ids": [
+        8
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(|| : logic_or)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 259,
+      "end_line": 262,
+      "phase_ids": [
+        9
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(& : bit_and)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 269,
+      "end_line": 272,
+      "phase_ids": [
+        10
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(& : bit_and)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 280,
+      "end_line": 283,
+      "phase_ids": [
+        11
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(| : bit_or)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 290,
+      "end_line": 293,
+      "phase_ids": [
+        12
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(| : bit_or)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 301,
+      "end_line": 305,
+      "phase_ids": [
+        13
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(^ : exclusiv_bit_or)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 312,
+      "end_line": 316,
+      "phase_ids": [
+        14
+      ],
+      "function_name": "test_omp_parallel_for_reduction",
+      "clauses": [
+        "schedule(dynamic, 1)",
+        "private(i)",
+        "reduction(^ : exclusiv_bit_or)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "dt",
+    "logics"
+  ],
+  "private_variables": [
+    "i",
+    "sum",
+    "diff",
+    "dsum",
+    "ddiff",
+    "product",
+    "logic_and",
+    "logic_or",
+    "bit_and",
+    "bit_or",
+    "exclusiv_bit_or"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "dt",
+      "expression": "dt",
+      "access_type": "read",
+      "line_number": 172,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_for_reduction"
+    },
+    {
+      "variable": "dt",
+      "expression": "dt",
+      "access_type": "read",
+      "line_number": 189,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_for_reduction"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "All reduction variables (sum, diff, dsum, ddiff, product, logic_and, logic_or, bit_and, bit_or, exclusiv_bit_or) and loop counter i are privatized by OpenMP reduction/private clauses and excluded from candidate_accesses.",
+    "Shared variables dt and logics[i] are only read inside their respective parallel regions.",
+    "Explicit phase IDs present on source lines: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]"
+  ]
+}

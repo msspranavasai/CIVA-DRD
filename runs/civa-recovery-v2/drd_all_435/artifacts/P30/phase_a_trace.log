@@ -1,0 +1,22 @@
+COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_dgfgi_gi/prog.cpp:177:15: error: unknown type name 'pthread_barrier_t'
+  177 |               pthread_barrier_t *barrier) {
+      |               ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_dgfgi_gi/prog.cpp:326:14: error: unknown type name 'pthread_barrier_t'
+  326 |              pthread_barrier_t *barrier) {
+      |              ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_dgfgi_gi/prog.cpp:553:11: error: unknown type name 'pthread_barrier_t'
+  553 |           pthread_barrier_t *barrier) {
+      |           ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_dgfgi_gi/prog.cpp:596:25: error: unknown type name 'pthread_barrier_t'
+  596 |                         pthread_barrier_t *barrier) {
+      |                         ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_dgfgi_gi/prog.cpp:661:16: error: unknown type name 'pthread_barrier_t'
+  661 |                pthread_barrier_t *barrier) {
+      |                ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_dgfgi_gi/prog.cpp:894:3: error: unknown type name 'pthread_barrier_t'
+  894 |   pthread_barrier_t *barrier;
+      |   ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_dgfgi_gi/prog.cpp:911:3: error: unknown type name 'pthread_barrier_t'
+  911 |   pthread_barrier_t barrier;
+      |   ^
+7 errors generated.

@@ -1,0 +1,195 @@
+{
+  "program_id": "P282",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h",
+    "assert.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "28": 1,
+    "29": 1,
+    "30": 1,
+    "31": 1,
+    "32": 1,
+    "33": 1,
+    "34": 1,
+    "35": 1,
+    "36": 1,
+    "37": 1,
+    "38": 1,
+    "39": 1,
+    "40": 1,
+    "41": 1,
+    "42": 1,
+    "43": 1,
+    "44": 1,
+    "45": 1,
+    "46": 0,
+    "47": 0,
+    "48": 1,
+    "49": 1,
+    "50": 1,
+    "51": 1,
+    "52": 1,
+    "53": 1,
+    "54": 1,
+    "55": 1,
+    "56": 1,
+    "57": 1,
+    "58": 1,
+    "59": 1,
+    "60": 1,
+    "61": 1,
+    "62": 1,
+    "63": 1,
+    "64": 2,
+    "65": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 28,
+      "end_line": 36,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t1",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 37,
+      "end_line": 45,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t2",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "i",
+    "j"
+  ],
+  "private_variables": [
+    "expression",
+    "arg",
+    "k",
+    "argc",
+    "argv",
+    "id1",
+    "id2",
+    "condI",
+    "condJ"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 32,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "t1"
+    },
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "read",
+      "line_number": 32,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "t1"
+    },
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "write",
+      "line_number": 32,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "t1"
+    },
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "read",
+      "line_number": 41,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "t2"
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "read",
+      "line_number": 41,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "t2"
+    },
+    {
+      "variable": "j",
+      "expression": "j",
+      "access_type": "write",
+      "line_number": 41,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "t2"
+    },
+    {
+      "variable": "i",
+      "expression": "i > 46368",
+      "access_type": "read",
+      "line_number": 51,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "j",
+      "expression": "j > 46368",
+      "access_type": "read",
+      "line_number": 54,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]",
+    "All shared accesses to i and j are enclosed by helper_atomic_begin() and helper_atomic_end() which lock and unlock helper_atomic_mutex."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "program_id": "P320",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h",
+    "unistd.h",
+    "assert.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 34,
+      "end_line": 41,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "thread1",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "pdev"
+  ],
+  "private_variables": [
+    "expression",
+    "arg",
+    "status"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "pdev",
+      "expression": "pdev",
+      "access_type": "write",
+      "line_number": 37,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "thread1"
+    },
+    {
+      "variable": "pdev",
+      "expression": "pdev",
+      "access_type": "write",
+      "line_number": 49,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "module_init"
+    },
+    {
+      "variable": "pdev",
+      "expression": "pdev",
+      "access_type": "read",
+      "line_number": 52,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "module_init"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "No explicit `//phase id:N` comments found; use default phase 0.",
+    "`thread1` is only spawned inside `if (helper_nondet_int())` in `module_init`, where `helper_nondet_int()` returns 0; if spawned, `pdev` is concurrently accessed at lines 37, 49, and 52 (all protected by `helper_atomic_mutex`)."
+  ]
+}

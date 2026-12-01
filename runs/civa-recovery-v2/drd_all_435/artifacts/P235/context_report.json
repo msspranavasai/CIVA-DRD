@@ -1,0 +1,97 @@
+{
+  "program_id": "P235",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 0,
+    "13": 0,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 2,
+    "19": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 4,
+      "end_line": 7,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "thread1",
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 8,
+      "end_line": 11,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "thread2",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join",
+    "__atomic_store_n"
+  ],
+  "shared_variables": [
+    "i"
+  ],
+  "private_variables": [
+    "arg",
+    "id",
+    "id2"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "i",
+      "expression": "__atomic_store_n(&i, 12, __ATOMIC_RELAXED)",
+      "access_type": "atomic_write",
+      "line_number": 5,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread1"
+    },
+    {
+      "variable": "i",
+      "expression": "i",
+      "access_type": "read",
+      "line_number": 9,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "thread2"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]",
+    "Line 5 performs a relaxed atomic store (__atomic_store_n) to shared global variable i in thread1, while line 9 performs a non-atomic read of i in thread2."
+  ]
+}

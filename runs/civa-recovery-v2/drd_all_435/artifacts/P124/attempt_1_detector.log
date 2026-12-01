@@ -1,0 +1,12 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+Calculated: 55  Analytic:55
+
+Calculated: 55  Analytic:55
+
+--- STDERR ---
+

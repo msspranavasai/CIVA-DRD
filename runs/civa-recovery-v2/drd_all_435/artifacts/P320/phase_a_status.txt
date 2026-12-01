@@ -1,0 +1,2 @@
+STATUS: NO_TRACE_FILE
+WARNING: Phase A failed (NO_TRACE_FILE: pri.so wrote no output_log.txt; exit code 0). No //phase id:N annotations were produced; defaulting unannotated regions to phase 1 (OpenMP) or phase 0 (Pthreads).

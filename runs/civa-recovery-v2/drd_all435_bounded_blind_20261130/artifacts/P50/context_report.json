@@ -1,0 +1,203 @@
+{
+  "program_id": "P50",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "omp.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "114": 0,
+    "116": 1,
+    "117": 1,
+    "118": 1,
+    "120": 1,
+    "122": 1,
+    "123": 1,
+    "124": 1,
+    "125": 1,
+    "126": 1,
+    "127": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 113,
+      "end_line": 127,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_test_lock",
+      "clauses": [
+        "shared(lck)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_test_lock",
+    "omp_unset_lock",
+    "omp_flush",
+    "omp_for_barrier"
+  ],
+  "shared_variables": [
+    "nr_threads_in_single",
+    "result",
+    "nr_iterations"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "line_private_variables": {
+    "115": [
+      "i"
+    ],
+    "116": [
+      "i"
+    ],
+    "117": [
+      "i"
+    ],
+    "118": [
+      "i"
+    ],
+    "119": [
+      "i"
+    ],
+    "120": [
+      "i"
+    ],
+    "121": [
+      "i"
+    ],
+    "122": [
+      "i"
+    ],
+    "123": [
+      "i"
+    ],
+    "124": [
+      "i"
+    ],
+    "125": [
+      "i"
+    ],
+    "126": [
+      "i"
+    ]
+  },
+  "candidate_accesses": [
+    {
+      "variable": "nr_threads_in_single",
+      "expression": "nr_threads_in_single++",
+      "access_type": "read",
+      "line_number": 120,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_test_lock"
+    },
+    {
+      "variable": "nr_threads_in_single",
+      "expression": "nr_threads_in_single++",
+      "access_type": "write",
+      "line_number": 120,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_test_lock"
+    },
+    {
+      "variable": "nr_iterations",
+      "expression": "nr_iterations++",
+      "access_type": "read",
+      "line_number": 122,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_test_lock"
+    },
+    {
+      "variable": "nr_iterations",
+      "expression": "nr_iterations++",
+      "access_type": "write",
+      "line_number": 122,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_test_lock"
+    },
+    {
+      "variable": "nr_threads_in_single",
+      "expression": "nr_threads_in_single--",
+      "access_type": "read",
+      "line_number": 123,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_test_lock"
+    },
+    {
+      "variable": "nr_threads_in_single",
+      "expression": "nr_threads_in_single--",
+      "access_type": "write",
+      "line_number": 123,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_test_lock"
+    },
+    {
+      "variable": "result",
+      "expression": "result",
+      "access_type": "read",
+      "line_number": 125,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_test_lock"
+    },
+    {
+      "variable": "nr_threads_in_single",
+      "expression": "nr_threads_in_single",
+      "access_type": "read",
+      "line_number": 125,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_test_lock"
+    },
+    {
+      "variable": "result",
+      "expression": "result = result + nr_threads_in_single",
+      "access_type": "write",
+      "line_number": 125,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_test_lock"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Line 125 updates shared variable 'result' and reads 'nr_threads_in_single' outside the omp_test_lock/omp_unset_lock critical section."
+  ]
+}

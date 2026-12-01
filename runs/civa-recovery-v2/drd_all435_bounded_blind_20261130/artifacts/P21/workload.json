@@ -1,0 +1,13 @@
+{
+  "profile": "bounded",
+  "program_args": [
+    "-s",
+    "small",
+    "-l",
+    "100",
+    "-t",
+    "4"
+  ],
+  "explicit_args": false,
+  "comparison_requirement": "Use identical inputs and thread counts for Archer."
+}

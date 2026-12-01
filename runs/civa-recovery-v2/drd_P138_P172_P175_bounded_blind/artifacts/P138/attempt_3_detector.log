@@ -1,0 +1,50 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+Computing coefficients  completed!
+Computing FFT  completed!
+
+Program             = FFT
+Parameters          = Size=4096
+Model               = OpenMP (using tasks)
+Embedded cut-off    = none
+# of Threads        = 4
+Verification        = Not requested
+Time Program        = 0.021253 seconds
+Execution Date      = 2026/11/30;16:44
+Execution Message   = 
+Architecture        = Darwin-arm64;16
+Load Avg [1:5:15]   = ;;
+Compilation Date    = 2026
+Compilation Message = 
+Compiler            = clang
+Compiler Flags      = -fopenmp
+Linker              = clang
+Linker Flags        = -fopenmp
+
+Computing coefficients  completed!
+Computing FFT  completed!
+
+Program             = FFT
+Parameters          = Size=4096
+Model               = OpenMP (using tasks)
+Embedded cut-off    = none
+# of Threads        = 4
+Verification        = Not requested
+Time Program        = 0.017397 seconds
+Execution Date      = 2026/11/30;16:44
+Execution Message   = 
+Architecture        = Darwin-arm64;16
+Load Avg [1:5:15]   = ;;
+Compilation Date    = 2026
+Compilation Message = 
+Compiler            = clang
+Compiler Flags      = -fopenmp
+Linker              = clang
+Linker Flags        = -fopenmp
+
+--- STDERR ---
+

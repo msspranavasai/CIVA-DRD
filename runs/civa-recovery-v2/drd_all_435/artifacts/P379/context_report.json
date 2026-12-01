@@ -1,0 +1,90 @@
+{
+  "program_id": "P379",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 1,
+    "22": 1,
+    "23": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 10,
+      "end_line": 13,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "t_fun",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "g"
+  ],
+  "private_variables": [
+    "arg",
+    "attr",
+    "id1",
+    "id2",
+    "start_routine",
+    "thread"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "g",
+      "expression": "g",
+      "access_type": "write",
+      "line_number": 11,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_fun"
+    },
+    {
+      "variable": "g",
+      "expression": "g",
+      "access_type": "write",
+      "line_number": 21,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Wrapper my_pthread_create spawns two worker threads executing t_fun concurrently in phase 0."
+  ]
+}

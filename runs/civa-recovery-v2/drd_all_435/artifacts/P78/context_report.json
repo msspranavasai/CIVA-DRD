@@ -1,0 +1,114 @@
+{
+  "program_id": "P78",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "114": 0,
+    "115": 0,
+    "116": 0,
+    "118": 0,
+    "119": 0,
+    "121": 0,
+    "122": 0,
+    "123": 0,
+    "125": 0,
+    "127": 0,
+    "132": 0,
+    "134": 0,
+    "136": 0,
+    "137": 0,
+    "139": 1,
+    "140": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 113,
+      "end_line": 140,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_single_copyprivate",
+      "clauses": [
+        "num_threads(4)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_critical",
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "result",
+    "nr_iterations"
+  ],
+  "private_variables": [
+    "i",
+    "j",
+    "thread"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "nr_iterations",
+      "expression": "nr_iterations++",
+      "access_type": "read",
+      "line_number": 122,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_copyprivate"
+    },
+    {
+      "variable": "nr_iterations",
+      "expression": "nr_iterations++",
+      "access_type": "write",
+      "line_number": 122,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_copyprivate"
+    },
+    {
+      "variable": "result",
+      "expression": "result + j - i",
+      "access_type": "read",
+      "line_number": 136,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_copyprivate"
+    },
+    {
+      "variable": "result",
+      "expression": "result = result + j - i",
+      "access_type": "write",
+      "line_number": 136,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_single_copyprivate"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "j is threadprivate (#pragma omp threadprivate(j)) and i is declared locally inside the parallel region, so both are private.",
+    "result and nr_iterations are shared variables across threads in test_omp_single_copyprivate."
+  ]
+}

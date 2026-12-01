@@ -1,0 +1,403 @@
+{
+  "program_id": "P132",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "libgen.h",
+    "memory.h",
+    "stddef.h",
+    "string.h",
+    "sys/time.h",
+    "sys/resource.h",
+    "sys/utsname.h",
+    "time.h",
+    "unistd.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1
+  ],
+  "line_to_phase_map": {
+    "974": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 551,
+      "end_line": 553,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied",
+        "if"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 554,
+      "end_line": 556,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied",
+        "if"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 557,
+      "end_line": 559,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied",
+        "if"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 560,
+      "end_line": 562,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied",
+        "if"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 563,
+      "end_line": 565,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied",
+        "if"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 566,
+      "end_line": 568,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied",
+        "if"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 569,
+      "end_line": 571,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied",
+        "if"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 703,
+      "end_line": 705,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 706,
+      "end_line": 708,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 709,
+      "end_line": 711,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 712,
+      "end_line": 714,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 715,
+      "end_line": 717,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 718,
+      "end_line": 720,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 721,
+      "end_line": 723,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 870,
+      "end_line": 872,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 873,
+      "end_line": 875,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 876,
+      "end_line": 878,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 879,
+      "end_line": 881,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 882,
+      "end_line": 884,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 885,
+      "end_line": 887,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 888,
+      "end_line": 890,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "OptimizedStrassenMultiply_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 971,
+      "end_line": 974,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "strassen_main_par",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 973,
+      "end_line": 974,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "strassen_main_par",
+      "clauses": [
+        "untied"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_taskwait",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "D",
+    "bots_sequential_flag",
+    "bots_check_flag",
+    "bots_result",
+    "bots_output_format",
+    "bots_print_header",
+    "bots_name",
+    "bots_execname",
+    "bots_parameters",
+    "bots_model",
+    "bots_resources",
+    "bots_exec_date",
+    "bots_exec_message",
+    "bots_comp_date",
+    "bots_comp_message",
+    "bots_cc",
+    "bots_cflags",
+    "bots_ld",
+    "bots_ldflags",
+    "bots_cutoff",
+    "bots_time_program",
+    "bots_time_sequential",
+    "bots_arg_size",
+    "bots_arg_block",
+    "bots_app_cutoff_value",
+    "bots_cutoff_value"
+  ],
+  "private_variables": [
+    "n",
+    "QuadrantSize",
+    "QuadrantSizeInBytes",
+    "Column",
+    "Row",
+    "Depth",
+    "RowWidthC",
+    "RowWidthA",
+    "RowWidthB",
+    "MatrixSize",
+    "TempMatrixOffset",
+    "MatrixOffsetA",
+    "MatrixOffsetB",
+    "Heap",
+    "StartHeap",
+    "RowIncrementA",
+    "RowIncrementB",
+    "RowIncrementC"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "C",
+      "expression": "C",
+      "access_type": "read",
+      "line_number": 974,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "A",
+      "expression": "A",
+      "access_type": "read",
+      "line_number": 974,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "B",
+      "expression": "B",
+      "access_type": "read",
+      "line_number": 974,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1]",
+    "Note: Under MANUAL_CUTOFF (lines 704-708), two concurrent OpenMP tasks pass the same output buffer M2 (instead of M2 and M5) to OptimizedStrassenMultiply_par."
+  ]
+}

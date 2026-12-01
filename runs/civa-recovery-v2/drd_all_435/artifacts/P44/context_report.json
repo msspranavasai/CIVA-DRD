@@ -1,0 +1,151 @@
+{
+  "program_id": "P44",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "115": 0,
+    "116": 0,
+    "117": 0,
+    "118": 0,
+    "120": 1,
+    "121": 1,
+    "122": 1,
+    "123": 1,
+    "124": 1,
+    "126": 1,
+    "127": 1,
+    "128": 1,
+    "129": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 16,
+      "end_line": 20,
+      "phase_ids": [],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 24,
+      "end_line": 28,
+      "phase_ids": [],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 32,
+      "end_line": 36,
+      "phase_ids": [],
+      "function_name": "go_parallel_spread",
+      "clauses": [
+        "proc_bind(spread)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 40,
+      "end_line": 44,
+      "phase_ids": [],
+      "function_name": "go_parallel_close",
+      "clauses": [
+        "proc_bind(close)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 48,
+      "end_line": 52,
+      "phase_ids": [],
+      "function_name": "go_parallel_master",
+      "clauses": [
+        "proc_bind(master)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 114,
+      "end_line": 129,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_for_lastprivate",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_critical",
+    "omp_for_barrier"
+  ],
+  "shared_variables": [
+    "sum",
+    "known_sum",
+    "i0"
+  ],
+  "private_variables": [
+    "sum0",
+    "i",
+    "nthreads",
+    "num_failed"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "i0",
+      "expression": "i0 = i",
+      "access_type": "write",
+      "line_number": 122,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_lastprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "read",
+      "line_number": 127,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_lastprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "write",
+      "line_number": 127,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_lastprivate"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "sum0 is declared threadprivate via `#pragma omp threadprivate(sum0)` and i is block-scoped private inside the parallel region, so both are excluded from shared candidate_accesses.",
+    "i0 is declared outside `#pragma omp parallel` and has no private/lastprivate clause on `#pragma omp for`, making it shared across threads in phase 1.",
+    "sum is shared across threads and updated inside `#pragma omp critical` at line 127 (phase 1)."
+  ]
+}

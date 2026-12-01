@@ -1,0 +1,77 @@
+{
+  "program_id": "P92",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "string.h",
+    "unistd.h",
+    "stdlib.h",
+    "assert.h",
+    "sched.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "time.h",
+    "omp.h",
+    "papi.h",
+    "papi_counters.list"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "255": 0,
+    "256": 0,
+    "257": 0,
+    "258": 0,
+    "259": 0,
+    "260": 0,
+    "261": 0,
+    "262": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 254,
+      "end_line": 262,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "kernel_conv2d",
+      "clauses": [
+        "private(j)",
+        "collapse(2)",
+        "schedule(static)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 342,
+      "end_line": 346,
+      "phase_ids": [],
+      "function_name": "polybench_flush_cache",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_barrier",
+    "omp_master"
+  ],
+  "shared_variables": [
+    "ni",
+    "nj"
+  ],
+  "private_variables": [
+    "i",
+    "j"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Loop variables i and j are privatized via collapse(2) and private(j).",
+    "In-place 2D stencil update on array A inside parallel loop at lines 257-260."
+  ]
+}

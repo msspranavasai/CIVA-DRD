@@ -1,0 +1,346 @@
+{
+  "program_id": "P406",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "assert.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "183": 1,
+    "184": 1,
+    "186": 1,
+    "187": 1,
+    "188": 1,
+    "189": 1,
+    "213": 0,
+    "214": 0,
+    "216": 0,
+    "218": 0,
+    "219": 0,
+    "220": 0,
+    "221": 0,
+    "222": 0,
+    "246": 2,
+    "247": 2,
+    "249": 2,
+    "250": 2,
+    "251": 2,
+    "252": 2,
+    "254": 2,
+    "255": 2,
+    "256": 2,
+    "258": 2,
+    "259": 2,
+    "260": 2,
+    "261": 2,
+    "263": 2,
+    "264": 2,
+    "265": 2,
+    "266": 2,
+    "268": 2,
+    "269": 2,
+    "270": 2,
+    "271": 2,
+    "272": 2,
+    "273": 2,
+    "274": 2,
+    "275": 2,
+    "276": 2,
+    "277": 2,
+    "278": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 182,
+      "end_line": 189,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "testTaskWithFinalSimple",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 185,
+      "end_line": 188,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "testTaskWithFinalSimple",
+      "clauses": [
+        "final(isFinal)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 212,
+      "end_line": 222,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "testNestedTaskWithFinalSimple",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 215,
+      "end_line": 221,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "testNestedTaskWithFinalSimple",
+      "clauses": [
+        "final(1)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 217,
+      "end_line": 220,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "testNestedTaskWithFinalSimple",
+      "clauses": [
+        "shared(id)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 245,
+      "end_line": 278,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "testTaskWithFinalAdvanced",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 248,
+      "end_line": 277,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "testTaskWithFinalAdvanced",
+      "clauses": [
+        "final(1)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 253,
+      "end_line": 261,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "testTaskWithFinalAdvanced",
+      "clauses": [
+        "shared(first_1stchld_task_thrdid, root_id)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 257,
+      "end_line": 260,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "testTaskWithFinalAdvanced",
+      "clauses": [
+        "shared(root_id)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 262,
+      "end_line": 266,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "testTaskWithFinalAdvanced",
+      "clauses": [
+        "shared(first_2ndchld_task_thrdid, root_id)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 267,
+      "end_line": 271,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "testTaskWithFinalAdvanced",
+      "clauses": [
+        "shared(first_3rdchld_task_thrdid, root_id)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task"
+  ],
+  "shared_variables": [
+    "id",
+    "root_id",
+    "first_1stchld_task_thrdid",
+    "first_2ndchld_task_thrdid",
+    "first_3rdchld_task_thrdid",
+    "_test_isOffloadingOn"
+  ],
+  "private_variables": [
+    "first_final_task_thrdid",
+    "errors",
+    "ret",
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "id",
+      "expression": "id",
+      "access_type": "read",
+      "line_number": 219,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testNestedTaskWithFinalSimple"
+    },
+    {
+      "variable": "first_1stchld_task_thrdid",
+      "expression": "first_1stchld_task_thrdid",
+      "access_type": "write",
+      "line_number": 255,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    },
+    {
+      "variable": "root_id",
+      "expression": "root_id",
+      "access_type": "read",
+      "line_number": 256,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    },
+    {
+      "variable": "root_id",
+      "expression": "root_id",
+      "access_type": "read",
+      "line_number": 259,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    },
+    {
+      "variable": "first_2ndchld_task_thrdid",
+      "expression": "first_2ndchld_task_thrdid",
+      "access_type": "write",
+      "line_number": 264,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    },
+    {
+      "variable": "root_id",
+      "expression": "root_id",
+      "access_type": "read",
+      "line_number": 265,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    },
+    {
+      "variable": "first_3rdchld_task_thrdid",
+      "expression": "first_3rdchld_task_thrdid",
+      "access_type": "write",
+      "line_number": 269,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    },
+    {
+      "variable": "root_id",
+      "expression": "root_id",
+      "access_type": "read",
+      "line_number": 270,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    },
+    {
+      "variable": "first_1stchld_task_thrdid",
+      "expression": "first_1stchld_task_thrdid",
+      "access_type": "read",
+      "line_number": 272,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    },
+    {
+      "variable": "first_2ndchld_task_thrdid",
+      "expression": "first_2ndchld_task_thrdid",
+      "access_type": "read",
+      "line_number": 273,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    },
+    {
+      "variable": "first_3rdchld_task_thrdid",
+      "expression": "first_3rdchld_task_thrdid",
+      "access_type": "read",
+      "line_number": 274,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    },
+    {
+      "variable": "root_id",
+      "expression": "root_id",
+      "access_type": "read",
+      "line_number": 275,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithFinalAdvanced"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1, 0, 2]",
+    "Heap arrays A and B are shared across threads in all three parallel regions; tasks explicitly share local task variables (id, root_id, first_1stchld_task_thrdid, first_2ndchld_task_thrdid, first_3rdchld_task_thrdid) via shared(...) clauses."
+  ]
+}

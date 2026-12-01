@@ -1,0 +1,84 @@
+{
+  "program_id": "P55",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "aio.h",
+    "errno.h",
+    "fcntl.h",
+    "signal.h",
+    "stdint.h",
+    "stdio.h",
+    "unistd.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 34,
+      "end_line": 46,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 37,
+      "end_line": 41,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "detach",
+        "if"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 42,
+      "end_line": 43,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 44,
+      "end_line": 45,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_masked",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "data"
+  ],
+  "private_variables": [
+    "sig",
+    "si",
+    "ucontext",
+    "i",
+    "event"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "No explicit `//phase id:N` comments found; use default phase 1."
+  ]
+}

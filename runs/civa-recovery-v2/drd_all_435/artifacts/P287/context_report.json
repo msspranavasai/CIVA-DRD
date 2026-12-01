@@ -1,0 +1,95 @@
+{
+  "program_id": "P287",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "line_to_phase_map": {
+    "182": 0,
+    "184": 1,
+    "185": 1,
+    "186": 1,
+    "187": 1,
+    "188": 1,
+    "189": 1,
+    "221": 2,
+    "222": 2,
+    "223": 2,
+    "224": 2,
+    "226": 3,
+    "227": 3,
+    "228": 3,
+    "229": 3,
+    "230": 3,
+    "231": 3,
+    "232": 3,
+    "233": 3
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 181,
+      "end_line": 189,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_collapse1",
+      "clauses": [
+        "num_threads(TEST_NUM_THREADS_HOST)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 220,
+      "end_line": 233,
+      "phase_ids": [
+        2,
+        3
+      ],
+      "function_name": "test_collapse2",
+      "clauses": [
+        "num_threads(TEST_NUM_THREADS_HOST)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "errors",
+    "num_threads"
+  ],
+  "private_variables": [
+    "x",
+    "y",
+    "z"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "num_threads",
+      "expression": "num_threads",
+      "access_type": "write",
+      "line_number": 223,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_collapse2"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2, 3]"
+  ]
+}

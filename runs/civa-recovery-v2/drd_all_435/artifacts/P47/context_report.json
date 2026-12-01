@@ -1,0 +1,100 @@
+{
+  "program_id": "P47",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "string.h",
+    "unistd.h",
+    "stdlib.h",
+    "assert.h",
+    "sched.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "time.h",
+    "omp.h",
+    "papi.h",
+    "papi_counters.list"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "295": 0,
+    "297": 1,
+    "298": 1,
+    "299": 1,
+    "300": 1,
+    "301": 1,
+    "302": 1,
+    "303": 1,
+    "304": 1,
+    "306": 1,
+    "307": 1,
+    "308": 1,
+    "309": 1,
+    "310": 1,
+    "311": 1,
+    "312": 1,
+    "313": 1,
+    "315": 2,
+    "316": 2,
+    "317": 2,
+    "318": 2,
+    "319": 2,
+    "320": 2,
+    "321": 2,
+    "322": 2,
+    "323": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 294,
+      "end_line": 323,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "kernel_3mm",
+      "clauses": [
+        "private(j, k)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 418,
+      "end_line": 422,
+      "phase_ids": [],
+      "function_name": "polybench_flush_cache",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_barrier",
+    "omp_master"
+  ],
+  "shared_variables": [
+    "ni",
+    "nj",
+    "nk",
+    "nl",
+    "nm"
+  ],
+  "private_variables": [
+    "i",
+    "j",
+    "k"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "Note: The second #pragma omp for loop (lines 305-313, phase 1) uses the nowait clause, meaning threads proceed directly to the third #pragma omp for loop (lines 314-322, phase 2) reading F[k][j] while other threads may still be writing F[i][j]."
+  ]
+}

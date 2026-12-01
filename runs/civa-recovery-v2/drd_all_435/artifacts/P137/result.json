@@ -1,0 +1,255 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P137",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P137.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P137/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P137/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P137/attempt_1_instrumented.c",
+  "first_attempt_verdict": "NO_RACE",
+  "final_verdict": "NO_RACE",
+  "total_attempts": 1,
+  "repair_attempts_used": 0,
+  "compile_succeeded": true,
+  "validation_passed": true,
+  "runtime_succeeded": true,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "NO_RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "NAS"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "NO_RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "TN",
+    "discrepancy_feedback": null
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "NO_RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "TN",
+    "discrepancy_feedback": null
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P137",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "ea31600f76893ba9",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P137/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": true,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 14,
+              "memory_event_calls": 14
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                0,
+                1
+              ],
+              "instrumented_comment_phases": [
+                0,
+                1
+              ],
+              "call_phase_arguments": [
+                0,
+                1
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 3,
+                "critical": 1,
+                "master": 2,
+                "threadprivate": 1
+              },
+              "instrumented_pragmas": {
+                "parallel": 3,
+                "critical": 1,
+                "master": 2,
+                "threadprivate": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 1,
+              "inserted_memory_calls_count": 14
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                0,
+                0
+              ],
+              "verdict": "NO_RACE"
+            }
+          }
+        },
+        "all_errors": [],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:878:22: warning: & has lower precedence than ==; == will be evaluated first [-Wparentheses]\n  878 |       if ((idx >> j) & 0x1 == 1) {\n      |                      ^~~~~~~~~~\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:878:22: note: place parentheses around the '==' expression to silence this warning\n  878 |       if ((idx >> j) & 0x1 == 1) {\n      |                      ^         \n      |                        (       )\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:878:22: note: place parentheses around the & expression to evaluate it first\n  878 |       if ((idx >> j) & 0x1 == 1) {\n      |                      ^\n      |           (               )\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:937:29: warning: format specifies type 'char *' but the argument has type 'const char *' [-Wformat]\n  937 |           sscanf(pos, \"%s\", par->filename);\n      |                        ~~   ^~~~~~~~~~~~~\n      |                        %s\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:1360:17: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]\n 1360 |     if (retCode = WriteViewToDiskCS(avp, avp->tree->root.left, &ordern)) {\n      |         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:1360:17: note: place parentheses around the assignment to silence this warning\n 1360 |     if (retCode = WriteViewToDiskCS(avp, avp->tree->root.left, &ordern)) {\n      |                 ^                                                      \n      |         (                                                              )\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:1360:17: note: use '==' to turn this assignment into an equality comparison\n 1360 |     if (retCode = WriteViewToDiskCS(avp, avp->tree->root.left, &ordern)) {\n      |                 ^\n      |                 ==\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:1968:27: warning: format string is not a string literal (potentially insecure) [-Wformat-security]\n 1968 |   fprintf(adccntlp->logf, msg);\n      |                           ^~~\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:1968:27: note: treat the string as an argument to avoid this\n 1968 |   fprintf(adccntlp->logf, msg);\n      |                           ^\n      |                           \"%s\", \n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:2018:17: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]\n 2018 |     if (retCode = ComputeMemoryFittedView(adccntlp)) {\n      |         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:2018:17: note: place parentheses around the assignment to silence this warning\n 2018 |     if (retCode = ComputeMemoryFittedView(adccntlp)) {\n      |                 ^                                  \n      |         (                                          )\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.c:2018:17: note: use '==' to turn this assignment into an equality comparison\n 2018 |     if (retCode = ComputeMemoryFittedView(adccntlp)) {\n      |                 ^\n      |                 ==\n5 warnings generated.\n",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P137_a1_s44vvyym/P137.out",
+        "duration_sec": 0.2342,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": 0,
+            "stdout": "\n\n NAS Parallel Benchmarks (NPB3.3-OMP) - DC Benchmark\n\n No Paramter file. Using compiled defaults\n********************* ADC paramters\n id\t\t0\n attributes \t5\n measures   \t1\n tuples     \t1000\n class\t\tS\n filename       ADC\n***********************************\n\nGenerateADC: writing 1000 tuples of 5 attributes and 1 measures to ADC.dat.0\nPrime \tGenerator \tSeed\n 421\t 364\t\t 211\n 601\t 412\t\t 301\n 631\t 334\t\t 316\n 701\t 641\t\t 351\n 883\t 108\t\t 442\nBinary ADC file ADC.dat.0 have been generated.\nView sizes are written into ADC.view.sz.0\nEstimated rb-tree size = 75000 \n\nNumber of available threads:  4\n\n*** DC Benchmark Results:\n Benchmark Time   =                0.002\n Input Tuples     =                 1000\n Number of Views  =                   31\n Number of Tasks  =                    4\n Tuples Generated =                29232\n Tuples/s         =          19205497.26\n Checksum         =   4.646202130000e+08\n\n\n DC Benchmark Completed\n Class           =                        S\n Size            =                     1000\n Iterations      =                        1\n Time in seconds =                     0.00\n Total threads   =                        4\n Avail threads   =                        4\n Mop/s total     =                    19.21\n Mop/s/thread    =                     4.80\n Operation type  =         Tuples generated\n Verification    =               SUCCESSFUL\n Version         =                      3.3\n Compile date    =                     2026\n\n Compile options:\n    CC           = clang\n    CLINK        = clang\n    C_LIB        = \n    C_INC        = \n    CFLAGS       = -fopenmp\n    CLINKFLAGS   = -fopenmp\n\n--------------------------------------\n Please send all errors/feedbacks to:\n Center for Manycore Programming\n cmp@aces.snu.ac.kr\n http://aces.snu.ac.kr\n--------------------------------------\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.1922,
+            "output_limited": false,
+            "program_args": []
+          },
+          {
+            "run_index": 2,
+            "return_code": 0,
+            "stdout": "\n\n NAS Parallel Benchmarks (NPB3.3-OMP) - DC Benchmark\n\n No Paramter file. Using compiled defaults\n********************* ADC paramters\n id\t\t0\n attributes \t5\n measures   \t1\n tuples     \t1000\n class\t\tS\n filename       ADC\n***********************************\n\nGenerateADC: writing 1000 tuples of 5 attributes and 1 measures to ADC.dat.0\nPrime \tGenerator \tSeed\n 421\t 364\t\t 211\n 601\t 412\t\t 301\n 631\t 334\t\t 316\n 701\t 641\t\t 351\n 883\t 108\t\t 442\nBinary ADC file ADC.dat.0 have been generated.\nView sizes are written into ADC.view.sz.0\nEstimated rb-tree size = 75000 \n\nNumber of available threads:  4\n\n*** DC Benchmark Results:\n Benchmark Time   =                0.001\n Input Tuples     =                 1000\n Number of Views  =                   31\n Number of Tasks  =                    4\n Tuples Generated =                29232\n Tuples/s         =          20805683.78\n Checksum         =   4.646202130000e+08\n\n\n DC Benchmark Completed\n Class           =                        S\n Size            =                     1000\n Iterations      =                        1\n Time in seconds =                     0.00\n Total threads   =                        4\n Avail threads   =                        4\n Mop/s total     =                    20.81\n Mop/s/thread    =                     5.20\n Operation type  =         Tuples generated\n Verification    =               SUCCESSFUL\n Version         =                      3.3\n Compile date    =                     2026\n\n Compile options:\n    CC           = clang\n    CLINK        = clang\n    C_LIB        = \n    C_INC        = \n    CFLAGS       = -fopenmp\n    CLINKFLAGS   = -fopenmp\n\n--------------------------------------\n Please send all errors/feedbacks to:\n Center for Manycore Programming\n cmp@aces.snu.ac.kr\n http://aces.snu.ac.kr\n--------------------------------------\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.0282,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": false,
+        "total_duration_sec": 0.222
+      },
+      "detector_result": {
+        "verdict": "NO_RACE",
+        "races_detected": [],
+        "raw_stdout": "\n\n NAS Parallel Benchmarks (NPB3.3-OMP) - DC Benchmark\n\n No Paramter file. Using compiled defaults\n********************* ADC paramters\n id\t\t0\n attributes \t5\n measures   \t1\n tuples     \t1000\n class\t\tS\n filename       ADC\n***********************************\n\nGenerateADC: writing 1000 tuples of 5 attributes and 1 measures to ADC.dat.0\nPrime \tGenerator \tSeed\n 421\t 364\t\t 211\n 601\t 412\t\t 301\n 631\t 334\t\t 316\n 701\t 641\t\t 351\n 883\t 108\t\t 442\nBinary ADC file ADC.dat.0 have been generated.\nView sizes are written into ADC.view.sz.0\nEstimated rb-tree size = 75000 \n\nNumber of available threads:  4\n\n*** DC Benchmark Results:\n Benchmark Time   =                0.002\n Input Tuples     =                 1000\n Number of Views  =                   31\n Number of Tasks  =                    4\n Tuples Generated =                29232\n Tuples/s         =          19205497.26\n Checksum         =   4.646202130000e+08\n\n\n DC Benchmark Completed\n Class           =                        S\n Size            =                     1000\n Iterations      =                        1\n Time in seconds =                     0.00\n Total threads   =                        4\n Avail threads   =                        4\n Mop/s total     =                    19.21\n Mop/s/thread    =                     4.80\n Operation type  =         Tuples generated\n Verification    =               SUCCESSFUL\n Version         =                      3.3\n Compile date    =                     2026\n\n Compile options:\n    CC           = clang\n    CLINK        = clang\n    C_LIB        = \n    C_INC        = \n    CFLAGS       = -fopenmp\n    CLINKFLAGS   = -fopenmp\n\n--------------------------------------\n Please send all errors/feedbacks to:\n Center for Manycore Programming\n cmp@aces.snu.ac.kr\n http://aces.snu.ac.kr\n--------------------------------------\n\n\n\n NAS Parallel Benchmarks (NPB3.3-OMP) - DC Benchmark\n\n No Paramter file. Using compiled defaults\n********************* ADC paramters\n id\t\t0\n attributes \t5\n measures   \t1\n tuples     \t1000\n class\t\tS\n filename       ADC\n***********************************\n\nGenerateADC: writing 1000 tuples of 5 attributes and 1 measures to ADC.dat.0\nPrime \tGenerator \tSeed\n 421\t 364\t\t 211\n 601\t 412\t\t 301\n 631\t 334\t\t 316\n 701\t 641\t\t 351\n 883\t 108\t\t 442\nBinary ADC file ADC.dat.0 have been generated.\nView sizes are written into ADC.view.sz.0\nEstimated rb-tree size = 75000 \n\nNumber of available threads:  4\n\n*** DC Benchmark Results:\n Benchmark Time   =                0.001\n Input Tuples     =                 1000\n Number of Views  =                   31\n Number of Tasks  =                    4\n Tuples Generated =                29232\n Tuples/s         =          20805683.78\n Checksum         =   4.646202130000e+08\n\n\n DC Benchmark Completed\n Class           =                        S\n Size            =                     1000\n Iterations      =                        1\n Time in seconds =                     0.00\n Total threads   =                        4\n Avail threads   =                        4\n Mop/s total     =                    20.81\n Mop/s/thread    =                     5.20\n Operation type  =         Tuples generated\n Verification    =               SUCCESSFUL\n Version         =                      3.3\n Compile date    =                     2026\n\n Compile options:\n    CC           = clang\n    CLINK        = clang\n    C_LIB        = \n    C_INC        = \n    CFLAGS       = -fopenmp\n    CLINKFLAGS   = -fopenmp\n\n--------------------------------------\n Please send all errors/feedbacks to:\n Center for Manycore Programming\n cmp@aces.snu.ac.kr\n http://aces.snu.ac.kr\n--------------------------------------\n",
+        "raw_stderr": "",
+        "exit_codes": [
+          0,
+          0
+        ],
+        "error_reason": null
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "NO_RACE",
+        "predicted_verdict": "NO_RACE",
+        "verdict_matches": true,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "TN",
+        "discrepancy_feedback": null
+      },
+      "verdict": "NO_RACE",
+      "duration_sec": 0.5768
+    }
+  ],
+  "total_duration_sec": 321.4275,
+  "timestamp_utc": "2026-11-30T19:12:21.742871+00:00",
+  "tags": [
+    "openmp",
+    "no_race",
+    "NAS",
+    "c"
+  ],
+  "agent_error": null
+}

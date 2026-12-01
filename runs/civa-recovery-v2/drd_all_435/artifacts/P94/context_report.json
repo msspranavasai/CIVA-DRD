@@ -1,0 +1,100 @@
+{
+  "program_id": "P94",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1
+  ],
+  "line_to_phase_map": {
+    "20": 1,
+    "21": 1,
+    "23": 1,
+    "24": 1,
+    "25": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 18,
+      "end_line": 25,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 22,
+      "end_line": 23,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "depend"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 39,
+      "end_line": 44,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "my_func",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_task",
+    "omp_taskwait"
+  ],
+  "shared_variables": [
+    "M",
+    "v",
+    "check_value"
+  ],
+  "private_variables": [
+    "i",
+    "j",
+    "h",
+    "k",
+    "check_value"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "M",
+      "expression": "M",
+      "access_type": "read",
+      "line_number": 23,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "v",
+      "expression": "v[h]",
+      "access_type": "read",
+      "line_number": 23,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1]",
+    "Nested task accesses in my_func (line 42: M[(i + j) * N_COLS + k] *= v[k]) do not carry //phase id:N annotations and are executed inside tasks spawned from line 23 (phase 1)."
+  ]
+}

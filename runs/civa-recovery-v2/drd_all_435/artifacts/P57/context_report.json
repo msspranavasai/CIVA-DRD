@@ -1,0 +1,241 @@
+{
+  "program_id": "P57",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "string.h",
+    "unistd.h",
+    "stdlib.h",
+    "assert.h",
+    "sched.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "time.h",
+    "omp.h",
+    "papi.h",
+    "papi_counters.list"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "323": 0,
+    "325": 1,
+    "326": 1,
+    "327": 1,
+    "328": 1,
+    "329": 1,
+    "330": 1,
+    "331": 1,
+    "332": 1,
+    "333": 1,
+    "334": 1,
+    "335": 1,
+    "336": 1,
+    "337": 1,
+    "338": 1,
+    "339": 1,
+    "340": 1,
+    "341": 1,
+    "342": 1,
+    "343": 1,
+    "344": 1,
+    "345": 1,
+    "346": 1,
+    "347": 1,
+    "348": 1,
+    "349": 1,
+    "350": 1,
+    "351": 1,
+    "352": 1,
+    "353": 1,
+    "354": 1,
+    "355": 1,
+    "356": 1,
+    "357": 1,
+    "358": 1,
+    "359": 1,
+    "360": 1,
+    "361": 1,
+    "362": 1,
+    "363": 1,
+    "364": 1,
+    "365": 1,
+    "366": 1,
+    "367": 1,
+    "368": 1,
+    "369": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 322,
+      "end_line": 369,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "kernel_fdtd_apml",
+      "clauses": [
+        "private(iy, ix)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "cz",
+    "cxm",
+    "cym",
+    "tmp"
+  ],
+  "private_variables": [
+    "iz",
+    "iy",
+    "ix"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "write",
+      "line_number": 330,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 333,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 335,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "write",
+      "line_number": 339,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 343,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 345,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "write",
+      "line_number": 349,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 353,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 355,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "write",
+      "line_number": 359,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 364,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 366,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "kernel_fdtd_apml"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Loop indices iz, iy, ix are privatized in the #pragma omp for loop on line 324; array elements indexed by iz on the outer dimension are partitioned across threads."
+  ]
+}

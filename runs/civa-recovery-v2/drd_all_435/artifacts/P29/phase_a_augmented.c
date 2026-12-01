@@ -1,0 +1,47 @@
+#include <assert.h>
+#include <pthread.h>
+
+#define NUM_ITE 3
+
+pthread_mutex_t ma;
+int data;
+
+void *thread1(void *arg) { //phase id:1
+  int local1 = 0, local2 = 0; //phase id:1
+  int i; //phase id:1
+
+  for (i = 0; i < NUM_ITE; i++) { //phase id:1
+    data += 5; //phase id:1
+  } //phase id:1
+} //phase id:1
+
+void *thread2(void *arg) { //phase id:1
+  int local3 = 0, local4 = 0; //phase id:1
+  int j; //phase id:1
+
+  for (j = 0; j < NUM_ITE; j++) { //phase id:1
+    pthread_mutex_lock(&ma); //phase id:1
+
+    data += j; //phase id:1
+
+    assert(data % 5 != 2); //phase id:1
+    pthread_mutex_unlock(&ma); //phase id:1
+  } //phase id:1
+} //phase id:1
+
+int main() { //phase id:0
+  pthread_t t_cap; //phase id:0
+  pthread_t t1, t2, t3; //phase id:0
+
+  pthread_mutex_init(&ma, 0); //phase id:0
+
+  data = 10; //phase id:0
+
+  pthread_create(&t1, 0, thread1, 0); //phase id:1
+  pthread_create(&t2, 0, thread2, 0); //phase id:1
+
+  pthread_join(t1, 0); //phase id:1
+  pthread_join(t2, 0); //phase id:1
+
+  return 0; //phase id:2
+} //phase id:2

@@ -1,0 +1,12 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+[TEST_RESULT: P329.c] Test passed on the host.
+
+[TEST_RESULT: P329.c] Test passed on the host.
+
+--- STDERR ---
+

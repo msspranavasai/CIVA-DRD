@@ -1,0 +1,247 @@
+{
+  "program_id": "P182",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1
+  ],
+  "line_to_phase_map": {
+    "6": 1,
+    "8": 1,
+    "10": 1,
+    "12": 1,
+    "14": 1,
+    "16": 1,
+    "18": 1,
+    "19": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 4,
+      "end_line": 19,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 7,
+      "end_line": 8,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "depend(out : c)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 9,
+      "end_line": 10,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "depend(out : a)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 11,
+      "end_line": 12,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "depend(out : b)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 13,
+      "end_line": 14,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "depend(in : a)",
+        "depend(inoutset : c)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 15,
+      "end_line": 16,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "depend(in : b)",
+        "depend(inoutset : c)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 17,
+      "end_line": 18,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "depend(in : c)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "private_variables": [],
+  "candidate_accesses": [
+    {
+      "variable": "c",
+      "expression": "c",
+      "access_type": "write",
+      "line_number": 8,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "a",
+      "expression": "a",
+      "access_type": "write",
+      "line_number": 10,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "b",
+      "expression": "b",
+      "access_type": "write",
+      "line_number": 12,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "a",
+      "expression": "a",
+      "access_type": "read",
+      "line_number": 14,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "c",
+      "expression": "c",
+      "access_type": "read",
+      "line_number": 14,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "c",
+      "expression": "c",
+      "access_type": "write",
+      "line_number": 14,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "b",
+      "expression": "b",
+      "access_type": "read",
+      "line_number": 16,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "c",
+      "expression": "c",
+      "access_type": "read",
+      "line_number": 16,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "c",
+      "expression": "c",
+      "access_type": "write",
+      "line_number": 16,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "c",
+      "expression": "c",
+      "access_type": "read",
+      "line_number": 18,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "d",
+      "expression": "d",
+      "access_type": "write",
+      "line_number": 18,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1]",
+    "Tasks on lines 13-14 and 15-16 both specify depend(inoutset : c), allowing concurrent execution of c += a and c += b."
+  ]
+}

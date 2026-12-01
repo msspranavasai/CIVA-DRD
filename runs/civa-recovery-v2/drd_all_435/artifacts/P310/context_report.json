@@ -1,0 +1,222 @@
+{
+  "program_id": "P310",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 169,
+      "end_line": 199,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "testTaskTransparent",
+      "clauses": [
+        "shared(x)",
+        "num_threads(TEST_NUM_THREADS_HOST)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 173,
+      "end_line": 177,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "testTaskTransparent",
+      "clauses": [
+        "shared(x)",
+        "transparent"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 178,
+      "end_line": 182,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "testTaskTransparent",
+      "clauses": [
+        "shared(x)",
+        "transparent(omp_not_impex)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 183,
+      "end_line": 187,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "testTaskTransparent",
+      "clauses": [
+        "shared(x)",
+        "transparent(omp_import)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 188,
+      "end_line": 192,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "testTaskTransparent",
+      "clauses": [
+        "shared(x)",
+        "transparent(omp_export)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 193,
+      "end_line": 197,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "testTaskTransparent",
+      "clauses": [
+        "shared(x)",
+        "transparent(omp_impex)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_task",
+    "omp_atomic"
+  ],
+  "shared_variables": [
+    "x"
+  ],
+  "private_variables": [
+    "errors"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "x",
+      "expression": "++x",
+      "access_type": "atomic_read",
+      "line_number": 176,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskTransparent"
+    },
+    {
+      "variable": "x",
+      "expression": "++x",
+      "access_type": "atomic_write",
+      "line_number": 176,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskTransparent"
+    },
+    {
+      "variable": "x",
+      "expression": "++x",
+      "access_type": "atomic_read",
+      "line_number": 181,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskTransparent"
+    },
+    {
+      "variable": "x",
+      "expression": "++x",
+      "access_type": "atomic_write",
+      "line_number": 181,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskTransparent"
+    },
+    {
+      "variable": "x",
+      "expression": "++x",
+      "access_type": "atomic_read",
+      "line_number": 186,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskTransparent"
+    },
+    {
+      "variable": "x",
+      "expression": "++x",
+      "access_type": "atomic_write",
+      "line_number": 186,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskTransparent"
+    },
+    {
+      "variable": "x",
+      "expression": "++x",
+      "access_type": "atomic_read",
+      "line_number": 191,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskTransparent"
+    },
+    {
+      "variable": "x",
+      "expression": "++x",
+      "access_type": "atomic_write",
+      "line_number": 191,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskTransparent"
+    },
+    {
+      "variable": "x",
+      "expression": "++x",
+      "access_type": "atomic_read",
+      "line_number": 196,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskTransparent"
+    },
+    {
+      "variable": "x",
+      "expression": "++x",
+      "access_type": "atomic_write",
+      "line_number": 196,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskTransparent"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "No explicit `//phase id:N` comments found; use default phase 1."
+  ]
+}

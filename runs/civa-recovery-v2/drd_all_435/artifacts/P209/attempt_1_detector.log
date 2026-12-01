@@ -1,0 +1,11 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 0 (line 321 and line 321)
+--- STDOUT ---
+Configuration used: cores = 4, boxes1d = 2
+datarace detected at parallel region: 0 (line 321 and line 321)
+
+--- STDERR ---
+

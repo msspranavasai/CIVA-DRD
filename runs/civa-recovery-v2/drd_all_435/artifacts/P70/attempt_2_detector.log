@@ -1,0 +1,20 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+#Output follows this header :
+##Progname Size Blocksize Iteration_time Iterations Threads Time(Mean,sec) startTime endTime Stddev
+P70.out 512 128 4 1 4 0.010912 0 0 nan
+#Experience summarry : avg : 0.010912 :: std : nan :: min : 0.010912 :: max : 0.010912 :: median : 0.010912
+
+
+#Output follows this header :
+##Progname Size Blocksize Iteration_time Iterations Threads Time(Mean,sec) startTime endTime Stddev
+P70.out 512 128 4 1 4 0.010182 0 0 nan
+#Experience summarry : avg : 0.010182 :: std : nan :: min : 0.010182 :: max : 0.010182 :: median : 0.010182
+
+
+--- STDERR ---
+

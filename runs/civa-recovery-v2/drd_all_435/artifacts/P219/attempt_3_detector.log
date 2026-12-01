@@ -1,0 +1,48 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 1 (line 2292 and line 2292)
+--- STDOUT ---
+Mon Nov 30 12:02:10 2026: Starting Initialization
+
+
+Mini-Application Name    : CoMD-openmp
+Mini-Application Version : 1.1
+Platform:
+  hostname: vm
+  kernel name: 'Linux'
+  kernel release: '6.18.44-fc-v114'
+  processor: 'x86_64'
+Build:
+  CC: '/usr/bin/clang'
+  compiler version: 'Ubuntu clang version 18.1.3 (1ubuntu1)'
+  CFLAGS: '-std=c99 -fopenmp -DDOUBLE'
+  LDFLAGS: ''
+  using MPI: false
+  Threading: OpenMP (4 threads) 
+  Double Precision: true
+Run Date/Time: 2026-11-30, 12:02:10
+
+Command Line Parameters:
+  doeam: 0
+  potDir: pots
+  potName: Cu_u6.eam
+  potType: funcfl
+  nx: 20
+  ny: 20
+  nz: 20
+  xproc: 1
+  yproc: 1
+  zproc: 1
+  Lattice constant: -1 Angstroms
+  nSteps: 100
+  printRate: 10
+  Time step: 1 fs
+  Initial Temperature: 600 K
+  Initial Delta: 0 Angstroms
+
+datarace detected at parallel region: 1 (line 2292 and line 2292)
+
+--- STDERR ---
+

@@ -1,0 +1,136 @@
+{
+  "program_id": "P16",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "omp.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "124": 0,
+    "126": 0,
+    "127": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 15,
+      "end_line": 19,
+      "phase_ids": [],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 23,
+      "end_line": 27,
+      "phase_ids": [],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 31,
+      "end_line": 35,
+      "phase_ids": [],
+      "function_name": "go_parallel_spread",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 39,
+      "end_line": 43,
+      "phase_ids": [],
+      "function_name": "go_parallel_close",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 47,
+      "end_line": 51,
+      "phase_ids": [],
+      "function_name": "go_parallel_master",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 120,
+      "end_line": 128,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_omp_nested",
+      "clauses": [
+        "shared"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 123,
+      "end_line": 127,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_omp_nested",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_critical",
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "counter"
+  ],
+  "private_variables": [
+    "nthreads",
+    "i",
+    "num_failed"
+  ],
+  "line_private_variables": {},
+  "candidate_accesses": [
+    {
+      "variable": "counter",
+      "expression": "counter--",
+      "access_type": "read",
+      "line_number": 126,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_nested"
+    },
+    {
+      "variable": "counter",
+      "expression": "counter--",
+      "access_type": "write",
+      "line_number": 126,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_nested"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Line 122 (`counter++;`) has no `//phase id:N` annotation, so only line 126 (`counter--; //phase id:0`) inside the nested parallel region and `#pragma omp critical` is included in `candidate_accesses`.",
+    "Explicit phase IDs present on source lines: [0]"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "program_id": "P268",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1
+  ],
+  "line_to_phase_map": {
+    "193": 1,
+    "195": 1,
+    "196": 1,
+    "197": 1,
+    "198": 1,
+    "199": 1,
+    "201": 1,
+    "202": 1,
+    "203": 1,
+    "204": 1,
+    "205": 1,
+    "206": 1,
+    "207": 1,
+    "208": 1,
+    "209": 1,
+    "210": 1,
+    "211": 1,
+    "212": 1,
+    "213": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 191,
+      "end_line": 213,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go",
+      "clauses": [
+        "num_threads(2)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 194,
+      "end_line": 199,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 200,
+      "end_line": 212,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "go",
+      "clauses": [
+        "depend(in : a[ : N])"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "errors"
+  ],
+  "private_variables": [
+    "i",
+    "turn",
+    "obj",
+    "_test_conditionEval"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "errors",
+      "expression": "errors",
+      "access_type": "read",
+      "line_number": 204,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "go"
+    },
+    {
+      "variable": "errors",
+      "expression": "errors",
+      "access_type": "write",
+      "line_number": 204,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "go"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1]",
+    "In function go, the task at line 194 modifies a[0..N-1] without a depend clause, while the task at line 200 has depend(in : a[:N]) and reads a[0..N-1]."
+  ]
+}

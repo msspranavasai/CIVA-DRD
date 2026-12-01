@@ -1,0 +1,10 @@
+{
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P276.c",
+  "historical_result": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435_inconclusive_v1/artifacts/P276/result.json",
+  "original_sha256": "c8a41c5792a25e3e859658545b75c3a3db5e201e09723f23a1789a5ea6f845fc",
+  "phase_b_sha256": "27a657579dec40a0322b32bc9e36dbc39c4d44c806d68e8169f18a3b0e940756",
+  "deterministic_repairs": [
+    "Removed compiler-proven private access candidates."
+  ],
+  "replay_only": true
+}

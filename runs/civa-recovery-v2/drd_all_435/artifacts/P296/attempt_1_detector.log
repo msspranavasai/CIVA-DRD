@@ -1,0 +1,15 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+[TEST_RESULT: P296.c] Test passed on the host.
+
+[TEST_RESULT: P296.c] Test passed on the host.
+
+--- STDERR ---
+OMP: Warning #283: /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P296_a1_uk9x74y5/P296.c:178:1: Encountered user-directed warning: error message success.
+
+OMP: Warning #283: /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P296_a1_uk9x74y5/P296.c:178:1: Encountered user-directed warning: error message success.
+

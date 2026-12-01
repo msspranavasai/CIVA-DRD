@@ -1,0 +1,281 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P184",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P184.c",
+  "concurrency_model": "pthreads",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P184/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P184/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P184/attempt_1_instrumented.c",
+  "first_attempt_verdict": "RACE",
+  "final_verdict": "RACE",
+  "total_attempts": 1,
+  "repair_attempts_used": 0,
+  "compile_succeeded": true,
+  "validation_passed": true,
+  "runtime_succeeded": true,
+  "races_detected": [
+    {
+      "phase_id": 2,
+      "line1": 157,
+      "line2": 156,
+      "raw_message": "datarace detected at parallel region: 2 (line 157 and line 156)",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P184.c",
+      "original_line1": null,
+      "original_line2": null,
+      "original_lines1": [],
+      "original_lines2": [],
+      "source_snippet1": "",
+      "source_snippet2": "",
+      "location_status": "unavailable_tokens_changed"
+    }
+  ],
+  "ground_truth": {
+    "expected_verdict": "RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "Phoenix"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [
+      2
+    ],
+    "phase_matches": null,
+    "classification": "TP",
+    "discrepancy_feedback": null
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "RACE",
+    "predicted_verdict": "RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [
+      2
+    ],
+    "phase_matches": null,
+    "classification": "TP",
+    "discrepancy_feedback": null
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P184",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "7388021219dc4f78",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P184/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": true,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 40,
+              "memory_event_calls": 20
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                3,
+                0,
+                2,
+                1
+              ],
+              "instrumented_comment_phases": [
+                3,
+                0,
+                2,
+                1
+              ],
+              "call_phase_arguments": [
+                0,
+                2
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {},
+              "instrumented_pragmas": {},
+              "original_sync_calls": {
+                "pthread_mutex_lock": 1,
+                "pthread_mutex_unlock": 1,
+                "pthread_create": 2,
+                "pthread_join": 2
+              },
+              "instrumented_sync_calls": {
+                "pthread_mutex_lock": 1,
+                "pthread_mutex_unlock": 1,
+                "pthread_create": 2,
+                "pthread_join": 2
+              }
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 15,
+              "inserted_memory_calls_count": 20
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                80
+              ],
+              "verdict": "RACE"
+            }
+          }
+        },
+        "all_errors": [],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P184_a1_kvlwuh2n/P184.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P184_a1_kvlwuh2n/P184.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P184_a1_kvlwuh2n/P184.out",
+        "duration_sec": 0.2538,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": 80,
+            "stdout": "Number of rows = 10\nNumber of cols = 10\nMax value for each element = 100\n    7    49    73    58    30    72    44    78    23     9 \n   40    65    92    42    87     3    27    29    40    12 \n    3    69     9    57    60    33    99    78    16    35 \n   97    26    12    67    10    33    79    49    79    21 \n   67    72    93    36    85    45    28    91    94    57 \n    1    53     8    44    68    90    24    96    30     3 \n   22    66    49    24     1    53    77     8    28    33 \n   98    81    35    13    65    14    63    36    25    69 \n   15    94    29     1    17    95     5     4    51    98 \n   88    23     5    82    52    66    16    37    38    44 \nThe number of processors is 16\ndatarace detected at parallel region: 2 (line 157 and line 156)\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 0.2114,
+            "output_limited": false,
+            "program_args": []
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": false,
+        "total_duration_sec": 0.2119
+      },
+      "detector_result": {
+        "verdict": "RACE",
+        "races_detected": [
+          {
+            "phase_id": 2,
+            "line1": 157,
+            "line2": 156,
+            "raw_message": "datarace detected at parallel region: 2 (line 157 and line 156)",
+            "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P184.c",
+            "original_line1": null,
+            "original_line2": null,
+            "original_lines1": [],
+            "original_lines2": [],
+            "source_snippet1": "",
+            "source_snippet2": "",
+            "location_status": "unavailable_tokens_changed"
+          }
+        ],
+        "raw_stdout": "Number of rows = 10\nNumber of cols = 10\nMax value for each element = 100\n    7    49    73    58    30    72    44    78    23     9 \n   40    65    92    42    87     3    27    29    40    12 \n    3    69     9    57    60    33    99    78    16    35 \n   97    26    12    67    10    33    79    49    79    21 \n   67    72    93    36    85    45    28    91    94    57 \n    1    53     8    44    68    90    24    96    30     3 \n   22    66    49    24     1    53    77     8    28    33 \n   98    81    35    13    65    14    63    36    25    69 \n   15    94    29     1    17    95     5     4    51    98 \n   88    23     5    82    52    66    16    37    38    44 \nThe number of processors is 16\ndatarace detected at parallel region: 2 (line 157 and line 156)\n",
+        "raw_stderr": "",
+        "exit_codes": [
+          80
+        ],
+        "error_reason": null
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "RACE",
+        "predicted_verdict": "RACE",
+        "verdict_matches": true,
+        "expected_phase": null,
+        "detected_phases": [
+          2
+        ],
+        "phase_matches": null,
+        "classification": "TP",
+        "discrepancy_feedback": null
+      },
+      "verdict": "RACE",
+      "duration_sec": 0.479
+    }
+  ],
+  "total_duration_sec": 74.1239,
+  "timestamp_utc": "2026-11-30T19:33:11.400620+00:00",
+  "tags": [
+    "pthreads",
+    "race",
+    "Phoenix",
+    "c"
+  ],
+  "agent_error": null
+}

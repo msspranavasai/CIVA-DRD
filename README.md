@@ -298,3 +298,54 @@ python run_drd_benchmarks.py --select all --workers 4 --omp-threads 4 \
 ```
 
 Add `--resume` to the same command if this new experiment is interrupted.
+
+### Precision recovery v2
+
+`config/experiments/precision_recovery_v2.yaml` adds two opt-in corrections to
+the v1 compatibility profile. V1 defaults, runtime, compiler, general validators
+and agent prompts remain unchanged.
+
+- Clang scope evidence removes erroneous scalar/array access candidates in
+  `default(firstprivate)` regions. Facts apply to specific reference locations,
+  following the [OpenMP default rules](https://www.openmp.org/spec-html/5.2/openmpsu35.html).
+  Shared variables, pointer pointees, unknown types, nested directives and
+  regions containing calls retain their candidates. Compiler errors, ambiguous
+  definitions, non-ASCII offsets and analysis limits leave the report unchanged.
+- A review-requested scalar read can be inserted without another model call
+  only when Clang proves a global primitive read and its source coordinates.
+  The event is inserted before the complete statement, including multiline
+  assignments. Local shadows, side-effecting addresses, conditional evaluation,
+  wrong phase IDs and partial proofs are rejected. Existing static validation
+  and original-token preservation must pass. Saved rejected reviews cannot be
+  approved by checkpoint replay unless their specific errors are resolved.
+
+`drd_precision_v2_verified` replays P62 and P276 from their saved failing
+instrumentation with no new model calls or workload changes. P62 reports RACE
+after three missing read events are added; P276 reports NO_RACE after five
+compiler-proven private candidates are corrected. The 24 previously conclusive
+cases retained their native verdicts, including the three existing false positives.
+These are incremental recovery/regression checks, not a new full-suite accuracy
+measurement. Five unresolved cases remain: P21, P55, P138, P172 and P310.
+
+Evidence and a retry manifest for only those five cases are in
+`reconcile/precision_recovery_v2/`. New full-pipeline retries can use the usual
+runner with `--retry-from` and the v2 profile; checkpoint replay can use:
+
+```bash
+python -m phasec.cli recover \
+  --audit reconcile/precision_recovery_v2/remaining_audit.json \
+  --experiment-id drd_precision_v2_remaining \
+  --config-file config/experiments/precision_recovery_v2.yaml --repair
+```
+
+The eight targeted compiler-evidence tests pass. The full 55-test suite has
+53 passes and the same two upstream repair-fixture failures, with no new failures.
+
+### Versioned result snapshots
+
+The `civa-recovery-v2` checkpoint includes a copied November 30 experiment
+snapshot in [`runs/civa-recovery-v2/`](runs/civa-recovery-v2/README.md), with the
+morning runs, later recovery experiments, and v2 test evidence kept separately.
+Its manifest records source folders, settings, timestamps and file hashes.
+Original run folders remain intact. Only this curated snapshot is tracked;
+ordinary runs and caches remain ignored.

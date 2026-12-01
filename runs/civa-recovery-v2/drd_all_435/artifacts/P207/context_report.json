@@ -1,0 +1,73 @@
+{
+  "program_id": "P207",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "assert.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 10,
+      "end_line": 15,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "private(i)",
+        "firstprivate(j)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "ptr_i",
+    "ptr_j"
+  ],
+  "private_variables": [
+    "i",
+    "j"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "ptr_i",
+      "expression": "ptr_i",
+      "access_type": "read",
+      "line_number": 14,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ptr_j",
+      "expression": "ptr_j",
+      "access_type": "read",
+      "line_number": 14,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Variables i and j are privatized via private(i) and firstprivate(j) in the parallel region, while ptr_i and ptr_j remain shared pointers referencing the original master stack variables i and j."
+  ]
+}

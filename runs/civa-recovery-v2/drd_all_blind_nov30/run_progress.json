@@ -1,0 +1,15 @@
+{
+  "experiment_id": "drd_all_blind_nov30",
+  "status": "interrupted",
+  "total_selected": 435,
+  "completed_selected": 1,
+  "recorded_programs": 1,
+  "current_program_id": "P2",
+  "workers": 1,
+  "active_program_ids": [
+    "P2"
+  ],
+  "verdict_counts": {
+    "COMPILE_ERROR": 1
+  }
+}

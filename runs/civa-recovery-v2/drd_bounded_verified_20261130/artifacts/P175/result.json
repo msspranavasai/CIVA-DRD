@@ -1,0 +1,282 @@
+{
+  "experiment_id": "drd_bounded_verified_20261130",
+  "program_id": "P175",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P175.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.1-windowed",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_bounded_verified_20261130/artifacts/P175/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_bounded_verified_20261130/artifacts/P175/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_bounded_verified_20261130/artifacts/P175/attempt_1_instrumented.c",
+  "first_attempt_verdict": "NO_RACE",
+  "final_verdict": "NO_RACE",
+  "total_attempts": 1,
+  "repair_attempts_used": 0,
+  "compile_succeeded": true,
+  "validation_passed": true,
+  "runtime_succeeded": true,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "NO_RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "KASTORS"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "NO_RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "TN",
+    "discrepancy_feedback": null
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "NO_RACE",
+    "verdict_matches": true,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "TN",
+    "discrepancy_feedback": null
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_bounded_verified_20261130",
+      "program_id": "P175",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "a9ae6681485abf0e",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_bounded_verified_20261130/artifacts/P175/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "incomplete": false,
+        "used_fallback": false,
+        "agent_error": null,
+        "findings": [],
+        "summary": "Full deterministic validation of saved instrumentation.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": true,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 46,
+              "memory_event_calls": 46
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [
+                3,
+                1,
+                0
+              ],
+              "instrumented_comment_phases": [
+                3,
+                1,
+                0
+              ],
+              "call_phase_arguments": [
+                0,
+                1,
+                3
+              ]
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 3,
+                "single": 1,
+                "task": 5,
+                "taskwait": 2,
+                "master": 2
+              },
+              "instrumented_pragmas": {
+                "parallel": 3,
+                "single": 1,
+                "task": 5,
+                "taskwait": 2,
+                "master": 2
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 34,
+              "inserted_memory_calls_count": 46
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "return_code": 0
+            }
+          },
+          "runtime_validity": {
+            "category": "runtime_validity",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "exit_codes": [
+                0,
+                0
+              ],
+              "verdict": "NO_RACE"
+            }
+          }
+        },
+        "all_errors": [],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": true,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-fopenmp-version=60",
+          "-Wno-return-type",
+          "-Wno-int-conversion",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-implicit-int",
+          "-Wno-deprecated-declarations",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P175_a1_iwg1aelt/P175.c",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P175_a1_iwg1aelt/P175.out"
+        ],
+        "return_code": 0,
+        "stdout": "",
+        "stderr": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P175_a1_iwg1aelt/P175.c:679:18: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]\n  679 |   printf(\"%lu \", startTime);\n      |           ~~~    ^~~~~~~~~\n      |           %llu\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P175_a1_iwg1aelt/P175.c:680:18: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]\n  680 |   printf(\"%lu \", endTime);\n      |           ~~~    ^~~~~~~\n      |           %llu\n2 warnings generated.\n",
+        "binary_path": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P175_a1_iwg1aelt/P175.out",
+        "duration_sec": 0.2239,
+        "timed_out": false
+      },
+      "execution_result": {
+        "runs": [
+          {
+            "run_index": 1,
+            "return_code": 0,
+            "stdout": "#Output follows this header :\n##Progname Size Submatrix_size Iterations Threads Time(Mean,sec) startTime endTime Stddev\nP175.out 8 8 1 4 0.148442 1 8686895320 nan\n#Experience summarry : avg : 0.148442 :: std : nan :: min : 0.148442 :: max : 0.148442 :: median : 0.148442\n\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 5.4363,
+            "output_limited": false,
+            "program_args": [
+              "-n",
+              "8",
+              "-m",
+              "8",
+              "-i",
+              "1"
+            ]
+          },
+          {
+            "run_index": 2,
+            "return_code": 0,
+            "stdout": "#Output follows this header :\n##Progname Size Submatrix_size Iterations Threads Time(Mean,sec) startTime endTime Stddev\nP175.out 8 8 1 4 0.155279 1 8686895320 nan\n#Experience summarry : avg : 0.155279 :: std : nan :: min : 0.155279 :: max : 0.155279 :: median : 0.155279\n\n",
+            "stderr": "",
+            "timed_out": false,
+            "crashed": false,
+            "signal_num": null,
+            "duration_sec": 5.325,
+            "output_limited": false,
+            "program_args": [
+              "-n",
+              "8",
+              "-m",
+              "8",
+              "-i",
+              "1"
+            ]
+          }
+        ],
+        "any_timed_out": false,
+        "any_crashed": false,
+        "total_duration_sec": 10.7625
+      },
+      "detector_result": {
+        "verdict": "NO_RACE",
+        "races_detected": [],
+        "raw_stdout": "#Output follows this header :\n##Progname Size Submatrix_size Iterations Threads Time(Mean,sec) startTime endTime Stddev\nP175.out 8 8 1 4 0.148442 1 8686895320 nan\n#Experience summarry : avg : 0.148442 :: std : nan :: min : 0.148442 :: max : 0.148442 :: median : 0.148442\n\n\n#Output follows this header :\n##Progname Size Submatrix_size Iterations Threads Time(Mean,sec) startTime endTime Stddev\nP175.out 8 8 1 4 0.155279 1 8686895320 nan\n#Experience summarry : avg : 0.155279 :: std : nan :: min : 0.155279 :: max : 0.155279 :: median : 0.155279\n\n",
+        "raw_stderr": "",
+        "exit_codes": [
+          0,
+          0
+        ],
+        "error_reason": null
+      },
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "NO_RACE",
+        "predicted_verdict": "NO_RACE",
+        "verdict_matches": true,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "TN",
+        "discrepancy_feedback": null
+      },
+      "verdict": "NO_RACE",
+      "duration_sec": 11.0485
+    }
+  ],
+  "total_duration_sec": 16.6989,
+  "timestamp_utc": "2026-11-30T15:40:45.120335+00:00",
+  "tags": [
+    "openmp",
+    "no_race",
+    "KASTORS",
+    "c",
+    "instrumentation:saved_llm",
+    "review:checkpoint_static",
+    "phase_a:fresh_bounded",
+    "workload:bounded"
+  ],
+  "agent_error": null
+}

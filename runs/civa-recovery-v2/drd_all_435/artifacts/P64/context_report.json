@@ -1,0 +1,97 @@
+{
+  "program_id": "P64",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h",
+    "errno.h",
+    "time.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "133": 0,
+    "134": 0,
+    "135": 0,
+    "136": 0,
+    "137": 0,
+    "138": 0,
+    "139": 0,
+    "140": 0,
+    "141": 0,
+    "142": 0,
+    "143": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 132,
+      "end_line": 143,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_omp_barrier",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic"
+  ],
+  "shared_variables": [
+    "result1",
+    "result2"
+  ],
+  "private_variables": [
+    "nthreads",
+    "sleeptime",
+    "rank",
+    "i",
+    "num_failed"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "result2",
+      "expression": "result2 = 3",
+      "access_type": "write",
+      "line_number": 138,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_barrier"
+    },
+    {
+      "variable": "result2",
+      "expression": "result1 = result2",
+      "access_type": "read",
+      "line_number": 141,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_barrier"
+    },
+    {
+      "variable": "result1",
+      "expression": "result1 = result2",
+      "access_type": "write",
+      "line_number": 141,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_barrier"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "In test_omp_barrier(), thread 1 writes to result2 (line 138) and thread 2 reads result2 and writes to result1 (line 141) inside the same phase (phase 0) without a synchronization barrier."
+  ]
+}

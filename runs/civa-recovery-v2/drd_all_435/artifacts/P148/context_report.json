@@ -1,0 +1,124 @@
+{
+  "program_id": "P148",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h",
+    "unistd.h",
+    "windows.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "28": 0,
+    "30": 0,
+    "32": 0,
+    "33": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0,
+    "37": 0,
+    "39": 0,
+    "40": 0,
+    "41": 0,
+    "42": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 27,
+      "end_line": 42,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_threads(2)",
+        "shared(var, a)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 31,
+      "end_line": 35,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "shared(var)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_master",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "var",
+    "a"
+  ],
+  "private_variables": [
+    "wait",
+    "s",
+    "v",
+    "argc",
+    "argv",
+    "error"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "var",
+      "expression": "var++",
+      "access_type": "read",
+      "line_number": 34,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "var",
+      "expression": "var++",
+      "access_type": "write",
+      "line_number": 34,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "var",
+      "expression": "var++",
+      "access_type": "read",
+      "line_number": 40,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "var",
+      "expression": "var++",
+      "access_type": "write",
+      "line_number": 40,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Test-harness synchronization helpers OMPT_SIGNAL(a) and OMPT_WAIT(a, 1) and their spin-wait variable 'a' are excluded from candidate_accesses."
+  ]
+}

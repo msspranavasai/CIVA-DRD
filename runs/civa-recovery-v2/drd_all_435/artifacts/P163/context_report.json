@@ -1,0 +1,245 @@
+{
+  "program_id": "P163",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h",
+    "libgen.h",
+    "math.h",
+    "memory.h",
+    "stddef.h",
+    "sys/time.h",
+    "sys/resource.h",
+    "sys/utsname.h",
+    "time.h",
+    "unistd.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "396": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 299,
+      "end_line": 300,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "cilkmerge_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 301,
+      "end_line": 302,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "cilkmerge_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 321,
+      "end_line": 322,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "cilksort_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 323,
+      "end_line": 324,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "cilksort_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 325,
+      "end_line": 326,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "cilksort_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 327,
+      "end_line": 328,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "cilksort_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 329,
+      "end_line": 330,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "cilksort_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 331,
+      "end_line": 332,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "cilksort_par",
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 393,
+      "end_line": 396,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "sort_par",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 395,
+      "end_line": 396,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "sort_par",
+      "clauses": [
+        "untied"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_taskwait",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "rand_nxt",
+    "bots_sequential_flag",
+    "bots_check_flag",
+    "bots_result",
+    "bots_output_format",
+    "bots_print_header",
+    "bots_name",
+    "bots_execname",
+    "bots_parameters",
+    "bots_model",
+    "bots_resources",
+    "bots_exec_date",
+    "bots_exec_message",
+    "bots_comp_date",
+    "bots_comp_message",
+    "bots_cc",
+    "bots_cflags",
+    "bots_ld",
+    "bots_ldflags",
+    "bots_cutoff",
+    "bots_time_program",
+    "bots_time_sequential",
+    "bots_arg_size",
+    "bots_app_cutoff_value",
+    "bots_app_cutoff_value_1",
+    "bots_app_cutoff_value_2"
+  ],
+  "private_variables": [
+    "seed",
+    "low",
+    "high",
+    "pivot",
+    "h",
+    "l",
+    "curr_low",
+    "curr_high",
+    "p",
+    "q",
+    "a",
+    "b",
+    "low1",
+    "high1",
+    "low2",
+    "high2",
+    "lowdest",
+    "a1",
+    "a2",
+    "val",
+    "mid",
+    "split1",
+    "split2",
+    "lowsize",
+    "size",
+    "quarter",
+    "A",
+    "B",
+    "C",
+    "D",
+    "tmpA",
+    "tmpB",
+    "tmpC",
+    "tmpD",
+    "i",
+    "j",
+    "success",
+    "argc",
+    "argv",
+    "bots_t_start",
+    "bots_t_end",
+    "error",
+    "message",
+    "warning",
+    "str"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "bots_arg_size",
+      "expression": "cilksort_par(array, tmp, bots_arg_size);",
+      "access_type": "read",
+      "line_number": 396,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sort_par"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Note: cilksort_par spawns two concurrent cilkmerge_par tasks (lines 330 and 332) without a prior taskwait for the four sorting tasks (lines 322, 324, 326, 328), causing concurrent reads and writes on array/tmp segments inside the recursive task hierarchy invoked at line 396 (phase 0)."
+  ]
+}

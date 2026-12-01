@@ -1,0 +1,50 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+thrd no 3
+thrd no 2
+thrd no 1
+thrd no 0
+thrd no 0
+thrd no 3
+thrd no 2
+thrd no 1
+thrd no 0
+thrd no 3
+thrd no 2
+thrd no 1
+thrd no 0 is Even
+thrd no 0
+thrd no 3 is Odd 
+thrd no 3
+thrd no 2 is Even
+thrd no 2
+thrd no 1 is Odd 
+thrd no 1
+
+thrd no 0
+thrd no 1
+thrd no 3
+thrd no 2
+thrd no 0
+thrd no 2
+thrd no 3
+thrd no 1
+thrd no 3
+thrd no 0
+thrd no 2
+thrd no 1
+thrd no 0 is Even
+thrd no 0
+thrd no 2 is Even
+thrd no 2
+thrd no 1 is Odd 
+thrd no 1
+thrd no 3 is Odd 
+thrd no 3
+
+--- STDERR ---
+

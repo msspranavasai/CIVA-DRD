@@ -1,0 +1,132 @@
+{
+  "program_id": "P91",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "113": 0,
+    "115": 0,
+    "117": 0,
+    "118": 0,
+    "119": 0,
+    "120": 0,
+    "122": 0,
+    "123": 0,
+    "124": 0,
+    "125": 0,
+    "126": 0,
+    "128": 0,
+    "130": 0,
+    "131": 0,
+    "132": 0,
+    "133": 0,
+    "134": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel_sections",
+      "start_line": 112,
+      "end_line": 134,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_omp_parallel_sections_firstprivate",
+      "clauses": [
+        "firstprivate(sum0)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "sum"
+  ],
+  "private_variables": [
+    "sum0"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 118,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_firstprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "write",
+      "line_number": 118,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_firstprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 124,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_firstprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "write",
+      "line_number": 124,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_firstprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 131,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_firstprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "write",
+      "line_number": 131,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_firstprivate"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Variable `sum0` is privatized via `firstprivate(sum0)` and excluded from shared candidate accesses.",
+    "Variable `sum` is shared across `#pragma omp parallel sections`; sections on lines 118 and 131 are protected by `#pragma omp critical`, while the section on line 124 is unprotected.",
+    "Explicit phase IDs present on source lines: [0]"
+  ]
+}

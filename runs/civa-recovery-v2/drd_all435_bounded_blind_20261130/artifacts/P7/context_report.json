@@ -1,0 +1,250 @@
+{
+  "program_id": "P7",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "errno.h",
+    "time.h",
+    "windows.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "25": 0,
+    "26": 0,
+    "27": 0,
+    "28": 0,
+    "30": 0,
+    "31": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0,
+    "38": 0,
+    "39": 0,
+    "40": 0,
+    "42": 0,
+    "43": 0,
+    "44": 0,
+    "45": 0,
+    "47": 0,
+    "48": 0,
+    "53": 0,
+    "54": 0,
+    "55": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 29,
+      "end_line": 44,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "foo",
+      "clauses": [
+        "detach",
+        "firstprivate",
+        "shared"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 32,
+      "end_line": 42,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "foo",
+      "clauses": [
+        "firstprivate",
+        "shared",
+        "default",
+        "depend"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 51,
+      "end_line": 55,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_threads"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_taskwait",
+    "omp_master",
+    "omp_fulfill_event"
+  ],
+  "shared_variables": [
+    "buf",
+    "ret"
+  ],
+  "private_variables": [
+    "sleeptime",
+    "n",
+    "i",
+    "j",
+    "event"
+  ],
+  "line_private_variables": {
+    "29": [
+      "i",
+      "n"
+    ],
+    "30": [
+      "i",
+      "n"
+    ],
+    "31": [
+      "i",
+      "n"
+    ],
+    "32": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "33": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "34": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "35": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "36": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "37": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "38": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "39": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "40": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "41": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "42": [
+      "event",
+      "i",
+      "j",
+      "n"
+    ],
+    "43": [
+      "i",
+      "n"
+    ],
+    "44": [
+      "i",
+      "n"
+    ]
+  },
+  "candidate_accesses": [
+    {
+      "variable": "ret",
+      "expression": "ret = 0",
+      "access_type": "write",
+      "line_number": 26,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "ret",
+      "expression": "ret++",
+      "access_type": "read",
+      "line_number": 36,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "ret",
+      "expression": "ret++",
+      "access_type": "write",
+      "line_number": 36,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "ret",
+      "expression": "return ret",
+      "access_type": "read",
+      "line_number": 47,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "foo"
+    },
+    {
+      "variable": "ret",
+      "expression": "ret = foo(8)",
+      "access_type": "write",
+      "line_number": 54,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Outer tasks detach via omp_event_handle_t event while inner tasks depend(out: ret), sharing the same sibling task depend scope across iterations of the outer detached task."
+  ]
+}

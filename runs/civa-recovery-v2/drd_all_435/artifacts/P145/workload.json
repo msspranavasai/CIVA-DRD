@@ -1,0 +1,11 @@
+{
+  "profile": "standard",
+  "program_args": [
+    "-ns",
+    "16",
+    "-sm",
+    "10",
+    "-nt",
+    "4"
+  ]
+}

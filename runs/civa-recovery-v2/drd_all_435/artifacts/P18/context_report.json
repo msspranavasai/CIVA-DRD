@@ -1,0 +1,183 @@
+{
+  "program_id": "P18",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "116": 0,
+    "118": 0,
+    "119": 0,
+    "120": 0,
+    "121": 0,
+    "122": 0,
+    "123": 0,
+    "125": 0,
+    "126": 0,
+    "127": 0,
+    "128": 0,
+    "130": 0,
+    "131": 0,
+    "132": 0,
+    "133": 0,
+    "134": 0,
+    "135": 0,
+    "137": 0,
+    "138": 0,
+    "139": 0,
+    "140": 0,
+    "142": 0,
+    "143": 0,
+    "144": 0,
+    "145": 0,
+    "146": 0,
+    "147": 0,
+    "149": 0,
+    "150": 0,
+    "151": 0,
+    "152": 0,
+    "153": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel_sections",
+      "start_line": 115,
+      "end_line": 153,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_omp_parallel_sections_lastprivate",
+      "clauses": [
+        "private(i, sum0)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "sum",
+    "i0"
+  ],
+  "private_variables": [
+    "i",
+    "sum0"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "i0",
+      "expression": "i0 = i",
+      "access_type": "write",
+      "line_number": 122,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_lastprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "read",
+      "line_number": 126,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_lastprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "write",
+      "line_number": 126,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_lastprivate"
+    },
+    {
+      "variable": "i0",
+      "expression": "i0 = i",
+      "access_type": "write",
+      "line_number": 134,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_lastprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "read",
+      "line_number": 138,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_lastprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "write",
+      "line_number": 138,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_lastprivate"
+    },
+    {
+      "variable": "i0",
+      "expression": "i0 = i",
+      "access_type": "write",
+      "line_number": 146,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_lastprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "read",
+      "line_number": 150,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_lastprivate"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum = sum + sum0",
+      "access_type": "write",
+      "line_number": 150,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_parallel_sections_lastprivate"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Variables `i` and `sum0` are privatized via `private(i, sum0)` on `#pragma omp parallel sections` and excluded from candidate_accesses.",
+    "Variable `i0` is shared across the parallel sections without `lastprivate(i0)` or synchronization.",
+    "Variable `sum` is shared and updated inside `#pragma omp critical` blocks.",
+    "Explicit phase IDs present on source lines: [0]"
+  ]
+}

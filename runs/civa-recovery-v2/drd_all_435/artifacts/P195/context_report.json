@@ -1,0 +1,101 @@
+{
+  "program_id": "P195",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "8": 0,
+    "10": 0,
+    "12": 0,
+    "13": 0,
+    "15": 0,
+    "17": 0,
+    "18": 0,
+    "19": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 7,
+      "end_line": 19,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_threads(8)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic"
+  ],
+  "shared_variables": [
+    "l0",
+    "l1"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "l0",
+      "expression": "l0++",
+      "access_type": "atomic_read",
+      "line_number": 12,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "l0",
+      "expression": "l0++",
+      "access_type": "atomic_write",
+      "line_number": 12,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "l1",
+      "expression": "l1++",
+      "access_type": "atomic_read",
+      "line_number": 17,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "l1",
+      "expression": "l1++",
+      "access_type": "atomic_write",
+      "line_number": 17,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Loop iteration variable `i` is implicitly privatized by the `#pragma omp for` constructs.",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "Explicit phase IDs present on source lines: [0, 1]"
+  ]
+}

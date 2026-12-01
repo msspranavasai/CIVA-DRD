@@ -1,0 +1,137 @@
+{
+  "program_id": "P308",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 1,
+    "24": 1,
+    "25": 1,
+    "26": 1,
+    "27": 1,
+    "28": 1,
+    "29": 1,
+    "30": 2,
+    "31": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 12,
+      "end_line": 19,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "t_fun",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "x"
+  ],
+  "private_variables": [
+    "c",
+    "arg",
+    "id"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "x",
+      "expression": "x == 1",
+      "access_type": "read",
+      "line_number": 13,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_fun"
+    },
+    {
+      "variable": "x",
+      "expression": "x = -1",
+      "access_type": "write",
+      "line_number": 17,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "t_fun"
+    },
+    {
+      "variable": "x",
+      "expression": "x == 1",
+      "access_type": "read",
+      "line_number": 22,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "x",
+      "expression": "x = 0",
+      "access_type": "write",
+      "line_number": 25,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "x",
+      "expression": "x == 0",
+      "access_type": "read",
+      "line_number": 26,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "x",
+      "expression": "x = 1",
+      "access_type": "write",
+      "line_number": 27,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "Added read access to shared variable 'x' at line 13 inside t_fun (if (x == 1))."
+  ]
+}

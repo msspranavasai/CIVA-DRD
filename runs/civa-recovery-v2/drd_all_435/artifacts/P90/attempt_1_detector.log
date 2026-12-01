@@ -1,0 +1,30 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+task 0_0, th 1
+task 1_0, th 0
+task 5_0, th 1
+task 2_0, th 0
+task 3_0, th 0
+task 4_0, th 1
+task 6, th 0
+task 7, th 1
+task 8_0, th 0
+passed
+
+task 0_0, th 1
+task 1_0, th 0
+task 5_0, th 0
+task 2_0, th 1
+task 3_0, th 1
+task 4_0, th 0
+task 6, th 1
+task 7, th 0
+task 8_0, th 1
+passed
+
+--- STDERR ---
+

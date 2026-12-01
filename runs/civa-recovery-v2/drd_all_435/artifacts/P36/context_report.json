@@ -1,0 +1,101 @@
+{
+  "program_id": "P36",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "5": 0,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "14": 2,
+    "15": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 4,
+      "end_line": 15,
+      "phase_ids": [
+        0,
+        1,
+        2
+      ],
+      "function_name": "main",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_single"
+  ],
+  "shared_variables": [
+    "jlast",
+    "klast"
+  ],
+  "private_variables": [
+    "j",
+    "k"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "jlast",
+      "expression": "jlast",
+      "access_type": "write",
+      "line_number": 9,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "klast",
+      "expression": "klast",
+      "access_type": "write",
+      "line_number": 10,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "klast",
+      "expression": "klast",
+      "access_type": "read",
+      "line_number": 14,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "jlast",
+      "expression": "jlast",
+      "access_type": "read",
+      "line_number": 14,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "Loop variables j and k are predetermined private due to #pragma omp for collapse(2); jlast and klast remain shared across threads in phase 1."
+  ]
+}

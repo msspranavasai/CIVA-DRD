@@ -1,0 +1,12 @@
+{
+  "purpose": "Native verification under standard inputs using a previously conclusive bounded-input checkpoint",
+  "checkpoint_verdict": "RACE",
+  "checkpoint_program_args": [
+    "-s",
+    "5",
+    "-i",
+    "2"
+  ],
+  "measured_program_args": [],
+  "note": "The audit selection is UNMEASURED_STANDARD_PROFILE, not a historical source failure."
+}

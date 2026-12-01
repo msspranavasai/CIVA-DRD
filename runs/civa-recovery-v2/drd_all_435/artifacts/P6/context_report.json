@@ -1,0 +1,176 @@
+{
+  "program_id": "P6",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "113": 0,
+    "115": 1,
+    "117": 1,
+    "119": 1,
+    "120": 1,
+    "121": 1,
+    "122": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 16,
+      "end_line": 20,
+      "phase_ids": [],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 24,
+      "end_line": 28,
+      "phase_ids": [],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 32,
+      "end_line": 36,
+      "phase_ids": [],
+      "function_name": "go_parallel_spread",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 40,
+      "end_line": 44,
+      "phase_ids": [],
+      "function_name": "go_parallel_close",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 48,
+      "end_line": 52,
+      "phase_ids": [],
+      "function_name": "go_parallel_master",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 112,
+      "end_line": 122,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_task_imp_shared",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 116,
+      "end_line": 120,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_omp_task_imp_shared",
+      "clauses": [
+        "shared(i)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_single",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "i",
+    "k",
+    "result"
+  ],
+  "private_variables": [
+    "nthreads",
+    "num_failed"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "k",
+      "expression": "k = 0",
+      "access_type": "write",
+      "line_number": 115,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_imp_shared"
+    },
+    {
+      "variable": "k",
+      "expression": "k < NUM_TASKS",
+      "access_type": "read",
+      "line_number": 115,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_imp_shared"
+    },
+    {
+      "variable": "k",
+      "expression": "k++",
+      "access_type": "write",
+      "line_number": 115,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_imp_shared"
+    },
+    {
+      "variable": "i",
+      "expression": "i++",
+      "access_type": "atomic_read",
+      "line_number": 119,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_imp_shared"
+    },
+    {
+      "variable": "i",
+      "expression": "i++",
+      "access_type": "atomic_write",
+      "line_number": 119,
+      "phase_id": 1,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_imp_shared"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "Explicit phase IDs present on source lines: [0, 1]"
+  ]
+}

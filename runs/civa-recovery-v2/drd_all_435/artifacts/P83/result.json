@@ -1,0 +1,420 @@
+{
+  "experiment_id": "drd_all_435",
+  "program_id": "P83",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P83.cpp",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.0",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P83/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P83/source_map.json",
+  "final_instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P83/attempt_3_instrumented.c",
+  "first_attempt_verdict": "COMPILE_ERROR",
+  "final_verdict": "COMPILE_ERROR",
+  "total_attempts": 3,
+  "repair_attempts_used": 2,
+  "compile_succeeded": false,
+  "validation_passed": false,
+  "runtime_succeeded": false,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "NO_RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "LLVM (latest)"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "COMPILE_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `COMPILE_ERROR` whereas expected verdict is `NO_RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "COMPILE_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `COMPILE_ERROR` whereas expected verdict is `NO_RACE`."
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P83",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "0348072692d15209",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P83/attempt_1_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 0,
+              "memory_event_calls": 0
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": []
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 1,
+                "tile": 1
+              },
+              "instrumented_pragmas": {
+                "parallel": 1,
+                "tile": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 0,
+              "inserted_memory_calls_count": 0
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": false,
+            "errors": [
+              "Compilation failed (rc=1): /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a1_b4efkd8z/P83.cpp:10:31: error: expected 3 for loops after '#pragma omp parallel for', but found only 2\n   10 |   for (int i = 0; i < 6; ++i) {\n      |                               ^\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a1_b4efkd8z/P83.cpp:8:35: note: as specified in 'collapse' clause\n    8 | #pragma omp parallel for collapse(3) num_threads(1)\n      |                                   ^\n1 error generated."
+            ],
+            "warnings": [],
+            "metadata": {
+              "return_code": 1
+            }
+          }
+        },
+        "all_errors": [
+          "Compilation failed (rc=1): /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a1_b4efkd8z/P83.cpp:10:31: error: expected 3 for loops after '#pragma omp parallel for', but found only 2\n   10 |   for (int i = 0; i < 6; ++i) {\n      |                               ^\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a1_b4efkd8z/P83.cpp:8:35: note: as specified in 'collapse' clause\n    8 | #pragma omp parallel for collapse(3) num_threads(1)\n      |                                   ^\n1 error generated."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": false,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang++",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-deprecated-declarations",
+          "-Wno-writable-strings",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a1_b4efkd8z/P83.cpp",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a1_b4efkd8z/P83.out"
+        ],
+        "return_code": 1,
+        "stdout": "",
+        "stderr": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a1_b4efkd8z/P83.cpp:10:31: error: expected 3 for loops after '#pragma omp parallel for', but found only 2\n   10 |   for (int i = 0; i < 6; ++i) {\n      |                               ^\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a1_b4efkd8z/P83.cpp:8:35: note: as specified in 'collapse' clause\n    8 | #pragma omp parallel for collapse(3) num_threads(1)\n      |                                   ^\n1 error generated.\n",
+        "binary_path": null,
+        "duration_sec": 0.1067,
+        "timed_out": false
+      },
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "NO_RACE",
+        "predicted_verdict": "COMPILE_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `COMPILE_ERROR` whereas expected verdict is `NO_RACE`."
+      },
+      "verdict": "COMPILE_ERROR",
+      "duration_sec": 0.1101
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P83",
+      "attempt_number": 2,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "compile_error",
+      "instrumented_source_hash": "05ba5b3156ac29bf",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P83/attempt_2_instrumented.c",
+      "review_report": {
+        "approved": false,
+        "findings": [
+          {
+            "severity": "error",
+            "category": "semantic_preservation",
+            "line_number": null,
+            "message": "Original program statements were deleted or mutated during instrumentation: ['#pragma omp parallel for collapse(3) num_threads(1)']"
+          }
+        ],
+        "summary": "Found 1 validation error(s): Original program statements were deleted or mutated during instrumentation: ['#pragma omp parallel for collapse(3) num_threads(1)']",
+        "suggested_fixes": [
+          "Original program statements were deleted or mutated during instrumentation: ['#pragma omp parallel for collapse(3) num_threads(1)']"
+        ]
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 0,
+              "memory_event_calls": 0
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": []
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": false,
+            "errors": [
+              "Original program statements were deleted or mutated during instrumentation: ['#pragma omp parallel for collapse(3) num_threads(1)']"
+            ],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 1,
+                "tile": 1
+              },
+              "instrumented_pragmas": {
+                "parallel": 1,
+                "tile": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 0,
+              "inserted_memory_calls_count": 0
+            }
+          }
+        },
+        "all_errors": [
+          "Original program statements were deleted or mutated during instrumentation: ['#pragma omp parallel for collapse(3) num_threads(1)']"
+        ],
+        "all_warnings": []
+      },
+      "compile_result": null,
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "NO_RACE",
+        "predicted_verdict": "VALIDATION_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `VALIDATION_ERROR` whereas expected verdict is `NO_RACE`."
+      },
+      "verdict": "VALIDATION_ERROR",
+      "duration_sec": 0.0007
+    },
+    {
+      "experiment_id": "drd_all_435",
+      "program_id": "P83",
+      "attempt_number": 3,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": "validation_error",
+      "instrumented_source_hash": "0348072692d15209",
+      "instrumented_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all_435/artifacts/P83/attempt_3_instrumented.c",
+      "review_report": {
+        "approved": true,
+        "findings": [],
+        "summary": "All pre-compilation instrumentation checks passed.",
+        "suggested_fixes": []
+      },
+      "validation_report": {
+        "passed": false,
+        "categories": {
+          "instrumentation_api": {
+            "category": "instrumentation_api",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "total_drace_calls": 0,
+              "memory_event_calls": 0
+            }
+          },
+          "phase_id_preservation": {
+            "category": "phase_id_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_phases": [],
+              "instrumented_comment_phases": [],
+              "call_phase_arguments": []
+            }
+          },
+          "semantic_preservation": {
+            "category": "semantic_preservation",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "original_pragmas": {
+                "parallel": 1,
+                "tile": 1
+              },
+              "instrumented_pragmas": {
+                "parallel": 1,
+                "tile": 1
+              },
+              "original_sync_calls": {},
+              "instrumented_sync_calls": {}
+            }
+          },
+          "instrumentation_coverage": {
+            "category": "instrumentation_coverage",
+            "passed": true,
+            "errors": [],
+            "warnings": [],
+            "metadata": {
+              "candidate_access_count": 0,
+              "inserted_memory_calls_count": 0
+            }
+          },
+          "compilation_validity": {
+            "category": "compilation_validity",
+            "passed": false,
+            "errors": [
+              "Compilation failed (rc=1): /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a3_ysk6qc_y/P83.cpp:10:31: error: expected 3 for loops after '#pragma omp parallel for', but found only 2\n   10 |   for (int i = 0; i < 6; ++i) {\n      |                               ^\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a3_ysk6qc_y/P83.cpp:8:35: note: as specified in 'collapse' clause\n    8 | #pragma omp parallel for collapse(3) num_threads(1)\n      |                                   ^\n1 error generated."
+            ],
+            "warnings": [],
+            "metadata": {
+              "return_code": 1
+            }
+          }
+        },
+        "all_errors": [
+          "Compilation failed (rc=1): /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a3_ysk6qc_y/P83.cpp:10:31: error: expected 3 for loops after '#pragma omp parallel for', but found only 2\n   10 |   for (int i = 0; i < 6; ++i) {\n      |                               ^\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a3_ysk6qc_y/P83.cpp:8:35: note: as specified in 'collapse' clause\n    8 | #pragma omp parallel for collapse(3) num_threads(1)\n      |                                   ^\n1 error generated."
+        ],
+        "all_warnings": []
+      },
+      "compile_result": {
+        "succeeded": false,
+        "command": [
+          "/opt/homebrew/opt/llvm/bin/clang++",
+          "-g",
+          "-O0",
+          "-fopenmp",
+          "-Wno-return-type",
+          "-Wno-deprecated-declarations",
+          "-Wno-writable-strings",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+          "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a3_ysk6qc_y/P83.cpp",
+          "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+          "-L/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+          "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+          "-lpthread",
+          "-lm",
+          "-o",
+          "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a3_ysk6qc_y/P83.out"
+        ],
+        "return_code": 1,
+        "stdout": "",
+        "stderr": "/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a3_ysk6qc_y/P83.cpp:10:31: error: expected 3 for loops after '#pragma omp parallel for', but found only 2\n   10 |   for (int i = 0; i < 6; ++i) {\n      |                               ^\n/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P83_a3_ysk6qc_y/P83.cpp:8:35: note: as specified in 'collapse' clause\n    8 | #pragma omp parallel for collapse(3) num_threads(1)\n      |                                   ^\n1 error generated.\n",
+        "binary_path": null,
+        "duration_sec": 0.1052,
+        "timed_out": false
+      },
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "NO_RACE",
+        "predicted_verdict": "COMPILE_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `COMPILE_ERROR` whereas expected verdict is `NO_RACE`."
+      },
+      "verdict": "COMPILE_ERROR",
+      "duration_sec": 0.1089
+    }
+  ],
+  "total_duration_sec": 55.6519,
+  "timestamp_utc": "2026-11-30T18:49:55.416570+00:00",
+  "tags": [
+    "openmp",
+    "no_race",
+    "LLVM (latest)",
+    "cpp",
+    "phase_a:COMPILE_FAILED",
+    "context:empty_unmonitored"
+  ],
+  "agent_error": null
+}

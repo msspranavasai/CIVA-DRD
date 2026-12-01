@@ -1,0 +1,19 @@
+VERDICT: RACE
+EXIT_CODES: [80]
+ERROR_REASON: None
+RACES_DETECTED (1):
+  - datarace detected at parallel region: 15 (line 274 and line 274)
+--- STDOUT ---
+
+
+ NAS Parallel Benchmarks (NPB3.3-OMP-C) - BT Benchmark
+
+ No input file inputbt.data. Using compiled defaults
+ Size:   12x  12x  12
+ Iterations:   60       dt:   0.0100000
+ Number of available threads:     4
+
+datarace detected at parallel region: 15 (line 274 and line 274)
+
+--- STDERR ---
+

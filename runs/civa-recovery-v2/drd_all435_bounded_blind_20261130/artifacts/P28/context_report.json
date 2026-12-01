@@ -1,0 +1,162 @@
+{
+  "program_id": "P28",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "math.h",
+    "stdlib.h",
+    "omp.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1,
+    0
+  ],
+  "line_to_phase_map": {
+    "108": 1,
+    "109": 1,
+    "110": 1,
+    "111": 1,
+    "112": 1,
+    "113": 1,
+    "121": 0,
+    "122": 0,
+    "123": 0,
+    "125": 1,
+    "126": 1,
+    "127": 1,
+    "128": 1,
+    "129": 1,
+    "130": 1,
+    "132": 1,
+    "133": 1,
+    "134": 1,
+    "135": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 120,
+      "end_line": 135,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_for_ordered",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_critical",
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "last_i",
+    "sum",
+    "is_larger"
+  ],
+  "private_variables": [
+    "i",
+    "islarger",
+    "my_islarger"
+  ],
+  "line_private_variables": {
+    "124": [
+      "i"
+    ],
+    "125": [
+      "i"
+    ],
+    "126": [
+      "i"
+    ],
+    "127": [
+      "i"
+    ],
+    "128": [
+      "i"
+    ],
+    "129": [
+      "i"
+    ],
+    "130": [
+      "i"
+    ]
+  },
+  "candidate_accesses": [
+    {
+      "variable": "last_i",
+      "expression": "last_i",
+      "access_type": "read",
+      "line_number": 110,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "check_i_islarger"
+    },
+    {
+      "variable": "last_i",
+      "expression": "last_i",
+      "access_type": "write",
+      "line_number": 111,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "check_i_islarger"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "read",
+      "line_number": 128,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_ordered"
+    },
+    {
+      "variable": "sum",
+      "expression": "sum",
+      "access_type": "write",
+      "line_number": 128,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_ordered"
+    },
+    {
+      "variable": "is_larger",
+      "expression": "is_larger",
+      "access_type": "read",
+      "line_number": 133,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_ordered"
+    },
+    {
+      "variable": "is_larger",
+      "expression": "is_larger",
+      "access_type": "write",
+      "line_number": 133,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_ordered"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Notice that although `#pragma omp for schedule(static, 1) ordered` has the `ordered` clause, the loop body does not contain a `#pragma omp ordered` directive protecting the call to `check_i_islarger(i)` or the update to `sum`.",
+    "Variables `i` and `islarger` inside `check_i_islarger` are thread-local (function parameter and stack-allocated local variable) and are excluded from shared candidate accesses."
+  ]
+}

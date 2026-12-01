@@ -1,0 +1,136 @@
+{
+  "program_id": "P4",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "omp.h",
+    "stdio.h",
+    "unistd.h",
+    "windows.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "29": 0,
+    "30": 0,
+    "32": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0,
+    "37": 0,
+    "38": 0,
+    "39": 0,
+    "40": 0,
+    "41": 0,
+    "42": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 27,
+      "end_line": 42,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "num_threads",
+        "shared"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 31,
+      "end_line": 38,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 33,
+      "end_line": 37,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "shared"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_master",
+    "omp_task"
+  ],
+  "shared_variables": [
+    "var",
+    "a"
+  ],
+  "private_variables": [
+    "s",
+    "v",
+    "wait",
+    "argc",
+    "argv",
+    "error"
+  ],
+  "line_private_variables": {},
+  "candidate_accesses": [
+    {
+      "variable": "var",
+      "expression": "var",
+      "access_type": "read",
+      "line_number": 35,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "var",
+      "expression": "var",
+      "access_type": "write",
+      "line_number": 35,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "var",
+      "expression": "var",
+      "access_type": "read",
+      "line_number": 41,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "var",
+      "expression": "var",
+      "access_type": "write",
+      "line_number": 41,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "Explicit phase IDs present on source lines: [0]",
+    "Nested OpenMP tasks inside master region: inner task accesses `var` at line 35 while master thread accesses `var` at line 41 after OMPT_WAIT(a, 1) synchronization."
+  ]
+}

@@ -1,0 +1,256 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+Structure for matrix benchmark @ 0x0x74ab028000
+xxx x x x x x x x x x x x x x x x x x x x x x x x 
+xxx                                               
+xxxx                                              
+  xxx                                             
+x  xxx                                            
+    xxx                                           
+x    xxxx x x x x x x x x x x x x x x x x x x x x 
+      xxx                                         
+x     xxxx                                        
+        xxx                                       
+x     x  xxx                                      
+          xxx                                     
+x     x    xxxx x x x x x x x x x x x x x x x x x 
+            xxx                                   
+x     x     xxxx                                  
+              xxx                                 
+x     x     x  xxx                                
+                xxx                               
+x     x     x    xxxx x x x x x x x x x x x x x x 
+                  xxx                             
+x     x     x     xxxx                            
+                    xxx                           
+x     x     x     x  xxx                          
+                      xxx                         
+x     x     x     x    xxxx x x x x x x x x x x x 
+                        xxx                       
+x     x     x     x     xxxx                      
+                          xxx                     
+x     x     x     x     x  xxx                    
+                            xxx                   
+x     x     x     x     x    xxxx x x x x x x x x 
+                              xxx                 
+x     x     x     x     x     xxxx                
+                                xxx               
+x     x     x     x     x     x  xxx              
+                                  xxx             
+x     x     x     x     x     x    xxxx x x x x x 
+                                    xxx           
+x     x     x     x     x     x     xxxx          
+                                      xxx         
+x     x     x     x     x     x     x  xxx        
+                                        xxx       
+x     x     x     x     x     x     x    xxxx x x 
+                                          xxx     
+x     x     x     x     x     x     x     xxxx    
+                                            xxx   
+x     x     x     x     x     x     x     x  xxx  
+                                              xxx 
+x     x     x     x     x     x     x     x    xxx
+                                                xx
+
+Computing SparseLU Factorization (50x50 matrix with 100x100 blocks)  completed!
+Structure for matrix benchmark @ 0x0x74ab028000
+xxx x x x x x x x x x x x x x x x x x x x x x x x 
+xxx x x x x x x x x x x x x x x x x x x x x x x x 
+xxxxx x x x x x x x x x x x x x x x x x x x x x x 
+  xxx x x x x x x x x x x x x x x x x x x x x x x 
+xxxxxxx x x x x x x x x x x x x x x x x x x x x x 
+    xxx x x x x x x x x x x x x x x x x x x x x x 
+xxxxxxxxx x x x x x x x x x x x x x x x x x x x x 
+      xxx x x x x x x x x x x x x x x x x x x x x 
+xxxxxxxxxxx x x x x x x x x x x x x x x x x x x x 
+        xxx x x x x x x x x x x x x x x x x x x x 
+xxxxxxxxxxxxx x x x x x x x x x x x x x x x x x x 
+          xxx x x x x x x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxx x x x x x x x x x x x x x x x x x 
+            xxx x x x x x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxx x x x x x x x x x x x x x x x x 
+              xxx x x x x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxx x x x x x x x x x x x x x x x 
+                xxx x x x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxx x x x x x x x x x x x x x x 
+                  xxx x x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x x x x x x 
+                    xxx x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x x x x x 
+                      xxx x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x x x x 
+                        xxx x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x x x 
+                          xxx x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x x 
+                            xxx x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x 
+                              xxx x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x 
+                                xxx x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x 
+                                  xxx x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x 
+                                    xxx x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x 
+                                      xxx x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x 
+                                        xxx x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x 
+                                          xxx x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x 
+                                            xxx x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+                                              xxx 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                                                xx
+
+
+Program             = SparseLU (Single version)
+Parameters          = S1=50x50, S2=100x100
+Model               = OpenMP (using tasks)
+Embedded cut-off    = none
+# of Threads        = 4
+Verification        = Not requested
+Time Program        = 7.796872 seconds
+Execution Date      = 2026/11/30;19:18
+Execution Message   = 
+Architecture        = Darwin-arm64;16
+Load Avg [1:5:15]   = ;;
+Compilation Date    = 2026
+Compilation Message = 
+Compiler            = clang
+Compiler Flags      = -fopenmp
+Linker              = clang
+Linker Flags        = -fopenmp
+
+Structure for matrix benchmark @ 0x0x7a4b420000
+xxx x x x x x x x x x x x x x x x x x x x x x x x 
+xxx                                               
+xxxx                                              
+  xxx                                             
+x  xxx                                            
+    xxx                                           
+x    xxxx x x x x x x x x x x x x x x x x x x x x 
+      xxx                                         
+x     xxxx                                        
+        xxx                                       
+x     x  xxx                                      
+          xxx                                     
+x     x    xxxx x x x x x x x x x x x x x x x x x 
+            xxx                                   
+x     x     xxxx                                  
+              xxx                                 
+x     x     x  xxx                                
+                xxx                               
+x     x     x    xxxx x x x x x x x x x x x x x x 
+                  xxx                             
+x     x     x     xxxx                            
+                    xxx                           
+x     x     x     x  xxx                          
+                      xxx                         
+x     x     x     x    xxxx x x x x x x x x x x x 
+                        xxx                       
+x     x     x     x     xxxx                      
+                          xxx                     
+x     x     x     x     x  xxx                    
+                            xxx                   
+x     x     x     x     x    xxxx x x x x x x x x 
+                              xxx                 
+x     x     x     x     x     xxxx                
+                                xxx               
+x     x     x     x     x     x  xxx              
+                                  xxx             
+x     x     x     x     x     x    xxxx x x x x x 
+                                    xxx           
+x     x     x     x     x     x     xxxx          
+                                      xxx         
+x     x     x     x     x     x     x  xxx        
+                                        xxx       
+x     x     x     x     x     x     x    xxxx x x 
+                                          xxx     
+x     x     x     x     x     x     x     xxxx    
+                                            xxx   
+x     x     x     x     x     x     x     x  xxx  
+                                              xxx 
+x     x     x     x     x     x     x     x    xxx
+                                                xx
+
+Computing SparseLU Factorization (50x50 matrix with 100x100 blocks)  completed!
+Structure for matrix benchmark @ 0x0x7a4b420000
+xxx x x x x x x x x x x x x x x x x x x x x x x x 
+xxx x x x x x x x x x x x x x x x x x x x x x x x 
+xxxxx x x x x x x x x x x x x x x x x x x x x x x 
+  xxx x x x x x x x x x x x x x x x x x x x x x x 
+xxxxxxx x x x x x x x x x x x x x x x x x x x x x 
+    xxx x x x x x x x x x x x x x x x x x x x x x 
+xxxxxxxxx x x x x x x x x x x x x x x x x x x x x 
+      xxx x x x x x x x x x x x x x x x x x x x x 
+xxxxxxxxxxx x x x x x x x x x x x x x x x x x x x 
+        xxx x x x x x x x x x x x x x x x x x x x 
+xxxxxxxxxxxxx x x x x x x x x x x x x x x x x x x 
+          xxx x x x x x x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxx x x x x x x x x x x x x x x x x x 
+            xxx x x x x x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxx x x x x x x x x x x x x x x x x 
+              xxx x x x x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxx x x x x x x x x x x x x x x x 
+                xxx x x x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxx x x x x x x x x x x x x x x 
+                  xxx x x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x x x x x x 
+                    xxx x x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x x x x x 
+                      xxx x x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x x x x 
+                        xxx x x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x x x 
+                          xxx x x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x x 
+                            xxx x x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x x 
+                              xxx x x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x x 
+                                xxx x x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x x 
+                                  xxx x x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x x 
+                                    xxx x x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x x 
+                                      xxx x x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x x 
+                                        xxx x x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x x 
+                                          xxx x x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx x 
+                                            xxx x 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+                                              xxx 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                                                xx
+
+
+Program             = SparseLU (Single version)
+Parameters          = S1=50x50, S2=100x100
+Model               = OpenMP (using tasks)
+Embedded cut-off    = none
+# of Threads        = 4
+Verification        = Not requested
+Time Program        = 7.794513 seconds
+Execution Date      = 2026/11/30;19:18
+Execution Message   = 
+Architecture        = Darwin-arm64;16
+Load Avg [1:5:15]   = ;;
+Compilation Date    = 2026
+Compilation Message = 
+Compiler            = clang
+Compiler Flags      = -fopenmp
+Linker              = clang
+Linker Flags        = -fopenmp
+
+--- STDERR ---
+

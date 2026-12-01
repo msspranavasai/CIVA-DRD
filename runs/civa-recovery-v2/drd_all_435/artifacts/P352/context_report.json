@@ -1,0 +1,201 @@
+{
+  "program_id": "P352",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h",
+    "unistd.h",
+    "assert.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "46": 0,
+    "47": 0,
+    "48": 0,
+    "49": 0,
+    "50": 0,
+    "51": 0,
+    "52": 0,
+    "53": 0,
+    "65": 0,
+    "66": 0,
+    "67": 0,
+    "68": 0,
+    "69": 0,
+    "70": 0,
+    "71": 0,
+    "72": 0,
+    "73": 0,
+    "74": 0,
+    "75": 0,
+    "76": 1,
+    "77": 1,
+    "78": 1,
+    "79": 1,
+    "80": 1,
+    "81": 1,
+    "82": 1,
+    "83": 1,
+    "84": 1,
+    "85": 1,
+    "86": 1,
+    "87": 1,
+    "88": 1,
+    "89": 1,
+    "90": 1,
+    "91": 1,
+    "92": 1,
+    "93": 1,
+    "94": 1,
+    "95": 1,
+    "96": 1,
+    "97": 1,
+    "98": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 46,
+      "end_line": 53,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "my_callback",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "t1",
+    "t2",
+    "data->shared.a",
+    "data->shared.b",
+    "data.shared.a",
+    "data.shared.b"
+  ],
+  "private_variables": [
+    "arg",
+    "dev",
+    "data",
+    "d",
+    "res",
+    "status",
+    "ret",
+    "probe_ret"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "data->shared.a",
+      "expression": "data->shared.a = 1",
+      "access_type": "write",
+      "line_number": 50,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data->shared.b",
+      "expression": "data->shared.b + 1",
+      "access_type": "read",
+      "line_number": 51,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data->shared.b",
+      "expression": "data->shared.b = data->shared.b + 1",
+      "access_type": "write",
+      "line_number": 51,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.shared.a",
+      "expression": "ldv_assert(data.shared.a == 1)",
+      "access_type": "read",
+      "line_number": 88,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.shared.b",
+      "expression": "ldv_assert(data.shared.b == 2)",
+      "access_type": "read",
+      "line_number": 89,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.shared.a",
+      "expression": "data.shared.a = -1",
+      "access_type": "write",
+      "line_number": 92,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.shared.b",
+      "expression": "data.shared.b = -1",
+      "access_type": "write",
+      "line_number": 93,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.shared.a",
+      "expression": "ldv_assert(data.shared.a == -1)",
+      "access_type": "read",
+      "line_number": 94,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "data.shared.b",
+      "expression": "ldv_assert(data.shared.b == -1)",
+      "access_type": "read",
+      "line_number": 95,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Threads t1 and t2 recover a pointer to main's stack-allocated struct my_data via container_of(dev, struct my_data, dev) and concurrently write to data->shared.a and data->shared.b without acquiring data->lock."
+  ]
+}

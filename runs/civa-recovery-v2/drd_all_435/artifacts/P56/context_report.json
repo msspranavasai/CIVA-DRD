@@ -1,0 +1,180 @@
+{
+  "program_id": "P56",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1,
+    0
+  ],
+  "line_to_phase_map": {
+    "107": 1,
+    "108": 1,
+    "109": 1,
+    "110": 1,
+    "111": 1,
+    "112": 1,
+    "113": 1,
+    "114": 1,
+    "115": 1,
+    "116": 1,
+    "120": 0,
+    "121": 0,
+    "122": 0,
+    "124": 1,
+    "125": 1,
+    "126": 1,
+    "127": 1,
+    "128": 1,
+    "130": 1,
+    "131": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 16,
+      "end_line": 20,
+      "phase_ids": [],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 24,
+      "end_line": 28,
+      "phase_ids": [],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads(nthreads)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 32,
+      "end_line": 36,
+      "phase_ids": [],
+      "function_name": "go_parallel_spread",
+      "clauses": [
+        "proc_bind(spread)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 40,
+      "end_line": 44,
+      "phase_ids": [],
+      "function_name": "go_parallel_close",
+      "clauses": [
+        "proc_bind(close)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 48,
+      "end_line": 52,
+      "phase_ids": [],
+      "function_name": "go_parallel_master",
+      "clauses": [
+        "proc_bind(master)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 119,
+      "end_line": 131,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_for_collapse",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_critical",
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "last_i",
+    "is_larger"
+  ],
+  "private_variables": [
+    "i",
+    "j",
+    "islarger",
+    "my_islarger",
+    "num_failed"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "last_i",
+      "expression": "last_i = 0",
+      "access_type": "write",
+      "line_number": 111,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "check_i_islarger"
+    },
+    {
+      "variable": "last_i",
+      "expression": "last_i",
+      "access_type": "read",
+      "line_number": 113,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "check_i_islarger"
+    },
+    {
+      "variable": "last_i",
+      "expression": "last_i",
+      "access_type": "read",
+      "line_number": 114,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "check_i_islarger"
+    },
+    {
+      "variable": "is_larger",
+      "expression": "is_larger",
+      "access_type": "read",
+      "line_number": 130,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_collapse"
+    },
+    {
+      "variable": "is_larger",
+      "expression": "is_larger = is_larger && my_islarger",
+      "access_type": "write",
+      "line_number": 130,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_for_collapse"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Static local variable `last_i` in `check_i_islarger()` is shared across all threads calling `check_i_islarger(i)` concurrently inside the `#pragma omp for` loop (notice `#pragma omp ordered` directive is missing inside the loop body even though the `ordered` clause is present on `#pragma omp for`).",
+    "Function parameter `i` and local variable `islarger` in `check_i_islarger` are thread-private stack variables and excluded from candidate_accesses.",
+    "Variable `is_larger` in `test_omp_for_collapse` is shared across threads in the parallel region and accessed inside `#pragma omp critical` at line 130."
+  ]
+}

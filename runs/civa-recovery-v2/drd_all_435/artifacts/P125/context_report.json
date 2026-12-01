@@ -1,0 +1,783 @@
+{
+  "program_id": "P125",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "float.h",
+    "limits.h",
+    "math.h",
+    "omp.h",
+    "stdint.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "sys/time.h",
+    "time.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    9,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "line_to_phase_map": {
+    "194": 9,
+    "195": 9,
+    "196": 9,
+    "197": 9,
+    "198": 9,
+    "199": 9,
+    "200": 9,
+    "201": 9,
+    "202": 9,
+    "203": 9,
+    "204": 9,
+    "205": 9,
+    "206": 9,
+    "207": 9,
+    "330": 0,
+    "331": 0,
+    "332": 0,
+    "337": 1,
+    "338": 1,
+    "339": 1,
+    "340": 1,
+    "348": 2,
+    "349": 2,
+    "350": 2,
+    "351": 2,
+    "356": 3,
+    "357": 3,
+    "358": 3,
+    "359": 3,
+    "360": 3,
+    "361": 3,
+    "362": 3,
+    "363": 3,
+    "364": 3,
+    "365": 3,
+    "366": 3,
+    "367": 3,
+    "368": 3,
+    "369": 3,
+    "370": 3,
+    "371": 3,
+    "372": 3,
+    "377": 4,
+    "378": 4,
+    "379": 4,
+    "385": 5,
+    "386": 5,
+    "387": 5,
+    "394": 6,
+    "395": 6,
+    "396": 6,
+    "403": 7,
+    "404": 7,
+    "405": 7,
+    "406": 7,
+    "423": 8,
+    "424": 8,
+    "425": 8,
+    "431": 9,
+    "432": 9,
+    "433": 9,
+    "434": 9,
+    "435": 9,
+    "436": 9,
+    "437": 9,
+    "438": 9
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 329,
+      "end_line": 332,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "particleFilter",
+      "clauses": [
+        "shared(weights, Nparticles)",
+        "private(x)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 336,
+      "end_line": 340,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "particleFilter",
+      "clauses": [
+        "shared(arrayX, arrayY, xe, ye)",
+        "private(x)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 347,
+      "end_line": 351,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "particleFilter",
+      "clauses": [
+        "shared(arrayX, arrayY, Nparticles, seed)",
+        "private(x)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 354,
+      "end_line": 372,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "particleFilter",
+      "clauses": [
+        "shared(likelihood, I, arrayX, arrayY, objxy, ind)",
+        "private(x, y, indX, indY)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 376,
+      "end_line": 379,
+      "phase_ids": [
+        4
+      ],
+      "function_name": "particleFilter",
+      "clauses": [
+        "shared(Nparticles, weights, likelihood)",
+        "private(x)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 384,
+      "end_line": 387,
+      "phase_ids": [
+        5
+      ],
+      "function_name": "particleFilter",
+      "clauses": [
+        "private(x)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 393,
+      "end_line": 396,
+      "phase_ids": [
+        6
+      ],
+      "function_name": "particleFilter",
+      "clauses": [
+        "shared(sumWeights, weights)",
+        "private(x)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 402,
+      "end_line": 406,
+      "phase_ids": [
+        7
+      ],
+      "function_name": "particleFilter",
+      "clauses": [
+        "private(x)",
+        "reduction(+ : xe, ye)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 422,
+      "end_line": 425,
+      "phase_ids": [
+        8
+      ],
+      "function_name": "particleFilter",
+      "clauses": [
+        "shared(u, u1, Nparticles)",
+        "private(x)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel_for",
+      "start_line": 429,
+      "end_line": 438,
+      "phase_ids": [
+        9
+      ],
+      "function_name": "particleFilter",
+      "clauses": [
+        "shared(CDF, Nparticles, xj, yj, u, arrayX, arrayY)",
+        "private(i, j)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "Nparticles",
+    "xe",
+    "ye",
+    "countOnes",
+    "objxy",
+    "weights",
+    "likelihood",
+    "arrayX",
+    "arrayY",
+    "xj",
+    "yj",
+    "u",
+    "k",
+    "sumWeights",
+    "u1"
+  ],
+  "private_variables": [
+    "x",
+    "y",
+    "indX",
+    "indY",
+    "i",
+    "j",
+    "index",
+    "lengthCDF",
+    "value"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "Nparticles",
+      "expression": "Nparticles",
+      "access_type": "read",
+      "line_number": 331,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "weights",
+      "expression": "weights[x]",
+      "access_type": "write",
+      "line_number": 331,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "xe",
+      "expression": "xe",
+      "access_type": "read",
+      "line_number": 338,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayX",
+      "expression": "arrayX[x]",
+      "access_type": "write",
+      "line_number": 338,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "ye",
+      "expression": "ye",
+      "access_type": "read",
+      "line_number": 339,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayY",
+      "expression": "arrayY[x]",
+      "access_type": "write",
+      "line_number": 339,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayX",
+      "expression": "arrayX[x]",
+      "access_type": "read",
+      "line_number": 349,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayX",
+      "expression": "arrayX[x]",
+      "access_type": "write",
+      "line_number": 349,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayY",
+      "expression": "arrayY[x]",
+      "access_type": "read",
+      "line_number": 350,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayY",
+      "expression": "arrayY[x]",
+      "access_type": "write",
+      "line_number": 350,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayX",
+      "expression": "arrayX[x]",
+      "access_type": "read",
+      "line_number": 358,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "objxy",
+      "expression": "objxy[y * 2 + 1]",
+      "access_type": "read",
+      "line_number": 358,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayY",
+      "expression": "arrayY[x]",
+      "access_type": "read",
+      "line_number": 359,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "objxy",
+      "expression": "objxy[y * 2]",
+      "access_type": "read",
+      "line_number": 359,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "k",
+      "expression": "k",
+      "access_type": "read",
+      "line_number": 360,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "countOnes",
+      "expression": "countOnes",
+      "access_type": "read",
+      "line_number": 360,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "countOnes",
+      "expression": "countOnes",
+      "access_type": "read",
+      "line_number": 362,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "likelihood",
+      "expression": "likelihood[x]",
+      "access_type": "write",
+      "line_number": 365,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "likelihood",
+      "expression": "likelihood[x]",
+      "access_type": "read",
+      "line_number": 367,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "likelihood",
+      "expression": "likelihood[x]",
+      "access_type": "write",
+      "line_number": 367,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "likelihood",
+      "expression": "likelihood[x]",
+      "access_type": "read",
+      "line_number": 371,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "countOnes",
+      "expression": "countOnes",
+      "access_type": "read",
+      "line_number": 371,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "likelihood",
+      "expression": "likelihood[x]",
+      "access_type": "write",
+      "line_number": 371,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "weights",
+      "expression": "weights[x]",
+      "access_type": "read",
+      "line_number": 378,
+      "phase_id": 4,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "likelihood",
+      "expression": "likelihood[x]",
+      "access_type": "read",
+      "line_number": 378,
+      "phase_id": 4,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "weights",
+      "expression": "weights[x]",
+      "access_type": "write",
+      "line_number": 378,
+      "phase_id": 4,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "weights",
+      "expression": "weights[x]",
+      "access_type": "read",
+      "line_number": 386,
+      "phase_id": 5,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "sumWeights",
+      "expression": "sumWeights",
+      "access_type": "read",
+      "line_number": 386,
+      "phase_id": 5,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "sumWeights",
+      "expression": "sumWeights",
+      "access_type": "write",
+      "line_number": 386,
+      "phase_id": 5,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "Nparticles",
+      "expression": "Nparticles",
+      "access_type": "read",
+      "line_number": 395,
+      "phase_id": 6,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "weights",
+      "expression": "weights[x]",
+      "access_type": "read",
+      "line_number": 395,
+      "phase_id": 6,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "sumWeights",
+      "expression": "sumWeights",
+      "access_type": "read",
+      "line_number": 395,
+      "phase_id": 6,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "weights",
+      "expression": "weights[x]",
+      "access_type": "write",
+      "line_number": 395,
+      "phase_id": 6,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayX",
+      "expression": "arrayX[x]",
+      "access_type": "read",
+      "line_number": 404,
+      "phase_id": 7,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "weights",
+      "expression": "weights[x]",
+      "access_type": "read",
+      "line_number": 404,
+      "phase_id": 7,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayY",
+      "expression": "arrayY[x]",
+      "access_type": "read",
+      "line_number": 405,
+      "phase_id": 7,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "weights",
+      "expression": "weights[x]",
+      "access_type": "read",
+      "line_number": 405,
+      "phase_id": 7,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "u1",
+      "expression": "u1",
+      "access_type": "read",
+      "line_number": 424,
+      "phase_id": 8,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "Nparticles",
+      "expression": "Nparticles",
+      "access_type": "read",
+      "line_number": 424,
+      "phase_id": 8,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "u",
+      "expression": "u[x]",
+      "access_type": "write",
+      "line_number": 424,
+      "phase_id": 8,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "Nparticles",
+      "expression": "Nparticles",
+      "access_type": "read",
+      "line_number": 432,
+      "phase_id": 9,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "u",
+      "expression": "u[j]",
+      "access_type": "read",
+      "line_number": 432,
+      "phase_id": 9,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "Nparticles",
+      "expression": "Nparticles",
+      "access_type": "read",
+      "line_number": 434,
+      "phase_id": 9,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayX",
+      "expression": "arrayX[i]",
+      "access_type": "read",
+      "line_number": 436,
+      "phase_id": 9,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "xj",
+      "expression": "xj[j]",
+      "access_type": "write",
+      "line_number": 436,
+      "phase_id": 9,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "arrayY",
+      "expression": "arrayY[i]",
+      "access_type": "read",
+      "line_number": 437,
+      "phase_id": 9,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    },
+    {
+      "variable": "yj",
+      "expression": "yj[j]",
+      "access_type": "write",
+      "line_number": 437,
+      "phase_id": 9,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "particleFilter"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
+    "In phase 5 (lines 384-387), sumWeights is accumulated inside an omp parallel for loop without a reduction clause or synchronization.",
+    "In phase 7 (lines 402-406), xe and ye are privatized by reduction(+ : xe, ye) and excluded from candidate_accesses."
+  ]
+}

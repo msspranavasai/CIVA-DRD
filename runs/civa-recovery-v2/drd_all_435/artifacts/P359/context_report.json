@@ -1,0 +1,131 @@
+{
+  "program_id": "P359",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "assert.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "176": 0,
+    "177": 0,
+    "178": 0,
+    "179": 0,
+    "180": 0,
+    "181": 0,
+    "182": 0,
+    "183": 0,
+    "185": 0,
+    "186": 0,
+    "187": 0,
+    "188": 0,
+    "189": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 175,
+      "end_line": 189,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_requires_atomic_acq_rel",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic"
+  ],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "x",
+    "y",
+    "errors"
+  ],
+  "private_variables": [
+    "thrd",
+    "tmp",
+    "_test_conditionEval"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "write",
+      "line_number": 179,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_requires_atomic_acq_rel"
+    },
+    {
+      "variable": "y",
+      "expression": "y",
+      "access_type": "write",
+      "line_number": 180,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_requires_atomic_acq_rel"
+    },
+    {
+      "variable": "y",
+      "expression": "y",
+      "access_type": "atomic_read",
+      "line_number": 185,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_requires_atomic_acq_rel"
+    },
+    {
+      "variable": "x",
+      "expression": "x",
+      "access_type": "read",
+      "line_number": 187,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_requires_atomic_acq_rel"
+    },
+    {
+      "variable": "errors",
+      "expression": "errors",
+      "access_type": "read",
+      "line_number": 187,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_requires_atomic_acq_rel"
+    },
+    {
+      "variable": "errors",
+      "expression": "errors",
+      "access_type": "write",
+      "line_number": 187,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_requires_atomic_acq_rel"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "Line 187 uses macro `TEST_TEST_AND_SET(errors, x != 10)` which reads `x` and reads/writes `errors` (`errors += _test_conditionEval`).",
+    "Explicit phase IDs present on source lines: [0]"
+  ]
+}

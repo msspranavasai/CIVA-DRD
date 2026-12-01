@@ -1,0 +1,9 @@
+VERDICT: RUNTIME_ERROR
+EXIT_CODES: [-11]
+ERROR_REASON: Process terminated by signal 11 (return code -11).
+RACES_DETECTED (0):
+
+--- STDOUT ---
+
+--- STDERR ---
+

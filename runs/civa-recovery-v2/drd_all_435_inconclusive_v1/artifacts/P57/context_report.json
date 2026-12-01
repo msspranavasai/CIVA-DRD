@@ -1,0 +1,258 @@
+{
+  "program_id": "P57",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "string.h",
+    "unistd.h",
+    "stdlib.h",
+    "assert.h",
+    "math.h",
+    "sched.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "time.h",
+    "unistd.h",
+    "omp.h",
+    "papi.h",
+    "papi_counters.list"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "323": 0,
+    "325": 1,
+    "326": 1,
+    "327": 1,
+    "328": 1,
+    "329": 1,
+    "330": 1,
+    "331": 1,
+    "332": 1,
+    "333": 1,
+    "334": 1,
+    "335": 1,
+    "336": 1,
+    "337": 1,
+    "338": 1,
+    "339": 1,
+    "340": 1,
+    "341": 1,
+    "342": 1,
+    "343": 1,
+    "344": 1,
+    "345": 1,
+    "346": 1,
+    "347": 1,
+    "348": 1,
+    "349": 1,
+    "350": 1,
+    "351": 1,
+    "352": 1,
+    "353": 1,
+    "354": 1,
+    "355": 1,
+    "356": 1,
+    "357": 1,
+    "358": 1,
+    "359": 1,
+    "360": 1,
+    "361": 1,
+    "362": 1,
+    "363": 1,
+    "364": 1,
+    "365": 1,
+    "366": 1,
+    "367": 1,
+    "368": 1,
+    "369": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 322,
+      "end_line": 369,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 491,
+      "end_line": 495,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 541,
+      "end_line": 572,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 578,
+      "end_line": 592,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 601,
+      "end_line": 622,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 629,
+      "end_line": 651,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 658,
+      "end_line": 681,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 740,
+      "end_line": 745,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "polybench_alloc_data",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_master",
+    "omp_barrier"
+  ],
+  "shared_variables": [
+    "i",
+    "j",
+    "iz",
+    "iy",
+    "ix",
+    "cz",
+    "cym",
+    "cxm",
+    "polybench_papi_counters_threadid",
+    "polybench_program_total_flops",
+    "polybench_papi_eventset",
+    "polybench_papi_eventlist",
+    "polybench_t_start",
+    "polybench_t_end",
+    "polybench_c_end",
+    "stat",
+    "cycles_lo",
+    "cycles_hi",
+    "tmp",
+    "buf",
+    "errstring",
+    "verbose",
+    "val"
+  ],
+  "private_variables": [
+    "argc",
+    "argv",
+    "file",
+    "line",
+    "call",
+    "retval",
+    "k",
+    "evid",
+    "descr",
+    "num",
+    "n",
+    "elt_size"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 335,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 345,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 355,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "tmp",
+      "expression": "tmp[iz][iy]",
+      "access_type": "read",
+      "line_number": 366,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Window 1-163: deterministic analysis (TimeoutError).",
+    "Window 164-392: deterministic analysis (RuntimeError).",
+    "Window 393-726: deterministic analysis (RuntimeError).",
+    "Window 727-745: deterministic analysis (RuntimeError)."
+  ]
+}

@@ -1,0 +1,4 @@
+STATUS: COMPILE_FAILED
+WARNING: Phase A failed (COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_n5amca2j/prog.c:189:52: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'int'
+  189 | #pragma omp parallel sections private(i) reduction(- : diff)
+    ). No //phase id:N annotations were produced; defaulting unannotated regions to phase 1 (OpenMP) or phase 0 (Pthreads).

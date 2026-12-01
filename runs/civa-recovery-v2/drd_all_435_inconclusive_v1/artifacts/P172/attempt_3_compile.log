@@ -1,0 +1,30 @@
+COMMAND: /opt/homebrew/opt/llvm/bin/clang++ -g -O0 -fopenmp -fopenmp-version=60 -Wno-return-type -Wno-deprecated-declarations -Wno-writable-strings -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a3_hqj13qtk/P172.cpp /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so -L/opt/homebrew/opt/llvm/lib -Wl,-rpath,/opt/homebrew/opt/llvm/lib -Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build -lpthread -lm -o /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a3_hqj13qtk/P172.out
+RETURN_CODE: 1
+SUCCEEDED: False
+DURATION_SEC: 0.3581
+--- STDOUT ---
+
+--- STDERR ---
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a3_hqj13qtk/P172.cpp:707:9: error: no matching function for call to 'drace_read'
+  707 |         drace_read(&elemToNode[lnode], omp_get_thread_num(), 2, 677);
+      |         ^~~~~~~~~~
+/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src/drace_c.h:35:6: note: candidate function not viable: no known conversion from 'const Index_t *' (aka 'const int *') to 'void *' for 1st argument
+   35 | void drace_read(void* addr, int tid, int phase, int callID);
+      |      ^          ~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a3_hqj13qtk/P172.cpp:727:18: error: cannot take the address of an rvalue of type 'Index_t' (aka 'int')
+  727 |       drace_read(&domain.nodeElemCount(gnode), omp_get_thread_num(), 3, 687);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a3_hqj13qtk/P172.cpp:1234:18: error: cannot take the address of an rvalue of type 'Index_t' (aka 'int')
+ 1234 |       drace_read(&domain.nodeElemCount(gnode), omp_get_thread_num(), 7, 994);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a3_hqj13qtk/P172.cpp:1402:20: error: cannot take the address of an rvalue of type 'Index_t' (aka 'int')
+ 1402 |         drace_read(&domain.symmX(i), omp_get_thread_num(), 9, 1128);
+      |                    ^~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a3_hqj13qtk/P172.cpp:1410:20: error: cannot take the address of an rvalue of type 'Index_t' (aka 'int')
+ 1410 |         drace_read(&domain.symmY(i), omp_get_thread_num(), 9, 1134);
+      |                    ^~~~~~~~~~~~~~~~
+/private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P172_a3_hqj13qtk/P172.cpp:1418:20: error: cannot take the address of an rvalue of type 'Index_t' (aka 'int')
+ 1418 |         drace_read(&domain.symmZ(i), omp_get_thread_num(), 9, 1140);
+      |                    ^~~~~~~~~~~~~~~~
+6 errors generated.
+

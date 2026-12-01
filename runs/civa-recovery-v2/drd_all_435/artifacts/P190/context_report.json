@@ -1,0 +1,28 @@
+{
+  "program_id": "P190",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "P",
+    "A"
+  ],
+  "private_variables": [
+    "pri",
+    "i",
+    "j",
+    "arr"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp (uses only single-threaded `#pragma omp simd lastprivate(pri)` without multi-threaded `#pragma omp parallel` or Pthreads).",
+    "No multi-threaded parallel regions exist, so candidate_accesses is empty."
+  ]
+}

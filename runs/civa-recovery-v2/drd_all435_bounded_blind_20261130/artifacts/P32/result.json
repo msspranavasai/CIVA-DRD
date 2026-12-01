@@ -1,0 +1,101 @@
+{
+  "experiment_id": "drd_all435_bounded_blind_20261130",
+  "program_id": "P32",
+  "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P32.c",
+  "concurrency_model": "openmp",
+  "evaluation_mode": "blind_evaluation",
+  "model_name": "gemini-4-argon",
+  "prompt_version": "v1.1-windowed",
+  "phase_a_executed": true,
+  "phase_b_source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P32/phase_b_augmented.c",
+  "source_map_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_all435_bounded_blind_20261130/artifacts/P32/source_map.json",
+  "final_instrumented_source_path": null,
+  "first_attempt_verdict": "COMPILE_ERROR",
+  "final_verdict": "COMPILE_ERROR",
+  "total_attempts": 1,
+  "repair_attempts_used": 0,
+  "compile_succeeded": false,
+  "validation_passed": false,
+  "runtime_succeeded": false,
+  "races_detected": [],
+  "ground_truth": {
+    "expected_verdict": "NO_RACE",
+    "expected_phase": null,
+    "expected_lines": [],
+    "race_location_text": null,
+    "what_changed": null,
+    "benchmark_suite": "LLVM (latest)"
+  },
+  "first_attempt_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "COMPILE_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `COMPILE_ERROR` whereas expected verdict is `NO_RACE`."
+  },
+  "final_comparison": {
+    "has_ground_truth": true,
+    "expected_verdict": "NO_RACE",
+    "predicted_verdict": "COMPILE_ERROR",
+    "verdict_matches": false,
+    "expected_phase": null,
+    "detected_phases": [],
+    "phase_matches": null,
+    "classification": "INCONCLUSIVE",
+    "discrepancy_feedback": "Attempt ended with non-conclusive verdict `COMPILE_ERROR` whereas expected verdict is `NO_RACE`."
+  },
+  "attempts": [
+    {
+      "experiment_id": "drd_all435_bounded_blind_20261130",
+      "program_id": "P32",
+      "attempt_number": 1,
+      "evaluation_mode": "blind_evaluation",
+      "trigger_reason": null,
+      "instrumented_source_hash": "e2829896f830155d",
+      "instrumented_source_path": null,
+      "review_report": null,
+      "validation_report": null,
+      "compile_result": {
+        "succeeded": false,
+        "command": [],
+        "return_code": -1,
+        "stdout": "",
+        "stderr": "COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_eeusmu92/prog.c:176:68: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'int'\n  176 | #pragma omp parallel for schedule(dynamic, 1) private(i) reduction(- : diff)\n      |                                                                    ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_eeusmu92/prog.c:213:68: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'double'\n  213 | #pragma omp parallel for schedule(dynamic, 1) private(i) reduction(- : ddiff)\n      |                                                                    ^\n2 errors generated.\n",
+        "binary_path": null,
+        "duration_sec": 0.0,
+        "timed_out": false
+      },
+      "execution_result": null,
+      "detector_result": null,
+      "ground_truth_comparison": {
+        "has_ground_truth": true,
+        "expected_verdict": "NO_RACE",
+        "predicted_verdict": "COMPILE_ERROR",
+        "verdict_matches": false,
+        "expected_phase": null,
+        "detected_phases": [],
+        "phase_matches": null,
+        "classification": "INCONCLUSIVE",
+        "discrepancy_feedback": "Attempt ended with non-conclusive verdict `COMPILE_ERROR` whereas expected verdict is `NO_RACE`."
+      },
+      "verdict": "COMPILE_ERROR",
+      "duration_sec": 0.0
+    }
+  ],
+  "total_duration_sec": 0.2092,
+  "timestamp_utc": "2026-11-30T17:14:04.550715+00:00",
+  "tags": [
+    "openmp",
+    "no_race",
+    "LLVM (latest)",
+    "c",
+    "workload:bounded",
+    "phase_a:COMPILE_FAILED",
+    "original_source:compile_failed"
+  ],
+  "agent_error": null
+}

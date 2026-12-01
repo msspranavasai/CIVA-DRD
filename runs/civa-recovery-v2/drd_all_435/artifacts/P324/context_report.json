@@ -1,0 +1,204 @@
+{
+  "program_id": "P324",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "assert.h",
+    "omp.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "175": 0,
+    "177": 0,
+    "178": 0,
+    "179": 0,
+    "180": 0,
+    "181": 0,
+    "182": 0,
+    "193": 1,
+    "194": 1,
+    "195": 1,
+    "196": 1,
+    "197": 1,
+    "198": 1,
+    "199": 1,
+    "200": 1,
+    "201": 1,
+    "202": 1,
+    "203": 1,
+    "204": 1,
+    "205": 1,
+    "217": 1,
+    "219": 1,
+    "220": 1,
+    "221": 1,
+    "222": 1,
+    "223": 1,
+    "224": 1,
+    "225": 1,
+    "226": 1,
+    "227": 1,
+    "228": 1,
+    "229": 1,
+    "230": 1,
+    "231": 1,
+    "232": 1,
+    "233": 1,
+    "234": 1,
+    "235": 1,
+    "236": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 174,
+      "end_line": 182,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "testTaskWithLockBasic",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 176,
+      "end_line": 181,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "testTaskWithLockBasic",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 216,
+      "end_line": 236,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "testTaskWithLockAdvanced",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 218,
+      "end_line": 235,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "testTaskWithLockAdvanced",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_set_lock",
+    "omp_unset_lock"
+  ],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "count",
+    "countPrime"
+  ],
+  "private_variables": [
+    "numThreads",
+    "errors",
+    "ret",
+    "number",
+    "num",
+    "expectedVal",
+    "i",
+    "idx"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "count",
+      "expression": "count",
+      "access_type": "read",
+      "line_number": 179,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithLockBasic"
+    },
+    {
+      "variable": "count",
+      "expression": "count",
+      "access_type": "write",
+      "line_number": 179,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithLockBasic"
+    },
+    {
+      "variable": "count",
+      "expression": "count",
+      "access_type": "read",
+      "line_number": 223,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithLockAdvanced"
+    },
+    {
+      "variable": "count",
+      "expression": "count",
+      "access_type": "write",
+      "line_number": 223,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithLockAdvanced"
+    },
+    {
+      "variable": "count",
+      "expression": "count",
+      "access_type": "read",
+      "line_number": 224,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithLockAdvanced"
+    },
+    {
+      "variable": "countPrime",
+      "expression": "countPrime",
+      "access_type": "read",
+      "line_number": 231,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithLockAdvanced"
+    },
+    {
+      "variable": "countPrime",
+      "expression": "countPrime",
+      "access_type": "write",
+      "line_number": 231,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "testTaskWithLockAdvanced"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Note: In OpenMP tasks without default/shared clauses, local variables declared in the enclosing function outside the parallel region (count, countPrime, A) are shared in the parallel region and thus remain shared in the task region. Local variables declared inside isPrime (ret, num) and inside the task (idx, ret) are thread/task-private."
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "program_id": "P241",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdio.h",
+    "stdlib.h",
+    "assert.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [],
+  "line_to_phase_map": {},
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 59,
+      "end_line": 67,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "thr1",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create"
+  ],
+  "shared_variables": [
+    "s",
+    "t",
+    "c"
+  ],
+  "private_variables": [
+    "cond",
+    "l",
+    "arg"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "t",
+      "expression": "assume(t != -1);",
+      "access_type": "read",
+      "line_number": 40,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "t",
+      "expression": "*l = t;",
+      "access_type": "read",
+      "line_number": 41,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "t",
+      "expression": "t = t + 1;",
+      "access_type": "read",
+      "line_number": 42,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "t",
+      "expression": "t = t + 1;",
+      "access_type": "write",
+      "line_number": 42,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "s",
+      "expression": "spin_lock(l, t, s);",
+      "access_type": "read",
+      "line_number": 61,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "c",
+      "expression": "c = 1;",
+      "access_type": "write",
+      "line_number": 62,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "c",
+      "expression": "assert(c == 1);",
+      "access_type": "read",
+      "line_number": 63,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "c",
+      "expression": "c = 0;",
+      "access_type": "write",
+      "line_number": 64,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "s",
+      "expression": "spin_unlock(s);",
+      "access_type": "read",
+      "line_number": 65,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "s",
+      "expression": "spin_unlock(s);",
+      "access_type": "write",
+      "line_number": 65,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "No explicit `//phase id:N` comments found; use default phase 0."
+  ]
+}

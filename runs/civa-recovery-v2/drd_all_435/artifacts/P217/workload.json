@@ -1,0 +1,9 @@
+{
+  "profile": "standard",
+  "program_args": [
+    "-n",
+    "4",
+    "-s",
+    "64"
+  ]
+}

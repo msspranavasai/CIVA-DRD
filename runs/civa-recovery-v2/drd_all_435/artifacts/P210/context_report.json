@@ -1,0 +1,294 @@
+{
+  "program_id": "P210",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "assert.h",
+    "math.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "time.h",
+    "omp.h",
+    "stdint.h",
+    "sys/time.h",
+    "float.h",
+    "unistd.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "line_to_phase_map": {
+    "62": 3,
+    "63": 3,
+    "64": 3,
+    "65": 3,
+    "69": 3,
+    "70": 3,
+    "71": 3,
+    "72": 3,
+    "73": 3,
+    "74": 3,
+    "75": 3,
+    "76": 3,
+    "77": 3,
+    "78": 3,
+    "88": 3,
+    "89": 3,
+    "90": 3,
+    "91": 3,
+    "92": 3,
+    "93": 3,
+    "207": 2,
+    "208": 2,
+    "210": 2,
+    "211": 2,
+    "212": 2,
+    "213": 2,
+    "214": 2,
+    "215": 2,
+    "216": 2,
+    "217": 2,
+    "218": 2,
+    "219": 2,
+    "220": 2,
+    "221": 2,
+    "222": 2,
+    "301": 1,
+    "302": 1,
+    "305": 1,
+    "306": 1,
+    "307": 1,
+    "308": 1,
+    "309": 1,
+    "310": 1,
+    "311": 1,
+    "312": 1,
+    "313": 1,
+    "314": 1,
+    "315": 1,
+    "316": 1,
+    "318": 1,
+    "320": 1,
+    "506": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 59,
+      "end_line": 93,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "sweep",
+      "clauses": [
+        "shared(u_, unew_, f, nx, ny, dx, dy, itold, itnew, block_size)"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 66,
+      "end_line": 70,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "sweep",
+      "clauses": [
+        "shared(u_, unew_)",
+        "firstprivate(i, j, block_size, nx, ny)",
+        "depend(in : unew[i : block_size][j : block_size])",
+        "depend(out : u[i : block_size][j : block_size])"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 79,
+      "end_line": 89,
+      "phase_ids": [
+        3
+      ],
+      "function_name": "sweep",
+      "clauses": [
+        "shared(u_, unew_)",
+        "firstprivate(dx, dy, nx, ny, block_size, i, j, xdm1, xdp1, ydp1, ydm1)",
+        "depend(out : unew[i : block_size][j : block_size])",
+        "depend(in : f[i : block_size][j : block_size], u[i : block_size][j : block_size], u[(i - xdm1) : block_size][j : block_size], u[i : block_size][(j + ydp1) : block_size], u[i : block_size][(j - ydm1) : block_size], u[(i + xdp1) : block_size][j : block_size])"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 205,
+      "end_line": 222,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "run",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 209,
+      "end_line": 220,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "run",
+      "clauses": [
+        "firstprivate(i, j)",
+        "private(ii, jj)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 299,
+      "end_line": 320,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "rhs",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 303,
+      "end_line": 315,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "rhs",
+      "clauses": [
+        "firstprivate(block_size, i, j, nx, ny)",
+        "private(ii, jj, x, y)",
+        "shared(f)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 504,
+      "end_line": 506,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_master",
+    "omp_task",
+    "omp_task_depend"
+  ],
+  "shared_variables": [
+    "u_",
+    "unew_",
+    "f",
+    "dx",
+    "dy",
+    "itold",
+    "itnew",
+    "num_threads"
+  ],
+  "private_variables": [
+    "it",
+    "i",
+    "j",
+    "ii",
+    "jj",
+    "x",
+    "y",
+    "xdm1",
+    "xdp1",
+    "ydp1",
+    "ydm1",
+    "start_i",
+    "start_j"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "itold",
+      "expression": "itold",
+      "access_type": "read",
+      "line_number": 63,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sweep"
+    },
+    {
+      "variable": "itnew",
+      "expression": "itnew",
+      "access_type": "read",
+      "line_number": 63,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sweep"
+    },
+    {
+      "variable": "u_",
+      "expression": "u_",
+      "access_type": "read",
+      "line_number": 69,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sweep"
+    },
+    {
+      "variable": "unew_",
+      "expression": "unew_",
+      "access_type": "read",
+      "line_number": 69,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sweep"
+    },
+    {
+      "variable": "u_",
+      "expression": "u_",
+      "access_type": "read",
+      "line_number": 88,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sweep"
+    },
+    {
+      "variable": "unew_",
+      "expression": "unew_",
+      "access_type": "read",
+      "line_number": 88,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "sweep"
+    },
+    {
+      "variable": "num_threads",
+      "expression": "num_threads = omp_get_num_threads()",
+      "access_type": "write",
+      "line_number": 506,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [3, 2, 1, 0]",
+    "In sweep (phase 3), tasks call inline helpers copy_block and compute_estimate which access (*u)[i][j], (*unew)[i][j], and (*f)[i][j] using OpenMP task depend clauses on 2D array sections."
+  ]
+}

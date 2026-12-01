@@ -1,0 +1,162 @@
+{
+  "program_id": "P111",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "omp.h",
+    "stdlib.h",
+    "windows.h",
+    "pthread.h",
+    "errno.h",
+    "time.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "135": 0,
+    "137": 1,
+    "139": 1,
+    "140": 1,
+    "142": 1,
+    "143": 1,
+    "145": 1,
+    "146": 1,
+    "147": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 16,
+      "end_line": 20,
+      "phase_ids": [],
+      "function_name": "go_parallel",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 24,
+      "end_line": 28,
+      "phase_ids": [],
+      "function_name": "go_parallel_nthreads",
+      "clauses": [
+        "num_threads"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 32,
+      "end_line": 36,
+      "phase_ids": [],
+      "function_name": "go_parallel_spread",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 40,
+      "end_line": 44,
+      "phase_ids": [],
+      "function_name": "go_parallel_close",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 48,
+      "end_line": 52,
+      "phase_ids": [],
+      "function_name": "go_parallel_master",
+      "clauses": [
+        "proc_bind"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 134,
+      "end_line": 147,
+      "phase_ids": [
+        0,
+        1
+      ],
+      "function_name": "test_omp_task_if",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 138,
+      "end_line": 143,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_omp_task_if",
+      "clauses": [
+        "if",
+        "shared"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic",
+    "omp_single",
+    "omp_task",
+    "omp_critical"
+  ],
+  "shared_variables": [
+    "condition_false",
+    "count",
+    "result"
+  ],
+  "private_variables": [
+    "nthreads",
+    "sleeptime",
+    "i",
+    "num_failed"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "count",
+      "expression": "count",
+      "access_type": "read",
+      "line_number": 142,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_if"
+    },
+    {
+      "variable": "result",
+      "expression": "result",
+      "access_type": "write",
+      "line_number": 142,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_if"
+    },
+    {
+      "variable": "count",
+      "expression": "count",
+      "access_type": "write",
+      "line_number": 145,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": true,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_task_if"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Only lines annotated with //phase id:N inside test_omp_task_if are included in candidate_accesses."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "program_id": "P113",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "cstdio",
+    "cstdlib"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0
+  ],
+  "line_to_phase_map": {
+    "8": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 7,
+      "end_line": 12,
+      "phase_ids": [
+        0
+      ],
+      "function_name": null,
+      "clauses": [
+        "collapse",
+        "num_threads"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [],
+  "private_variables": [
+    "i",
+    "j"
+  ],
+  "candidate_accesses": [],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0]",
+    "Only loop induction variables i and j are accessed inside the parallel region, both of which are private."
+  ]
+}

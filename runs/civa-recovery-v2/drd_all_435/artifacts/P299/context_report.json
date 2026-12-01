@@ -1,0 +1,91 @@
+{
+  "program_id": "P299",
+  "concurrency_model": "pthreads",
+  "detected_headers": [
+    "pthread.h",
+    "stdlib.h"
+  ],
+  "thread_id_expression": "drace_tid()",
+  "phase_ids_present": [
+    1,
+    0,
+    2
+  ],
+  "line_to_phase_map": {
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "22": 1,
+    "23": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "pthread_worker",
+      "start_line": 8,
+      "end_line": 14,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "foo",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "pthread_mutex_init",
+    "pthread_mutex_lock",
+    "pthread_mutex_unlock",
+    "pthread_create",
+    "pthread_join"
+  ],
+  "shared_variables": [
+    "s->myint"
+  ],
+  "private_variables": [
+    "arg",
+    "s",
+    "id1",
+    "id2"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "s->myint",
+      "expression": "s->myint",
+      "access_type": "read",
+      "line_number": 7,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "s->myint",
+      "expression": "s->myint = s->myint + 1",
+      "access_type": "write",
+      "line_number": 7,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: pthreads",
+    "Recommended thread ID expression: drace_tid()",
+    "Explicit phase IDs present on source lines: [0, 1, 2]",
+    "Heap-allocated mystruct *s is passed to both threads executing foo(), making s->myint a shared variable accessed inside acc(s) on line 7 under phase id:1."
+  ]
+}

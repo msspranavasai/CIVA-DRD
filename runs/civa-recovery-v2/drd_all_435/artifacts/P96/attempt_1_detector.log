@@ -1,0 +1,14 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+OMP_TARGET_OFFLOAD Policy:  OMP_TARGET_OFFLOAD not set
+Target region executed on init dev TRUE
+
+OMP_TARGET_OFFLOAD Policy:  OMP_TARGET_OFFLOAD not set
+Target region executed on init dev TRUE
+
+--- STDERR ---
+

@@ -1,0 +1,1899 @@
+{
+  "program_id": "P138",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "stdio.h",
+    "stdlib.h",
+    "omp.h",
+    "libgen.h",
+    "math.h",
+    "memory.h",
+    "stddef.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "sys/time.h",
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "sys/resource.h",
+    "sys/time.h",
+    "sys/utsname.h",
+    "time.h",
+    "unistd.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    1,
+    3
+  ],
+  "line_to_phase_map": {
+    "4847": 1,
+    "4858": 3
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_task",
+      "start_line": 195,
+      "end_line": 196,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 197,
+      "end_line": 198,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 273,
+      "end_line": 274,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 275,
+      "end_line": 276,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 337,
+      "end_line": 338,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 341,
+      "end_line": 342,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 343,
+      "end_line": 344,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 397,
+      "end_line": 398,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 399,
+      "end_line": 400,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 449,
+      "end_line": 450,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 451,
+      "end_line": 452,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 573,
+      "end_line": 574,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 575,
+      "end_line": 576,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 663,
+      "end_line": 664,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 665,
+      "end_line": 666,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 946,
+      "end_line": 947,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 948,
+      "end_line": 949,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1128,
+      "end_line": 1129,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1130,
+      "end_line": 1131,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1787,
+      "end_line": 1788,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 1789,
+      "end_line": 1790,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 2185,
+      "end_line": 2186,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 2187,
+      "end_line": 2188,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 3724,
+      "end_line": 3725,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 3726,
+      "end_line": 3727,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4618,
+      "end_line": 4619,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4620,
+      "end_line": 4621,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4731,
+      "end_line": 4732,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4734,
+      "end_line": 4735,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4737,
+      "end_line": 4738,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4740,
+      "end_line": 4741,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4743,
+      "end_line": 4744,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4750,
+      "end_line": 4751,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4756,
+      "end_line": 4757,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4759,
+      "end_line": 4760,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4762,
+      "end_line": 4763,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4765,
+      "end_line": 4766,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4768,
+      "end_line": 4769,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4771,
+      "end_line": 4772,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 4844,
+      "end_line": 4847,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4846,
+      "end_line": 4847,
+      "phase_ids": [
+        1
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 4855,
+      "end_line": 4858,
+      "phase_ids": [
+        3
+      ],
+      "function_name": null,
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_task",
+      "start_line": 4857,
+      "end_line": 4858,
+      "phase_ids": [
+        3
+      ],
+      "function_name": null,
+      "clauses": [
+        "untied"
+      ]
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_task",
+    "omp_taskwait",
+    "omp_single"
+  ],
+  "shared_variables": [
+    "i",
+    "j",
+    "k",
+    "l1",
+    "l0",
+    "factors",
+    "d",
+    "bots_sequential_flag",
+    "bots_check_flag",
+    "bots_result",
+    "bots_output_format",
+    "bots_print_header",
+    "bots_name",
+    "bots_execname",
+    "bots_parameters",
+    "bots_model",
+    "bots_resources",
+    "bots_exec_date",
+    "bots_exec_message",
+    "bots_comp_date",
+    "bots_comp_message",
+    "bots_cc",
+    "bots_cflags",
+    "bots_ld",
+    "bots_ldflags",
+    "bots_cutoff",
+    "bots_time_program",
+    "bots_time_sequential",
+    "bots_arg_size",
+    "bots_arg_size_1",
+    "bots_arg_size_2",
+    "bots_arg_repetitions",
+    "bots_arg_file",
+    "bots_arg_block",
+    "bots_app_cutoff_value",
+    "bots_app_cutoff_value_1",
+    "bots_app_cutoff_value_2",
+    "bots_cutoff_value",
+    "bots_t_start",
+    "bots_t_end",
+    "loadavg",
+    "str_name",
+    "str_parameters",
+    "str_model",
+    "str_resources",
+    "str_result",
+    "str_time_program",
+    "str_time_sequential",
+    "str_speed_up",
+    "str_number_of_tasks",
+    "str_number_of_tasks_per_second",
+    "str_exec_date",
+    "str_exec_message",
+    "str_architecture",
+    "str_load_avg",
+    "str_comp_date",
+    "str_comp_message",
+    "str_cc",
+    "str_cflags",
+    "str_ld",
+    "str_ldflags",
+    "str_cutoff"
+  ],
+  "private_variables": [
+    "n",
+    "a",
+    "b",
+    "W",
+    "in",
+    "out",
+    "r",
+    "m",
+    "factors",
+    "p",
+    "l",
+    "out1",
+    "out2",
+    "argc",
+    "argv",
+    "error",
+    "message",
+    "warning",
+    "str"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "factors",
+      "expression": "factors",
+      "access_type": "read",
+      "line_number": 4858,
+      "phase_id": 3,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[m]",
+      "expression": "jp[m]",
+      "access_type": "write",
+      "line_number": 259,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[1]",
+      "expression": "ip[1]",
+      "access_type": "read",
+      "line_number": 259,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[2 * m]",
+      "expression": "jp[2 * m]",
+      "access_type": "write",
+      "line_number": 260,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[2]",
+      "expression": "ip[2]",
+      "access_type": "read",
+      "line_number": 260,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[3 * m]",
+      "expression": "jp[3 * m]",
+      "access_type": "write",
+      "line_number": 261,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[3]",
+      "expression": "ip[3]",
+      "access_type": "read",
+      "line_number": 261,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "*jp",
+      "expression": "*jp",
+      "access_type": "write",
+      "line_number": 266,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "*ip",
+      "expression": "*ip",
+      "access_type": "read",
+      "line_number": 266,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0]",
+      "expression": "jp[0]",
+      "access_type": "write",
+      "line_number": 290,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[0]",
+      "expression": "ip[0]",
+      "access_type": "read",
+      "line_number": 290,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[m]",
+      "expression": "jp[m]",
+      "access_type": "write",
+      "line_number": 291,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[1]",
+      "expression": "ip[1]",
+      "access_type": "read",
+      "line_number": 291,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[2 * m]",
+      "expression": "jp[2 * m]",
+      "access_type": "write",
+      "line_number": 292,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[2]",
+      "expression": "ip[2]",
+      "access_type": "read",
+      "line_number": 292,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[3 * m]",
+      "expression": "jp[3 * m]",
+      "access_type": "write",
+      "line_number": 293,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[3]",
+      "expression": "ip[3]",
+      "access_type": "read",
+      "line_number": 293,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "*jp",
+      "expression": "*jp",
+      "access_type": "write",
+      "line_number": 298,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "*ip",
+      "expression": "*ip",
+      "access_type": "read",
+      "line_number": 298,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[l0]",
+      "expression": "c_re(W[l0])",
+      "access_type": "read",
+      "line_number": 319,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[l0]",
+      "expression": "c_im(W[l0])",
+      "access_type": "read",
+      "line_number": 320,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "*jp",
+      "expression": "c_re(*jp)",
+      "access_type": "read",
+      "line_number": 321,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "*jp",
+      "expression": "c_im(*jp)",
+      "access_type": "read",
+      "line_number": 322,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "*kp",
+      "expression": "c_re(*kp)",
+      "access_type": "write",
+      "line_number": 330,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "*kp",
+      "expression": "c_im(*kp)",
+      "access_type": "write",
+      "line_number": 331,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[0]",
+      "expression": "c_re(in[0])",
+      "access_type": "read",
+      "line_number": 361,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[0]",
+      "expression": "c_im(in[0])",
+      "access_type": "read",
+      "line_number": 362,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[1]",
+      "expression": "c_re(in[1])",
+      "access_type": "read",
+      "line_number": 363,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[1]",
+      "expression": "c_im(in[1])",
+      "access_type": "read",
+      "line_number": 364,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[0]",
+      "expression": "c_re(out[0])",
+      "access_type": "write",
+      "line_number": 365,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[0]",
+      "expression": "c_im(out[0])",
+      "access_type": "write",
+      "line_number": 366,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[1]",
+      "expression": "c_re(out[1])",
+      "access_type": "write",
+      "line_number": 367,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[1]",
+      "expression": "c_im(out[1])",
+      "access_type": "write",
+      "line_number": 368,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0 * m]",
+      "expression": "c_re(jp[0 * m])",
+      "access_type": "read",
+      "line_number": 381,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0 * m]",
+      "expression": "c_im(jp[0 * m])",
+      "access_type": "read",
+      "line_number": 382,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[1 * l1]",
+      "expression": "c_re(W[1 * l1])",
+      "access_type": "read",
+      "line_number": 383,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[1 * l1]",
+      "expression": "c_im(W[1 * l1])",
+      "access_type": "read",
+      "line_number": 384,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[1 * m]",
+      "expression": "c_re(jp[1 * m])",
+      "access_type": "read",
+      "line_number": 385,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[1 * m]",
+      "expression": "c_im(jp[1 * m])",
+      "access_type": "read",
+      "line_number": 386,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[0 * m]",
+      "expression": "c_re(kp[0 * m])",
+      "access_type": "write",
+      "line_number": 389,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[0 * m]",
+      "expression": "c_im(kp[0 * m])",
+      "access_type": "write",
+      "line_number": 390,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[1 * m]",
+      "expression": "c_re(kp[1 * m])",
+      "access_type": "write",
+      "line_number": 391,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[1 * m]",
+      "expression": "c_im(kp[1 * m])",
+      "access_type": "write",
+      "line_number": 392,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0 * m]",
+      "expression": "c_re(jp[0 * m])",
+      "access_type": "read",
+      "line_number": 415,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0 * m]",
+      "expression": "c_im(jp[0 * m])",
+      "access_type": "read",
+      "line_number": 416,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[1 * l1]",
+      "expression": "c_re(W[1 * l1])",
+      "access_type": "read",
+      "line_number": 417,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[1 * l1]",
+      "expression": "c_im(W[1 * l1])",
+      "access_type": "read",
+      "line_number": 418,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[1 * m]",
+      "expression": "c_re(jp[1 * m])",
+      "access_type": "read",
+      "line_number": 419,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[1 * m]",
+      "expression": "c_im(jp[1 * m])",
+      "access_type": "read",
+      "line_number": 420,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[0 * m]",
+      "expression": "c_re(kp[0 * m])",
+      "access_type": "write",
+      "line_number": 423,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[0 * m]",
+      "expression": "c_im(kp[0 * m])",
+      "access_type": "write",
+      "line_number": 424,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[1 * m]",
+      "expression": "c_re(kp[1 * m])",
+      "access_type": "write",
+      "line_number": 425,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[1 * m]",
+      "expression": "c_im(kp[1 * m])",
+      "access_type": "write",
+      "line_number": 426,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0]",
+      "expression": "jp[0]",
+      "access_type": "write",
+      "line_number": 443,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[0]",
+      "expression": "ip[0]",
+      "access_type": "read",
+      "line_number": 443,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[m]",
+      "expression": "jp[m]",
+      "access_type": "write",
+      "line_number": 444,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[1]",
+      "expression": "ip[1]",
+      "access_type": "read",
+      "line_number": 444,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0]",
+      "expression": "jp[0]",
+      "access_type": "write",
+      "line_number": 464,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[0]",
+      "expression": "ip[0]",
+      "access_type": "read",
+      "line_number": 464,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[m]",
+      "expression": "jp[m]",
+      "access_type": "write",
+      "line_number": 465,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "ip[1]",
+      "expression": "ip[1]",
+      "access_type": "read",
+      "line_number": 465,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[0]",
+      "expression": "c_re(in[0])",
+      "access_type": "read",
+      "line_number": 482,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[0]",
+      "expression": "c_im(in[0])",
+      "access_type": "read",
+      "line_number": 483,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[2]",
+      "expression": "c_re(in[2])",
+      "access_type": "read",
+      "line_number": 484,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[2]",
+      "expression": "c_im(in[2])",
+      "access_type": "read",
+      "line_number": 485,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[1]",
+      "expression": "c_re(in[1])",
+      "access_type": "read",
+      "line_number": 494,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[1]",
+      "expression": "c_im(in[1])",
+      "access_type": "read",
+      "line_number": 495,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[3]",
+      "expression": "c_re(in[3])",
+      "access_type": "read",
+      "line_number": 496,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "in[3]",
+      "expression": "c_im(in[3])",
+      "access_type": "read",
+      "line_number": 497,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[0]",
+      "expression": "c_re(out[0])",
+      "access_type": "write",
+      "line_number": 503,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[0]",
+      "expression": "c_im(out[0])",
+      "access_type": "write",
+      "line_number": 504,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[2]",
+      "expression": "c_re(out[2])",
+      "access_type": "write",
+      "line_number": 505,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[2]",
+      "expression": "c_im(out[2])",
+      "access_type": "write",
+      "line_number": 506,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[1]",
+      "expression": "c_re(out[1])",
+      "access_type": "write",
+      "line_number": 507,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[1]",
+      "expression": "c_im(out[1])",
+      "access_type": "write",
+      "line_number": 508,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[3]",
+      "expression": "c_re(out[3])",
+      "access_type": "write",
+      "line_number": 509,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "out[3]",
+      "expression": "c_im(out[3])",
+      "access_type": "write",
+      "line_number": 510,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0 * m]",
+      "expression": "c_re(jp[0 * m])",
+      "access_type": "read",
+      "line_number": 528,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0 * m]",
+      "expression": "c_im(jp[0 * m])",
+      "access_type": "read",
+      "line_number": 529,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[2 * l1]",
+      "expression": "c_re(W[2 * l1])",
+      "access_type": "read",
+      "line_number": 530,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[2 * l1]",
+      "expression": "c_im(W[2 * l1])",
+      "access_type": "read",
+      "line_number": 531,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[2 * m]",
+      "expression": "c_re(jp[2 * m])",
+      "access_type": "read",
+      "line_number": 532,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[2 * m]",
+      "expression": "c_im(jp[2 * m])",
+      "access_type": "read",
+      "line_number": 533,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[1 * l1]",
+      "expression": "c_re(W[1 * l1])",
+      "access_type": "read",
+      "line_number": 544,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[1 * l1]",
+      "expression": "c_im(W[1 * l1])",
+      "access_type": "read",
+      "line_number": 545,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[1 * m]",
+      "expression": "c_re(jp[1 * m])",
+      "access_type": "read",
+      "line_number": 546,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[1 * m]",
+      "expression": "c_im(jp[1 * m])",
+      "access_type": "read",
+      "line_number": 547,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[3 * l1]",
+      "expression": "c_re(W[3 * l1])",
+      "access_type": "read",
+      "line_number": 550,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[3 * l1]",
+      "expression": "c_im(W[3 * l1])",
+      "access_type": "read",
+      "line_number": 551,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[3 * m]",
+      "expression": "c_re(jp[3 * m])",
+      "access_type": "read",
+      "line_number": 552,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[3 * m]",
+      "expression": "c_im(jp[3 * m])",
+      "access_type": "read",
+      "line_number": 553,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[0 * m]",
+      "expression": "c_re(kp[0 * m])",
+      "access_type": "write",
+      "line_number": 561,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[0 * m]",
+      "expression": "c_im(kp[0 * m])",
+      "access_type": "write",
+      "line_number": 562,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[2 * m]",
+      "expression": "c_re(kp[2 * m])",
+      "access_type": "write",
+      "line_number": 563,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[2 * m]",
+      "expression": "c_im(kp[2 * m])",
+      "access_type": "write",
+      "line_number": 564,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[1 * m]",
+      "expression": "c_re(kp[1 * m])",
+      "access_type": "write",
+      "line_number": 565,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[1 * m]",
+      "expression": "c_im(kp[1 * m])",
+      "access_type": "write",
+      "line_number": 566,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[3 * m]",
+      "expression": "c_re(kp[3 * m])",
+      "access_type": "write",
+      "line_number": 567,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "kp[3 * m]",
+      "expression": "c_im(kp[3 * m])",
+      "access_type": "write",
+      "line_number": 568,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0 * m]",
+      "expression": "c_re(jp[0 * m])",
+      "access_type": "read",
+      "line_number": 596,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[0 * m]",
+      "expression": "c_im(jp[0 * m])",
+      "access_type": "read",
+      "line_number": 597,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[2 * l1]",
+      "expression": "c_re(W[2 * l1])",
+      "access_type": "read",
+      "line_number": 598,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[2 * l1]",
+      "expression": "c_im(W[2 * l1])",
+      "access_type": "read",
+      "line_number": 599,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[2 * m]",
+      "expression": "c_re(jp[2 * m])",
+      "access_type": "read",
+      "line_number": 600,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[2 * m]",
+      "expression": "c_im(jp[2 * m])",
+      "access_type": "read",
+      "line_number": 601,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[1 * l1]",
+      "expression": "c_re(W[1 * l1])",
+      "access_type": "read",
+      "line_number": 612,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[1 * l1]",
+      "expression": "c_im(W[1 * l1])",
+      "access_type": "read",
+      "line_number": 613,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[1 * m]",
+      "expression": "c_re(jp[1 * m])",
+      "access_type": "read",
+      "line_number": 614,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[1 * m]",
+      "expression": "c_im(jp[1 * m])",
+      "access_type": "read",
+      "line_number": 615,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[3 * l1]",
+      "expression": "c_re(W[3 * l1])",
+      "access_type": "read",
+      "line_number": 618,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "W[3 * l1]",
+      "expression": "c_im(W[3 * l1])",
+      "access_type": "read",
+      "line_number": 619,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    },
+    {
+      "variable": "jp[3 * m]",
+      "expression": "c_re(jp[3 * m])",
+      "access_type": "read",
+      "line_number": 620,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": null
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [1, 3]",
+    "Window 621-966: deterministic analysis (TimeoutError).",
+    "Window 967-1323: deterministic analysis (RuntimeError).",
+    "Window 1324-1625: deterministic analysis (RuntimeError).",
+    "Window 1626-1905: deterministic analysis (RuntimeError).",
+    "Window 1906-2200: deterministic analysis (RuntimeError).",
+    "Window 2201-2548: deterministic analysis (RuntimeError).",
+    "Window 2549-2855: deterministic analysis (RuntimeError).",
+    "Window 2856-3133: deterministic analysis (RuntimeError).",
+    "Window 3134-3400: deterministic analysis (RuntimeError).",
+    "Window 3401-3653: deterministic analysis (RuntimeError).",
+    "Window 3654-3917: deterministic analysis (RuntimeError).",
+    "Window 3918-4188: deterministic analysis (RuntimeError).",
+    "Window 4189-4447: deterministic analysis (RuntimeError).",
+    "Window 4448-4804: deterministic analysis (RuntimeError).",
+    "Window 4805-5110: deterministic analysis (RuntimeError).",
+    "Window 5111-5459: deterministic analysis (RuntimeError).",
+    "Window 5460-5674: deterministic analysis (RuntimeError)."
+  ]
+}

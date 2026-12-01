@@ -1,0 +1,35 @@
+VERDICT: NO_RACE
+EXIT_CODES: [0, 0]
+ERROR_REASON: None
+RACES_DETECTED (0):
+
+--- STDOUT ---
+PARSEC Benchmark Suite
+time = 0.032515
+time pgain = 0.032312
+time pgain_dist = 0.031389
+time pgain_init = 0.000057
+time pselect = 0.000001
+time pspeedy = 0.000009
+time pshuffle = 0.000002
+time localSearch = 0.032334
+loops=3
+
+PARSEC Benchmark Suite
+time = 0.022376
+time pgain = 0.022238
+time pgain_dist = 0.021682
+time pgain_init = 0.000024
+time pselect = 0.000001
+time pspeedy = 0.000004
+time pshuffle = 0.000001
+time localSearch = 0.022251
+loops=3
+
+--- STDERR ---
+read 64 points
+finish local search
+
+read 64 points
+finish local search
+

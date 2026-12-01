@@ -1,0 +1,163 @@
+{
+  "program_id": "P208",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "math.h",
+    "omp.h",
+    "stdio.h",
+    "stdlib.h",
+    "string.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1
+  ],
+  "line_to_phase_map": {
+    "107": 0,
+    "108": 0,
+    "109": 0,
+    "110": 0,
+    "111": 0,
+    "112": 0,
+    "113": 0,
+    "114": 0,
+    "115": 0,
+    "116": 0,
+    "117": 0,
+    "118": 0,
+    "119": 0,
+    "120": 0,
+    "121": 0,
+    "122": 0,
+    "123": 0,
+    "124": 0,
+    "125": 0,
+    "126": 0,
+    "127": 0,
+    "128": 0,
+    "129": 0,
+    "135": 1,
+    "136": 1,
+    "137": 1,
+    "138": 1,
+    "139": 1,
+    "140": 1,
+    "141": 1,
+    "142": 1,
+    "143": 1,
+    "146": 1,
+    "149": 1
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 103,
+      "end_line": 129,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "main",
+      "clauses": [
+        "shared(J, dN, dS, dW, dE, c, rows, cols, iN, iS, jW, jE)",
+        "private(i, j, k, Jc, G2, L, num, den, qsqr)"
+      ]
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 132,
+      "end_line": 149,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "main",
+      "clauses": [
+        "shared(J, c, rows, cols, lambda)",
+        "private(i, j, k, cS, cN, cW, cE)"
+      ]
+    }
+  ],
+  "synchronization_constructs": [],
+  "shared_variables": [
+    "J",
+    "q0sqr",
+    "iN",
+    "iS",
+    "jE",
+    "jW",
+    "dN",
+    "dS",
+    "dW",
+    "dE",
+    "c",
+    "D",
+    "lambda"
+  ],
+  "private_variables": [
+    "i",
+    "j",
+    "k",
+    "Jc",
+    "G2",
+    "L",
+    "num",
+    "den",
+    "qsqr",
+    "cN",
+    "cS",
+    "cW",
+    "cE"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "q0sqr",
+      "expression": "q0sqr",
+      "access_type": "read",
+      "line_number": 121,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "D",
+      "expression": "D",
+      "access_type": "write",
+      "line_number": 142,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "lambda",
+      "expression": "lambda",
+      "access_type": "read",
+      "line_number": 143,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    },
+    {
+      "variable": "D",
+      "expression": "D",
+      "access_type": "read",
+      "line_number": 143,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "main"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Explicit phase IDs present on source lines: [0, 1]",
+    "Note: Variable D is omitted from the private clause of the second parallel for region (phase 1), making it shared across threads."
+  ]
+}

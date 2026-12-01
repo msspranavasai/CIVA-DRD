@@ -1,0 +1,5 @@
+STATUS: COMPILE_FAILED
+WARNING: Phase A failed (COMPILE_FAILED: /var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_pri_mku5tk33/prog.cpp:11:31: error: expected 3 for loops after '#pragma omp parallel for', but found only 2
+   11 |   for (int i = 0; i < 6; ++i) {
+      |                               ^
+/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasea_). No //phase id:N annotations were produced; defaulting unannotated regions to phase 1 (OpenMP) or phase 0 (Pthreads).

@@ -1,0 +1,140 @@
+{
+  "program_id": "P317",
+  "concurrency_model": "openmp",
+  "detected_headers": [
+    "stdio.h",
+    "stdlib.h",
+    "string.h",
+    "omp.h",
+    "stdint.h"
+  ],
+  "thread_id_expression": "omp_get_thread_num()",
+  "phase_ids_present": [
+    0,
+    1,
+    2
+  ],
+  "line_to_phase_map": {
+    "180": 0,
+    "181": 0,
+    "183": 0,
+    "184": 0,
+    "185": 0,
+    "187": 1,
+    "188": 1,
+    "189": 1,
+    "191": 2,
+    "192": 2,
+    "194": 2,
+    "195": 2,
+    "196": 2
+  },
+  "parallel_regions": [
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 179,
+      "end_line": 185,
+      "phase_ids": [
+        0
+      ],
+      "function_name": "test_omp_calloc_host",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 186,
+      "end_line": 189,
+      "phase_ids": [
+        1
+      ],
+      "function_name": "test_omp_calloc_host",
+      "clauses": []
+    },
+    {
+      "construct_type": "omp_parallel",
+      "start_line": 190,
+      "end_line": 196,
+      "phase_ids": [
+        2
+      ],
+      "function_name": "test_omp_calloc_host",
+      "clauses": []
+    }
+  ],
+  "synchronization_constructs": [
+    "omp_atomic"
+  ],
+  "shared_variables": [
+    "_test_isOffloadingOn",
+    "errors",
+    "x",
+    "not_init_to_zero",
+    "not_correct_updated_values"
+  ],
+  "private_variables": [
+    "i"
+  ],
+  "candidate_accesses": [
+    {
+      "variable": "x",
+      "expression": "x[i]",
+      "access_type": "read",
+      "line_number": 181,
+      "phase_id": 0,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_calloc_host"
+    },
+    {
+      "variable": "not_init_to_zero",
+      "expression": "not_init_to_zero",
+      "access_type": "atomic_write",
+      "line_number": 183,
+      "phase_id": 0,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_calloc_host"
+    },
+    {
+      "variable": "x",
+      "expression": "x[i]",
+      "access_type": "write",
+      "line_number": 188,
+      "phase_id": 1,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_calloc_host"
+    },
+    {
+      "variable": "x",
+      "expression": "x[i]",
+      "access_type": "read",
+      "line_number": 192,
+      "phase_id": 2,
+      "in_atomic_region": false,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_calloc_host"
+    },
+    {
+      "variable": "not_correct_updated_values",
+      "expression": "not_correct_updated_values",
+      "access_type": "atomic_write",
+      "line_number": 194,
+      "phase_id": 2,
+      "in_atomic_region": true,
+      "in_critical_or_lock": false,
+      "is_shared_candidate": true,
+      "function_name": "test_omp_calloc_host"
+    }
+  ],
+  "instrumentation_notes": [
+    "Concurrency model: openmp",
+    "Recommended thread ID expression: omp_get_thread_num()",
+    "Program contains `#pragma omp atomic`: use `drace_atomic_read` / `drace_atomic_write` BEFORE the `#pragma omp atomic` directive so the pragma stays immediately attached to its target statement.",
+    "Explicit phase IDs present on source lines: [0, 1, 2]"
+  ]
+}
