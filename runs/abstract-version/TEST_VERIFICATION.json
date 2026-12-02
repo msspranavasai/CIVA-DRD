@@ -1,0 +1,7 @@
+{
+  "tests": 25,
+  "passed": 25,
+  "paid_llm_calls": 0,
+  "command": ".civa_env/bin/python -m unittest tests.unit.test_combine_csv tests.unit.test_resilient_requests tests.unit.test_retry_from_runner tests.integration.test_upstream_compatibility -v",
+  "scope": "CSV preservation and duplicate notes, provider outage/cancellation recovery, failed-only selection, protected upstream hashes/defaults and native controls. Not a full-suite correctness claim."
+}

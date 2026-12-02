@@ -110,6 +110,9 @@ def optional_preparation(config,explicit_args):
     from phasec.orchestration import controller
     from phasec.tools import executor
     with ExitStack() as stack:
+        if config.model.transient_request_retries:
+            from phasec.extensions.resilient_requests import resilient_transport
+            stack.enter_context(resilient_transport(config))
         selected=explicit_args if explicit_args is not None else config.detector.program_args
         if selected is not None or config.detector.workload_profile=="bounded":
             original=executor.infer_program_cli_args

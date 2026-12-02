@@ -1,0 +1,16 @@
+{
+  "experiment_id": "dataracebench_206_fresh_20261201_190210",
+  "status": "complete",
+  "total_selected": 206,
+  "completed_selected": 206,
+  "recorded_programs": 206,
+  "current_program_id": null,
+  "workers": 4,
+  "active_program_ids": [],
+  "verdict_counts": {
+    "AGENT_ERROR": 3,
+    "NO_RACE": 112,
+    "RACE": 89,
+    "VALIDATION_ERROR": 2
+  }
+}

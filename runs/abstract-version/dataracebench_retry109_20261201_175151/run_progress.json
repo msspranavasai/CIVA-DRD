@@ -1,0 +1,16 @@
+{
+  "experiment_id": "dataracebench_retry109_20261201_175151",
+  "status": "complete",
+  "total_selected": 109,
+  "completed_selected": 109,
+  "recorded_programs": 109,
+  "current_program_id": null,
+  "workers": 2,
+  "active_program_ids": [],
+  "verdict_counts": {
+    "AGENT_ERROR": 3,
+    "NO_RACE": 61,
+    "RACE": 43,
+    "VALIDATION_ERROR": 2
+  }
+}

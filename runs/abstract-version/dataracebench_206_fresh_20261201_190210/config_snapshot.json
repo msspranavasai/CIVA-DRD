@@ -1,0 +1,88 @@
+{
+  "baseline_commit": "16e3ae8517ea2b39553765987c834032db9e0fdc",
+  "pipeline_revision": "fresh-compat-eval-v1",
+  "batch_workers": 4,
+  "program_timeout_sec": 1200.0,
+  "evaluation_mode": "blind_evaluation",
+  "model": {
+    "provider": "google_adk",
+    "model_name": "gemini-4-argon",
+    "temperature": 0.0,
+    "allow_deterministic_fallback": false,
+    "prompt_version": "v1.0",
+    "request_timeout_sec": 180.0,
+    "max_llm_calls": 12,
+    "transient_request_retries": 0
+  },
+  "source_context": {
+    "enabled": true,
+    "compiler_private_scopes": true,
+    "deterministic_read_repairs": true,
+    "native_compatibility": true,
+    "task_barrier_joins": false,
+    "explore_cli_branches": true,
+    "intern_shadow_states": false,
+    "explore_pthread_schedules": true,
+    "batch_memory_events": false,
+    "normalize_assignment_candidates": true,
+    "context_llm_budget_sec": 90.0,
+    "inline_max_chars": 24000,
+    "chunk_max_chars": 10000,
+    "overlap_lines": 8,
+    "retrieval_max_chars": 4000,
+    "embedding_model": null,
+    "cache_dir": "runs/.source_index",
+    "cache_completions": false
+  },
+  "compiler": {
+    "c_compiler": "/opt/homebrew/opt/llvm/bin/clang",
+    "cxx_compiler": "/opt/homebrew/opt/llvm/bin/clang++",
+    "clang_format": "/opt/homebrew/opt/llvm/bin/clang-format",
+    "omp_include_dir": "/opt/homebrew/opt/llvm/lib/clang/22/include",
+    "omp_lib_dir": "/opt/homebrew/opt/llvm/lib",
+    "drace_include_dir": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+    "drace_lib_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+    "pri_lib_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/pri/build/pri.so",
+    "phase_a_compile_timeout_sec": 120.0,
+    "extra_cflags": [
+      "-g",
+      "-O0",
+      "-fopenmp"
+    ],
+    "extra_ldflags": [
+      "-lpthread"
+    ]
+  },
+  "detector": {
+    "workload_profile": "standard",
+    "runs_per_attempt": 3,
+    "execution_timeout_sec": 120.0,
+    "compilation_timeout_sec": 60.0,
+    "default_omp_num_threads": 4,
+    "race_exit_code": 80,
+    "max_output_bytes": 1048576,
+    "program_args": null
+  },
+  "retry_policy": {
+    "max_total_attempts": 4,
+    "max_compile_repairs": 2,
+    "max_validation_repairs": 2,
+    "max_runtime_repairs": 2,
+    "repair_timeouts_with_agent": false,
+    "max_oracle_refinements": 0,
+    "stop_on_repeated_identical_source": true
+  },
+  "phase_b": {
+    "auto_run_phase_a_if_unaugmented": true,
+    "clean_comments": true,
+    "preserve_phase_id_comments": true,
+    "format_with_braces": true,
+    "trim_blank_lines": false,
+    "trim_trailing_whitespace": false,
+    "partial_join_groups": false
+  },
+  "storage": {
+    "runs_root_dir": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs",
+    "save_intermediate_binaries": false
+  }
+}

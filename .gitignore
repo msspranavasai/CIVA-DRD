@@ -21,4 +21,5 @@ runs/*
 !runs/civa-recovery-v3/
 !runs/civa-recovery-v4/
 !runs/civa-fresh-434-tp199-tn198-fp22-fn4-inc11/
+!runs/abstract-version/
 backups/

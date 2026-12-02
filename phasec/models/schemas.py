@@ -331,6 +331,7 @@ class ModelConfig(BaseModel):
     prompt_version: str = "v1.0"
     request_timeout_sec: float = Field(default=180.0, gt=0)
     max_llm_calls: int = Field(default=12, ge=1)
+    transient_request_retries: int = Field(default=0, ge=0, le=3)
 
 
 class SourceContextConfig(BaseModel):
