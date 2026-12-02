@@ -1,0 +1,38 @@
+# Time-limited fresh evaluation. Short budgets can increase inconclusives.
+# Separate from the verified saved-checkpoint replay profile.
+pipeline_revision: fast45-fresh-v1
+batch_workers: 8
+program_timeout_sec: 40
+model:
+  allow_deterministic_fallback: false
+  request_timeout_sec: 20
+  max_llm_calls: 4
+compiler:
+  extra_cflags: ["-g", "-O0", "-fopenmp"]
+  phase_a_compile_timeout_sec: 15
+detector:
+  workload_profile: standard
+  runs_per_attempt: 2
+  compilation_timeout_sec: 60
+  execution_timeout_sec: 5
+  default_omp_num_threads: 2
+retry_policy:
+  max_total_attempts: 2
+  max_compile_repairs: 1
+  max_validation_repairs: 1
+  max_runtime_repairs: 1
+  repair_timeouts_with_agent: false
+  max_oracle_refinements: 0
+source_context:
+  enabled: true
+  context_llm_budget_sec: 12
+  cache_completions: false
+  compiler_private_scopes: true
+  deterministic_read_repairs: true
+  normalize_assignment_candidates: true
+  native_compatibility: true
+  task_barrier_joins: false
+  intern_shadow_states: false
+  batch_memory_events: false
+  explore_cli_branches: true
+  explore_pthread_schedules: true

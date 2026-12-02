@@ -1,0 +1,39 @@
+# Fresh instrumentation with compatibility fixes and full model/repair budgets.
+# Use for diagnostics first: P2 atomic synchronization is not yet corrected.
+# This profile has no 45-minute batch completion guarantee.
+pipeline_revision: fresh-compat-eval-v1
+batch_workers: 4
+program_timeout_sec: 1200
+model:
+  allow_deterministic_fallback: false
+  request_timeout_sec: 180
+  max_llm_calls: 12
+compiler:
+  extra_cflags: ["-g", "-O0", "-fopenmp"]
+  phase_a_compile_timeout_sec: 120
+detector:
+  workload_profile: standard
+  runs_per_attempt: 3
+  compilation_timeout_sec: 60
+  execution_timeout_sec: 120
+  default_omp_num_threads: 4
+retry_policy:
+  max_total_attempts: 4
+  max_compile_repairs: 2
+  max_validation_repairs: 2
+  max_runtime_repairs: 2
+  repair_timeouts_with_agent: false
+  max_oracle_refinements: 0
+source_context:
+  enabled: true
+  context_llm_budget_sec: 90
+  cache_completions: false
+  compiler_private_scopes: true
+  deterministic_read_repairs: true
+  normalize_assignment_candidates: true
+  native_compatibility: true
+  task_barrier_joins: false
+  intern_shadow_states: false
+  batch_memory_events: false
+  explore_cli_branches: true
+  explore_pthread_schedules: true

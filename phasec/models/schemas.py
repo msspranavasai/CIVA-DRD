@@ -343,6 +343,7 @@ class SourceContextConfig(BaseModel):
     intern_shadow_states: bool = False
     explore_pthread_schedules: bool = False
     batch_memory_events: bool = False
+    normalize_assignment_candidates: bool = False
     context_llm_budget_sec: float = Field(default=90.0, gt=0, allow_inf_nan=False)
     # Character budgets are conservative, tokenizer-independent bounds.
     inline_max_chars: int = Field(default=24000, ge=1000)

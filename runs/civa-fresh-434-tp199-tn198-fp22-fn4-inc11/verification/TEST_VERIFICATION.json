@@ -1,0 +1,20 @@
+{
+  "focused_tests": 62,
+  "focused_passed": 62,
+  "supplemental_guard_tests_passed": 2,
+  "native_regression_cases": 24,
+  "prior_verdicts_retained": 24,
+  "source_and_key_hashes_unchanged": 436,
+  "broader_run": {
+    "tests": 99,
+    "failures": [
+      "test_compile_error_triggers_repair_agent_and_recovers (integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_compile_error_triggers_repair_agent_and_recovers)",
+      "test_validation_error_triggers_repair_agent_and_recovers (integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_validation_error_triggers_repair_agent_and_recovers)"
+    ],
+    "errors": [],
+    "excluded_live_e2e": [
+      "e2e.test_e2e_pipeline.TestEndToEndPipeline.test_cli_validate_runtime_and_inspect_and_run"
+    ]
+  },
+  "broader_run_scope": "Earlier correction iteration; live CLI E2E excluded. Latest code verified by focused/native checks."
+}

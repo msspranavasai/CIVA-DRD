@@ -271,8 +271,12 @@ def cmd_locate_races(experiment_id,select,config_file):
 @click.option("--repair", is_flag=True, help="Use LLM repairs only for programs still inconclusive after replay.")
 @click.option("--checkpoint-from", multiple=True, type=click.Path(exists=True, file_okay=False),
               help="Explicit historical experiment folder to try if saved candidates fail validation/compilation. Repeatable; identical source/workload required.")
+@click.option("--prefer-checkpoints", is_flag=True,
+              help="Use the explicitly supplied historical checkpoints before the primary candidate, retaining all safety checks.")
 @click.option("--config-file", type=click.Path(exists=True), default=None)
-def cmd_recover(audit_path, experiment_id, select, repair, checkpoint_from, config_file):
+def cmd_recover(audit_path, experiment_id, select, repair, checkpoint_from, prefer_checkpoints, config_file):
+    if prefer_checkpoints and not checkpoint_from:
+        raise click.UsageError('--prefer-checkpoints requires --checkpoint-from.')
     from phasec.orchestration.recovery import recover_from_audit
     cfg = load_config(config_path=config_file, evaluation_mode="blind_evaluation")
     import time
@@ -287,7 +291,8 @@ def cmd_recover(audit_path, experiment_id, select, repair, checkpoint_from, conf
         audit_path, cfg, experiment_id,
         (select.split(",") if cfg.source_context.native_compatibility else set(select.split(","))) if select else None, repair,
         callback=lambda pid, verdict: click.echo(f"{pid}: {verdict}"), checkpoint_from=checkpoint_from,
-        progress_callback=progress if cfg.source_context.native_compatibility else None)
+        progress_callback=progress if cfg.source_context.native_compatibility else None,
+        prefer_checkpoints=prefer_checkpoints)
     click.echo(f"Recovered {sum(r.final_verdict.is_conclusive for r in results)}/{len(results)}; "
                f"checkpoint errors: {len(errors)}")
 

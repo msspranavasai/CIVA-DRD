@@ -95,8 +95,22 @@ def _private_only_coverage_findings(review, context, scope_corrected):
         f.get("message", "").startswith("Zero `drace_*` memory event calls found") for f in errors))
 
 
+def _resolved_context_coverage_findings(review, original, previous_candidate, candidate, before, after):
+    from phasec.extensions.preservation import _only_instrumentation_added
+    errors = [f for f in review.get('findings', []) if f.get('severity', '').lower() == 'error']
+    previous = run_pre_compile_validation(original, previous_candidate, before)
+    known = set(previous.categories['instrumentation_coverage'].errors)
+    return bool(errors and known and all(f.get('category') == 'instrumentation_coverage'
+        and f.get('message') in known for f in errors)
+        and _only_instrumentation_added(original, candidate)
+        and run_pre_compile_validation(original, candidate, after).passed)
+
+
 def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
-                       select=None, repair=False, callback=None, checkpoint_from=(), progress_callback=None):
+                       select=None, repair=False, callback=None, checkpoint_from=(), progress_callback=None,
+                       prefer_checkpoints=False):
+    if prefer_checkpoints and not checkpoint_from:
+        raise ValueError('prefer_checkpoints requires explicit checkpoint_from directories.')
     audit = json.loads(Path(audit_path).read_text())
     if config.source_context.task_barrier_joins:
         from phasec.extensions.native_v4 import native_runtime_config
@@ -124,7 +138,10 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
             if original != current:
                 raise ValueError("Saved original differs from current source; checkpoint reuse refused.")
             phase_b = read(pid, "phase_b_augmented.c")
-            context = ProgramContextReport.model_validate_json(read(pid, "context_report.json"))
+            context = (ProgramContextReport(program_id=pid, concurrency_model='serial') if prefer_checkpoints else
+                       ProgramContextReport.model_validate_json(read(pid, "context_report.json")))
+            recorded_context = context.model_copy(deep=True)
+            assignment_corrections = []
             changes = []
             scope_corrected = False
             if config.source_context.compiler_private_scopes:
@@ -134,17 +151,22 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                     scope_corrected = True
                     changes.append("Removed compiler-proven private access candidates.")
                 context = refined
+            if config.source_context.normalize_assignment_candidates and not prefer_checkpoints:
+                from phasec.extensions.compiler_evidence import normalize_assignment_candidates
+                context, assignment_corrections = normalize_assignment_candidates(phase_b, context, config)
+                if assignment_corrections:
+                    changes.append('Normalized compiler-proven scalar assignment candidates to their lvalues.')
             saved_attempts = {}
             if config.source_context.deterministic_read_repairs or checkpoint_from:
                 saved = json.loads(read(pid, "result.json"))
                 saved_attempts = {a["attempt_number"]: a for a in saved.get("attempts", [])}
             # Select by preservation/coverage checks, never by expected label.
-            source = read(pid, "attempt_1_instrumented.c")
+            source = '' if prefer_checkpoints else read(pid, "attempt_1_instrumented.c")
             selected_checkpoint = False
             selected_provenance = row["provenance"]
             selected_attempt = None
             # A failed first attempt may have been repaired legitimately later.
-            order = range(1, config.retry_policy.max_total_attempts+1)
+            order = () if prefer_checkpoints else range(1, config.retry_policy.max_total_attempts+1)
             if config.source_context.deterministic_read_repairs:
                 # Use the latest checkpoint, never select by label or verdict.
                 order = reversed(order)
@@ -153,6 +175,12 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                     candidate = read(pid, f"attempt_{attempt}_instrumented.c")
                 except (KeyError, FileNotFoundError):
                     continue
+                recorded_candidate = candidate
+                if assignment_corrections:
+                    from phasec.extensions.compiler_evidence import repair_assignment_addresses
+                    candidate, address_repairs = repair_assignment_addresses(candidate, assignment_corrections)
+                    if address_repairs:
+                        changes.append('Corrected compiler-proven scalar assignment addresses in memory-event calls.')
                 if config.source_context.native_compatibility:
                     from phasec.extensions.aio_events import aio_request_events
                     candidate, context, aio_notes = aio_request_events(phase_b, candidate, context, config)
@@ -173,6 +201,8 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                                                    review.get("suggested_fixes", []), config)
                     if review.get("approved") is False and (
                             not _private_only_coverage_findings(review, context, scope_corrected) and
+                            not (assignment_corrections and _resolved_context_coverage_findings(
+                                review, phase_b, recorded_candidate, candidate, recorded_context, context)) and
                             (repaired is None or not _only_resolved_scalar_findings(review, phase_b, candidate))):
                         continue
                     if repaired is not None:
@@ -196,6 +226,9 @@ def recover_from_audit(audit_path, config: PipelineConfig, experiment_id,
                     row, read, config, checkpoint_from, checkpoint_rejections)
                 selected_checkpoint = True
                 changes = ["Reused an approved historical checkpoint after preservation, workload and compiler checks."]
+                saved_source = Path(selected_provenance).with_name(f'attempt_{selected_attempt}_instrumented.c').read_text()
+                if source != saved_source:
+                    changes.append('Normalized instrumentation-added code; exact prepared-program token preservation verified.')
             if (config.source_context.deterministic_read_repairs or checkpoint_from) and not selected_checkpoint:
                 raise ValueError("No saved candidate has both valid instrumentation and a resolved review.")
             replay_cfg = config.model_copy(deep=True)

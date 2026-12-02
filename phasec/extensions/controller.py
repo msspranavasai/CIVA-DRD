@@ -51,6 +51,9 @@ class ContextAdapter(ProgramContextAgent):
         if self.config.source_context.compiler_private_scopes:
             from phasec.extensions.compiler_evidence import refine_firstprivate_context
             report=refine_firstprivate_context(source,report,self.config)
+        if self.config.source_context.normalize_assignment_candidates:
+            from phasec.extensions.compiler_evidence import normalize_assignment_candidates
+            report,_=normalize_assignment_candidates(source,report,self.config)
         if self.config.source_context.native_compatibility:
             from phasec.extensions.aio_events import aio_request_events
             _,report,_=aio_request_events(source,'#include "drace_c.h"\n'+source,report,self.config)

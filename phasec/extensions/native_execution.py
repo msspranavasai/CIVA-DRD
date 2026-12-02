@@ -28,12 +28,17 @@ def execute_native(binary_path, config, num_runs=None, omp_num_threads=None,
     from phasec.tools import executor
     selected = program_args if program_args is not None else config.detector.program_args
     args = list(selected) if selected is not None else executor.infer_program_cli_args(source)
+    original_args = list(args)
     scenarios = [args]
     if (selected is None and config.source_context.explore_cli_branches
             and config.detector.workload_profile == 'standard'):
         extra = branch_arguments(source)
         if extra is not None and extra not in scenarios:
-            scenarios.append(extra)
+            # The event case has 4,000 lookups; the unchanged default history
+            # case has 300,000 particles * 100 lookups. Try the cheaper case
+            # first. A positive race already suffices; NO_RACE still requires
+            # every scenario to complete. Never choose by an oracle label.
+            scenarios.insert(0, extra)
     env = os.environ.copy()
     env['OMP_TOOL_LIBRARIES'] = config.compiler.drace_lib_path
     env['OMP_NUM_THREADS'] = str(omp_num_threads or config.detector.default_omp_num_threads)
@@ -41,16 +46,18 @@ def execute_native(binary_path, config, num_runs=None, omp_num_threads=None,
     for args in scenarios:
         if journal is not None:
             journal.append(dict(kind='native_input', program_args=args,
-                                additional_input=args != scenarios[0]))
+                                additional_input=args != original_args))
         for sample in range(num_runs or config.detector.runs_per_attempt):
             env.pop('CIVA_EXPLORE_PTHREAD_SCHEDULE', None)
             if (sample > 0 and config.source_context.explore_pthread_schedules
                     and re.search(r'\bpthread_create\s*\(',source)
                     and not re.search(r'#\s*pragma\s+omp\b',source)):
-                env['CIVA_EXPLORE_PTHREAD_SCHEDULE'] = '1'
+                child_delay = sample % 2 == 0
+                env['CIVA_EXPLORE_PTHREAD_SCHEDULE'] = 'child' if child_delay else '1'
                 if journal is not None:
                     journal.append(dict(kind='pthread_schedule', sample=sample+1,
-                                        variant='creator_delay_after_create', delay_us=1000))
+                                        variant='worker_delay_before_start' if child_delay else 'creator_delay_after_create',
+                                        delay_us=10000 if child_delay else 1000))
             progress('native execution', program_args=args, sample=len(runs)+1)
             began = time.monotonic()
             with tempfile.TemporaryDirectory(prefix='civa_native_v4_') as cwd:

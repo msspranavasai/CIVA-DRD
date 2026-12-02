@@ -1,0 +1,16 @@
+{
+  "experiment_id": "drd_434_fresh_compat_20261201_141934",
+  "status": "complete",
+  "total_selected": 434,
+  "completed_selected": 434,
+  "recorded_programs": 434,
+  "current_program_id": null,
+  "workers": 4,
+  "active_program_ids": [],
+  "verdict_counts": {
+    "AGENT_ERROR": 9,
+    "NO_RACE": 202,
+    "RACE": 221,
+    "VALIDATION_ERROR": 2
+  }
+}

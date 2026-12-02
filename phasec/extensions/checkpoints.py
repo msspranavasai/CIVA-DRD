@@ -1,5 +1,6 @@
 """Opt-in, compile-aware reuse of explicitly supplied historical checkpoints."""
 import json
+import re
 import tempfile
 from contextlib import nullcontext
 from pathlib import Path
@@ -10,6 +11,82 @@ from phasec.models.schemas import ProgramContextReport
 from phasec.tools.compiler import compile_instrumented_source
 from phasec.tools.executor import infer_program_cli_args
 from phasec.validation import run_pre_compile_validation
+from phasec.source import _LEXER
+from phasec.integrations.instrumentation_api import extract_drace_calls
+
+
+def normalize_tid_temporaries(original, candidate):
+    """Inline instrumentation-only thread-ID queries, then prove token preservation."""
+    def masked(source):
+        return _LEXER.sub(lambda m: ''.join('\n' if c == '\n' else ' ' for c in m[0])
+            if m.lastgroup in {'raw','string','char','line_comment','block_comment'} else m[0],source)
+    code, expected = masked(candidate), masked(original)
+    if re.search(r'(?m)^\s*#\s*define\s+(?:omp_get_thread_num|drace_tid)\b',code):
+        return None
+    if re.search(r'\b(?:omp_get_thread_num|drace_tid)\s*\([^;{}]*\)[^;{}]*\{',code):
+        return None
+    declarations, queries = [], {}
+    for match in re.finditer(r'\b(?:const[ \t]+)?int[ \t]+([A-Za-z_]\w*)[ \t]*=[ \t]*(omp_get_thread_num|drace_tid)\([ \t]*\)[ \t]*;',code):
+        name,query=match.groups()
+        if re.search(r'\b'+re.escape(name)+r'\b',expected) or (name in queries and queries[name]!=query):
+            return None
+        queries[name]=query;declarations.append((match.start(),match.end()))
+    if not declarations:return None
+    lines=code.splitlines(keepends=True)
+    edits=[(start,end,''.join('\n' if c=='\n' else ' ' for c in candidate[start:end]))
+           for start,end in declarations]
+    for call in extract_drace_calls(code):
+        if len(call.args)!=4 or call.args[1] not in queries:continue
+        if not call.is_memory_event or call.raw_call not in lines[call.line_number-1]:return None
+        args=[call.args[0],queries[call.args[1]]+'()',*call.args[2:]]
+        replacement=call.func_name+'('+', '.join(args)+')'
+        start=sum(map(len,lines[:call.line_number-1]))+lines[call.line_number-1].index(call.raw_call)
+        edits.append((start,start+len(call.raw_call),replacement))
+    normalized=candidate
+    for start,end,replacement in sorted(edits,reverse=True):
+        normalized=normalized[:start]+replacement+normalized[end:]
+    if any(re.search(r'\b'+re.escape(name)+r'\b',masked(normalized)) for name in queries):return None
+    return normalized if _only_instrumentation_added(original,normalized) else None
+
+
+def remove_added_compatibility_code(original, candidate):
+    """Undo an added header wrapper/return only if the original tokens are restored."""
+    code = _LEXER.sub(lambda m: ''.join('\n' if c=='\n' else ' ' for c in m[0])
+        if m.lastgroup in {'raw','string','char','line_comment','block_comment'} else m[0], candidate)
+    patterns = [r'(?m)^[ \t]*#[ \t]*ifdef[ \t]+_OPENMP[ \t]*\n[ \t]*#[ \t]*include[ \t]*<omp\.h>[ \t]*\n[ \t]*#[ \t]*endif[ \t]*$',
+                r'(?m)^[ \t]*return[ \t]+NULL[ \t]*;[ \t]*$']
+    for pattern in patterns:
+        for match in re.finditer(pattern,code):
+            normalized = candidate[:match.start()] + ''.join('\n' if c=='\n' else ' ' for c in candidate[match.start():match.end()]) + candidate[match.end():]
+            if _only_instrumentation_added(original,normalized):
+                return normalized
+            inlined = normalize_tid_temporaries(original, normalized)
+            if inlined is not None:
+                return inlined
+    return None
+
+
+def same_prepared_input(left, right):
+    """Ignore only generated phase-ID comments; preserve all other input bytes."""
+    def normalize(source):
+        edits = []
+        for match in _LEXER.finditer(source):
+            if (match.lastgroup != 'line_comment'
+                    or not re.fullmatch(r'//phase id:\d+[ \t]*', match[0])):
+                continue
+            start = match.start()
+            while start and source[start-1] in ' \t':
+                start -= 1
+            # Removing a comment after a backslash would re-enable C line
+            # splicing. Refuse that input instead of changing preprocessing.
+            if start and source[start-1] == '\\':
+                return None
+            edits.append((start, match.end()))
+        for start, end in reversed(edits):
+            source = source[:start] + source[end:]
+        return source
+    left_key, right_key = normalize(left), normalize(right)
+    return left_key is not None and left_key == right_key
 
 
 def compile_error(source, config, source_path):
@@ -54,7 +131,13 @@ def historical_checkpoint(row, primary_read, config, directories, rejections):
                 raise ValueError("Checkpoint original source differs.")
             phase_b = (base / "phase_b_augmented.c").read_text()
             if not _only_instrumentation_added(original, phase_b):
-                raise ValueError("Checkpoint preparation changed original program tokens.")
+                # The trusted upstream formatter can sort includes. Reuse is
+                # still exact when both runs prepared the same original file
+                # into byte-identical input. Never accept a different prepared
+                # program, and still validate every instrumentation token below.
+                if (not config.source_context.native_compatibility
+                        or not same_prepared_input(phase_b, primary_read(row['program_id'], 'phase_b_augmented.c'))):
+                    raise ValueError("Checkpoint preparation changed original program tokens.")
             if config.detector.program_args is not None:
                 args = list(config.detector.program_args)
             elif config.detector.workload_profile == "bounded":
@@ -77,6 +160,10 @@ def historical_checkpoint(row, primary_read, config, directories, rejections):
                     continue
                 number = attempt["attempt_number"]
                 source = (base / f"attempt_{number}_instrumented.c").read_text()
+                if config.source_context.native_compatibility and not _only_instrumentation_added(phase_b,source):
+                    normalized=normalize_tid_temporaries(phase_b,source)
+                    if normalized is None:normalized=remove_added_compatibility_code(phase_b,source)
+                    if normalized is not None:source=normalized
                 if (not _only_instrumentation_added(phase_b, source)
                         or not validate_instrumentation_api(source, phase_b).passed
                         or not run_pre_compile_validation(phase_b, source, context).passed):

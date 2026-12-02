@@ -1,0 +1,22 @@
+# Selective checkpoint replay with the original trusted runtime.
+# No experimental FFT shadow storage, batching or barrier changes.
+pipeline_revision: baseline-compat-replay-v2
+batch_workers: 4
+program_timeout_sec: 1200
+compiler:
+  extra_cflags: ["-g", "-O0", "-fopenmp"]
+detector:
+  runs_per_attempt: 3
+  compilation_timeout_sec: 60
+  execution_timeout_sec: 120
+source_context:
+  enabled: true
+  compiler_private_scopes: true
+  deterministic_read_repairs: true
+  normalize_assignment_candidates: true
+  native_compatibility: true
+  task_barrier_joins: false
+  intern_shadow_states: false
+  batch_memory_events: false
+  explore_cli_branches: true
+  explore_pthread_schedules: true

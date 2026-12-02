@@ -54,8 +54,12 @@ def function_ast(source, name, config):
     with tempfile.TemporaryDirectory(prefix="civa_scope_") as tmp:
         path = Path(tmp) / "source.c"
         path.write_text(source)
+        compatibility = []
+        if config.source_context.native_compatibility:
+            from phasec.extensions.native_v4 import source_compiler_flags
+            compatibility = source_compiler_flags(source)
         command = [config.compiler.c_compiler, *config.compiler.extra_cflags,
-                   *platform_compat_flags(source), f"-I{config.compiler.drace_include_dir}",
+                   *platform_compat_flags(source), *compatibility, f"-I{config.compiler.drace_include_dir}",
                    "-fsyntax-only", "-Xclang", "-ast-dump=json", "-Xclang",
                    "-ast-dump-filter", "-Xclang", name, str(path)]
         try:
@@ -75,6 +79,74 @@ def function_ast(source, name, config):
             return definitions[0] if len(definitions) == 1 else None
         except (OSError, ValueError, TypeError, KeyError):
             return None
+
+
+def normalize_assignment_candidates(source, report, config):
+    """Repair a whole-assignment spelling only for a compiler-proven scalar store.
+
+    The program and its instrumentation are unchanged. Unknown scopes, locals,
+    pointers, arrays, nonconstant assignments and ambiguous sites are retained.
+    """
+    result = report.model_copy(deep=True)
+    lines = source.splitlines(keepends=True)
+    trees, notes = {}, []
+    for candidate in result.candidate_accesses:
+        if (candidate.access_type != 'write' or candidate.in_atomic_region or not 0 < candidate.line_number <= len(lines)
+                or not re.fullmatch(re.escape(candidate.variable) + r'\s*=\s*[-+]?\d+', candidate.expression.strip())):
+            continue
+        position = sum(map(len, lines[:candidate.line_number]))
+        name = enclosing_function(source, position)
+        if name not in trees:
+            trees[name] = function_ast(source, name, config)
+        tree = trees[name]
+        if tree is None:
+            continue
+        local_ids = {node['id'] for node, _ in walk(tree)
+                     if node.get('kind') == 'VarDecl' and 'id' in node}
+        proven = []
+        for node, parents in walk(tree):
+            if node.get('kind') != 'BinaryOperator' or node.get('opcode') != '=':
+                continue
+            if any(parent.get('kind') == 'OMPAtomicDirective' for parent in parents):
+                continue
+            lhs = node.get('inner', [{}])[0]
+            declaration = lhs.get('referencedDecl', {})
+            begin = offset(node.get('range', {}).get('begin', {}))
+            end_location = node.get('range', {}).get('end', {})
+            end = offset(end_location)
+            if (lhs.get('kind') != 'DeclRefExpr' or declaration.get('kind') != 'VarDecl'
+                    or declaration.get('id') in local_ids or not primitive_type(declaration)
+                    or declaration.get('name') != candidate.variable or begin is None or end is None
+                    or line_at(source, begin) != candidate.line_number):
+                continue
+            expression = source[begin:end + end_location.get('tokLen', 0)]
+            if re.sub(r'\s+', '', expression) == re.sub(r'\s+', '', candidate.expression):
+                proven.append(declaration['name'])
+        if len(proven) == 1:
+            notes.append(dict(line=candidate.line_number, before=candidate.expression,
+                              after=proven[0], phase_id=candidate.phase_id,
+                              proof='Clang global primitive DeclRefExpr store at the recorded source site.'))
+            candidate.expression = proven[0]
+    return result, notes
+
+
+def repair_assignment_addresses(candidate, proofs):
+    """Repair only event addresses covered by the corresponding Clang store proof."""
+    from phasec.integrations.instrumentation_api import extract_drace_calls
+    known = {(p['line'], str(p['phase_id']), re.sub(r'\s+', '', '&'+p['before'])):p['after'] for p in proofs}
+    lines, notes = candidate.splitlines(keepends=True), []
+    for call in extract_drace_calls(candidate):
+        if call.func_name != 'drace_write' or len(call.args) != 4 or not call.args[3].isdigit():
+            continue
+        key = (int(call.args[3]), call.args[2], re.sub(r'\s+', '', call.args[0]))
+        variable = known.get(key)
+        if variable is None or call.raw_call not in lines[call.line_number-1]:
+            continue
+        args = ['&'+variable, *call.args[1:]]
+        replacement = call.func_name+'('+', '.join(args)+')'
+        lines[call.line_number-1] = lines[call.line_number-1].replace(call.raw_call,replacement,1)
+        notes.append(dict(line=int(call.args[3]),variable=variable))
+    return ''.join(lines), notes
 
 
 def refine_firstprivate_context(source, report, config):

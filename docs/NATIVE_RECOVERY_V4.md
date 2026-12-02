@@ -1,5 +1,12 @@
 # Native recovery v4
 
+**Status, December 1, 2026:** this experimental profile failed the subsequent
+fresh 434-program evaluation: 120 programs were inconclusive. The targeted
+replay checks below did not validate fresh full-suite generation with eight
+workers. Do not use this profile as the recommended full-suite configuration.
+The original profile and tagged results remain for reproducibility. See
+[the regression audit and corrected selective recovery](V4_REGRESSION_RECOVERY.md).
+
 This opt-in profile builds on `civa-recovery-v3`. It leaves the original runtime
 library, benchmark source files, v1-v3 profiles and default behavior unchanged.
 It replays saved reviewed instrumentation instead of regenerating all 435 cases.

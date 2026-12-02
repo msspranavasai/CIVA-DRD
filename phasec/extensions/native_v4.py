@@ -75,6 +75,30 @@ def aio_signal_eligible(source):
     return bool(main and not re.search(r'\b(?:for|while|do)\b', source[main[-1].end():calls[0].start()]))
 
 
+def source_compiler_flags(source):
+    """Choose compatibility by actual syntax, without a suite-wide dialect change."""
+    code = _LEXER.sub(lambda m: ''.join('\n' if c == '\n' else ' ' for c in m[0])
+        if m.lastgroup in {'raw', 'string', 'char', 'line_comment', 'block_comment'} else m[0], source)
+    flags = []
+    # Keep support for newer directives (metadirective/otherwise, declare
+    # target enter, assume clauses), while accepting legacy syntax that 6.0
+    # removed. Both decisions depend on source constructs, not benchmark IDs.
+    if re.search(r'(?m)^\s*#\s*pragma\s+omp\b', code):
+        legacy_reduction = re.search(r'\breduction\s*\(\s*-\s*:', code)
+        legacy_destroy = re.search(r'(?m)^\s*#\s*pragma\s+omp\s+depobj\s*\([^()\n]*\)\s+destroy[ \t]*$', code)
+        flags.append('-fopenmp-version=51' if legacy_reduction or legacy_destroy
+                     else '-fopenmp-version=60')
+    from phasec.tools.compiler import is_cpp_source
+    if is_cpp_source(source) and re.search(r'\bregister\b', code):
+        flags.append('-Wno-register')
+    # Keep optimization local to the CLI workload that requires it. Other
+    # programs can retain the trusted O0 compilation settings.
+    from phasec.extensions.native_execution import branch_arguments
+    if branch_arguments(source) is not None:
+        flags.append('-O2')
+    return flags
+
+
 def native_runtime_config(config):
     if not config.source_context.task_barrier_joins:
         return config
@@ -228,10 +252,10 @@ def native_compatibility(config, explicit_args=None):
     from phasec.orchestration import controller
     from phasec.tools import compiler
     journal = []
-    if config.source_context.task_barrier_joins:
-        library = Path(config.compiler.drace_lib_path)
-        journal.append(dict(kind='native_runtime', path=str(library),
-                            sha256=hashlib.sha256(library.read_bytes()).hexdigest()))
+    library = Path(config.compiler.drace_lib_path)
+    journal.append(dict(kind='native_runtime', path=str(library),
+                        sha256=hashlib.sha256(library.read_bytes()).hexdigest(),
+                        experimental=config.source_context.task_barrier_joins))
     original_flags = phase_b.platform_compat_flags
     original_compile = controller.compile_instrumented_source
     original_phase_a = phase_b.PhaseAPriAnalyzer.run_phase_a
@@ -256,9 +280,15 @@ def native_compatibility(config, explicit_args=None):
                 and not re.search(r'#\s*pragma\s+omp\b',source)):
             header = PROJECT_ROOT / 'runtime/compat/pthread_schedule.h'
             result += ['-include',str(header)]
-            journal.append(dict(kind='pthread_schedule_header',header=str(header)))
+            journal.append(dict(kind='pthread_schedule_header',header=str(header),
+                                sha256=hashlib.sha256(header.read_bytes()).hexdigest()))
         # Phase A hardcodes O0. Use the explicitly selected optimization there too.
         result += [f for f in config.compiler.extra_cflags if re.fullmatch(r'-O[0-3s]', f)]
+        scoped_flags = source_compiler_flags(source)
+        if scoped_flags:
+            result += scoped_flags
+            journal.append(dict(kind='source_compiler_compatibility', flags=scoped_flags,
+                                proof='Source syntax/CLI features; no benchmark labels or program IDs.'))
         return result
 
     def compile_source(source_code, *args, **kwargs):

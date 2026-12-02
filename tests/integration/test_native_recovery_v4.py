@@ -14,8 +14,9 @@ from phasec.extensions.aio_events import aio_request_events
 from phasec.extensions.batch_events import batch_adjacent_events
 from phasec.extensions.native_execution import execute_native
 from phasec.extensions.native_v4 import (aio_signal_eligible, lower_leaf_transparent,
-                                         native_compatibility, native_runtime_config)
-from phasec.models.schemas import ProgramContextReport
+                                         native_compatibility, native_runtime_config,
+                                         source_compiler_flags)
+from phasec.models.schemas import ProgramContextReport, MemoryAccessCandidate
 from phasec.process import ProcessOutput, run_bounded
 from phasec.tools.compiler import compile_instrumented_source
 from phasec.tools.detector_parser import parse_detector_execution
@@ -454,6 +455,154 @@ return 0;}
             result = execute_native(compiled.binary_path, built[0], source_code=source)
             self.assertEqual(parse_detector_execution(result, built[0]).verdict.value, 'RACE')
 
+    def test_scoped_compiler_modes_accept_legacy_and_new_openmp_constructs(self):
+        config = native_runtime_config(load_config(
+            config_path='config/experiments/baseline_compat_replay.yaml'))
+        for filename in ['P1.c', 'P8.c', 'P32.c', 'P41.c', 'P74.c', 'P120.c',
+                         'P268.cpp', 'P318.c', 'P310.c', 'P145.cpp',
+                         'P84.c', 'P129.c', 'P130.c', 'P205.c']:
+            with self.subTest(filename=filename), tempfile.TemporaryDirectory() as tmp:
+                path = PROJECT_ROOT/'programs/drd_programs'/filename
+                source = path.read_text()
+                with native_compatibility(config):
+                    from phasec.orchestration import controller
+                    result = controller.compile_instrumented_source(source,Path(tmp)/'program',config,
+                        source_file_path=Path(tmp)/filename)
+                self.assertTrue(result.succeeded,result.stderr)
+                modes = [f for f in result.command if f.startswith('-fopenmp-version=')]
+                if filename in {'P1.c','P8.c','P32.c','P41.c','P74.c','P120.c','P268.cpp'}:
+                    self.assertEqual(modes[-1],'-fopenmp-version=51')
+                elif filename == 'P318.c':
+                    self.assertEqual(modes[-1],'-fopenmp-version=60')
+        self.assertEqual(source_compiler_flags(
+            '// #pragma omp assume no_openmp_constructs\nconst char *x="register";'), [])
+
+    def test_checkpoint_reuse_accepts_identical_preparation_but_refuses_changed_input(self):
+        from phasec.extensions.checkpoints import historical_checkpoint
+        raw = '#include <stdlib.h>\n#include <stdio.h>\nint main(){return 0;}\n'
+        prepared = '#include <stdio.h>\n#include <stdlib.h>\nint main(){return 0;}\n'
+        workload = dict(profile='standard',program_args=[])
+        primary = {'original_source.c':raw, 'phase_b_augmented.c':prepared,
+                   'workload.json':json.dumps(workload)}
+        config = load_config(config_path='config/experiments/baseline_compat_replay.yaml')
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);base=root/'artifacts/Punit';base.mkdir(parents=True)
+            (root/'config_snapshot.json').write_text(config.model_dump_json())
+            for name,text in primary.items():(base/name).write_text(text)
+            (base/'context_report.json').write_text(ProgramContextReport(program_id='Punit',concurrency_model='serial').model_dump_json())
+            (base/'result.json').write_text(json.dumps(dict(evaluation_mode='blind_evaluation',
+                attempts=[dict(attempt_number=1,review_report=dict(approved=True))])))
+            (base/'attempt_1_instrumented.c').write_text('#include "drace_c.h"\n'+prepared)
+            row=dict(program_id='Punit',source_path=str(root/'Punit.c'))
+            def read(pid,name):return primary[name]
+            with patch('phasec.extensions.checkpoints.compile_error',return_value=None):
+                selected=historical_checkpoint(row,read,config,[root],[])
+                self.assertEqual(selected[0],prepared)
+                primary['phase_b_augmented.c']=prepared.replace('return 0','return 1')
+                with self.assertRaises(ValueError):historical_checkpoint(row,read,config,[root],[])
+                primary['phase_b_augmented.c']=prepared
+                (base/'attempt_1_instrumented.c').write_text(prepared.replace('return 0','return 1'))
+                with self.assertRaises(ValueError):historical_checkpoint(row,read,config,[root],[])
+
+    def test_preparation_identity_ignores_only_real_phase_comments(self):
+        from phasec.extensions.checkpoints import same_prepared_input
+        self.assertTrue(same_prepared_input('x++;\n','x++; //phase id:17\n'))
+        self.assertFalse(same_prepared_input('x++;\n','x--; //phase id:17\n'))
+        self.assertFalse(same_prepared_input('char *s="//phase id:1";\n','char *s="//phase id:2";\n'))
+        self.assertFalse(same_prepared_input('#define X 1\\\n', '#define X 1\\ //phase id:17\n'))
+
+    def test_tid_normalization_preserves_events_and_refuses_program_uses(self):
+        from phasec.extensions.checkpoints import normalize_tid_temporaries
+        source='#include <omp.h>\nint x;\nint main(){\n#pragma omp parallel num_threads(2)\n{\nx++;\n}\nreturn 0;}\n'
+        candidate='#include "drace_c.h"\n'+source.replace('x++;',
+            'int helper_tid = omp_get_thread_num();\n'
+            'drace_read(&x, helper_tid, 1, 6);\n'
+            'drace_write(&x, helper_tid, 1, 6);\nx++;')
+        normalized=normalize_tid_temporaries(source,candidate)
+        self.assertIsNotNone(normalized)
+        self.assertEqual(normalized.count('\n'),candidate.count('\n'))
+        self.assertNotIn('helper_tid',normalized)
+        self.assertEqual(parse_detector_execution(self.native(normalized),self.cfg).verdict.value,'RACE')
+        self.assertIsNone(normalize_tid_temporaries(source,candidate.replace('x++;','x = helper_tid;')))
+        self.assertIsNone(normalize_tid_temporaries(source,candidate.replace('= omp_get_thread_num();','= opaque();')))
+        shared_line='#include "drace_c.h"\n'+source.replace('x++;',
+            'int helper_tid=omp_get_thread_num(); drace_write(&x,helper_tid,1,6); x++;')
+        self.assertIsNotNone(normalize_tid_temporaries(source,shared_line))
+
+    def test_added_compatibility_code_is_removed_only_when_original_tokens_are_restored(self):
+        from phasec.extensions.checkpoints import remove_added_compatibility_code
+        from phasec.extensions.preservation import _only_instrumentation_added
+        source='#include <omp.h>\nint x;\nint main(){\n#pragma omp parallel num_threads(2)\n{\nx++;\n}\nreturn 0;}\n'
+        events='#include "drace_c.h"\n'+source.replace('x++;','drace_write(&x,omp_get_thread_num(),1,6);\nx++;')
+        extra='#ifdef _OPENMP\n#include <omp.h>\n#endif\n'+events
+        normalized=remove_added_compatibility_code(source,extra)
+        self.assertTrue(_only_instrumentation_added(source,normalized))
+        self.assertEqual(parse_detector_execution(self.native(normalized),self.cfg).verdict.value,'RACE')
+        original='void *f(){\nreturn NULL;\n}\n'
+        self.assertIsNone(remove_added_compatibility_code(original,original))
+        candidate=original.replace('return NULL;','return NULL;\nreturn NULL;')
+        restored=remove_added_compatibility_code(original,candidate)
+        self.assertTrue(_only_instrumentation_added(original,restored))
+        self.assertIsNone(remove_added_compatibility_code(source,extra.replace('x++;','x=7;')))
+        combined='#ifdef _OPENMP\n#include <omp.h>\n#endif\n'+events.replace(
+            'drace_write(&x,omp_get_thread_num(),1,6);',
+            'int helper_tid=omp_get_thread_num(); drace_write(&x,helper_tid,1,6);')
+        self.assertIsNotNone(remove_added_compatibility_code(source,combined))
+
+    def test_assignment_proof_repairs_only_global_scalar_addresses(self):
+        from phasec.extensions.compiler_evidence import normalize_assignment_candidates, repair_assignment_addresses
+        source='int shared; int a[2];\nvoid worker(){\n int local=0;\n shared = 1;\n local = 1;\n a[0] = 1;\n}\n'
+        candidates=[MemoryAccessCandidate(variable=v,expression=e,access_type='write',line_number=line,phase_id=1)
+                    for v,e,line in [('shared','shared = 1',4),('local','local = 1',5),('a','a[0] = 1',6)]]
+        ctx=ProgramContextReport(program_id='scalar',concurrency_model='pthreads',candidate_accesses=candidates)
+        fixed,proofs=normalize_assignment_candidates(source,ctx,self.cfg)
+        self.assertEqual([c.expression for c in fixed.candidate_accesses],['shared','local = 1','a[0] = 1'])
+        self.assertEqual(ctx.candidate_accesses[0].expression,'shared = 1')
+        event='drace_write(&shared = 1, drace_tid(), 1, 4);\n'
+        repaired,notes=repair_assignment_addresses(event,proofs)
+        self.assertEqual(repaired,'drace_write(&shared, drace_tid(), 1, 4);\n')
+        self.assertEqual(len(notes),1)
+        self.assertEqual(repair_assignment_addresses(event.replace(', 4)',', 99)'),proofs)[1],[])
+        self.assertEqual(repair_assignment_addresses(event.replace(', 1,',', 99,'),proofs)[1],[])
+
+    def test_assignment_replay_resolves_exact_static_findings_but_not_other_errors(self):
+        from phasec.orchestration.recovery import recover_from_audit
+        from phasec.validation import run_pre_compile_validation
+        source=('#include <pthread.h>\nint x;\nvoid *worker(void *p){\n'
+                'x = 1; //phase id:1\nreturn 0;\n}\n'
+                'int main(){pthread_t a,b;pthread_create(&a,0,worker,0);'
+                'pthread_create(&b,0,worker,0);pthread_join(a,0);pthread_join(b,0);return 0;}\n')
+        ctx=ProgramContextReport(program_id='Pscalar',concurrency_model='pthreads',
+            shared_variables=['x'],phase_ids_present=[1],line_to_phase_map={4:1},candidate_accesses=[
+                MemoryAccessCandidate(variable='x',expression='x = 1',access_type='write',line_number=4,phase_id=1)])
+        candidate='#include "drace_c.h"\n'+source.replace('x = 1;',
+            'drace_write(&x = 1, drace_tid(), 1, 4);\nx = 1;')
+        before=run_pre_compile_validation(source,candidate,ctx)
+        self.assertFalse(before.passed)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);base=root/'primary/artifacts/Pscalar';base.mkdir(parents=True)
+            path=root/'Pscalar.c';path.write_text(source)
+            for name,value in {'original_source.c':source,'phase_b_augmented.c':source,
+                               'attempt_1_instrumented.c':candidate,'context_report.json':ctx.model_dump_json()}.items():
+                (base/name).write_text(value)
+            findings=[dict(severity='error',category='instrumentation_coverage',message=message)
+                      for message in before.categories['instrumentation_coverage'].errors]
+            saved=dict(evaluation_mode='blind_evaluation',attempts=[dict(attempt_number=1,
+                review_report=dict(approved=False,findings=findings))])
+            (base/'result.json').write_text(json.dumps(saved))
+            audit=root/'audit.json';audit.write_text(json.dumps(dict(programs=[dict(program_id='Pscalar',
+                source_path=str(path),provenance=str(base/'result.json'),mode='blind_evaluation',verdict='VALIDATION_ERROR')],
+                retry_manifest=dict(programs=[]))))
+            config=load_config(config_path='config/experiments/baseline_compat_replay.yaml')
+            config.storage.runs_root_dir=str(root/'runs')
+            results,errors=recover_from_audit(audit,config,'scalar_fixed')
+            self.assertEqual(errors,[])
+            self.assertEqual(results[0].final_verdict.value,'RACE')
+            findings.append(dict(severity='error',category='coverage',message='Unresolved independent coverage issue.'))
+            (base/'result.json').write_text(json.dumps(saved))
+            results,errors=recover_from_audit(audit,config,'scalar_refused')
+            self.assertFalse(results[0].final_verdict.is_conclusive)
+
     def test_explicit_inputs_are_preserved_and_expanded_inputs_are_recorded(self):
         source = 'calculate_macro_xs n_nuclides run_event_based_simulation HISTORY_BASED strcmp(sim_type, "event")'
         calls = []
@@ -467,7 +616,20 @@ return 0;}
             result = execute_native('/bin/true', self.cfg, source_code=source)
             self.assertEqual(len(calls), 2)
             self.assertEqual(result.runs[0].program_args, calls[0])
-            self.assertEqual(result.runs[1].program_args, ['-m','event','-s','small','-l','4000','-t','4'])
+            self.assertEqual(result.runs[0].program_args, ['-m','event','-s','small','-l','4000','-t','4'])
+
+    def test_cheaper_cli_case_stops_on_race_but_cannot_hide_history_timeout(self):
+        source = 'calculate_macro_xs n_nuclides run_event_based_simulation HISTORY_BASED strcmp(sim_type, "event")'
+        journal = []
+        with patch('phasec.extensions.native_execution.run_bounded',return_value=ProcessOutput(80,'','')) as run:
+            result = execute_native('/bin/true',self.cfg,source_code=source,journal=journal)
+            self.assertEqual(run.call_count,1)
+        self.assertEqual(parse_detector_execution(result,self.cfg).verdict.value,'RACE')
+        self.assertTrue(journal[0]['additional_input'])
+        with patch('phasec.extensions.native_execution.run_bounded',side_effect=[
+                ProcessOutput(0,'',''), ProcessOutput(-9,'','',timed_out=True)]):
+            result = execute_native('/bin/true',self.cfg,source_code=source)
+        self.assertEqual(parse_detector_execution(result,self.cfg).verdict.value,'TIMEOUT')
 
     def test_timeouts_and_output_limits_cannot_become_no_race(self):
         for output in [ProcessOutput(-9, '', '', timed_out=True),
@@ -500,6 +662,42 @@ return 0;}
         self.assertEqual(environments[1]['CIVA_EXPLORE_PTHREAD_SCHEDULE'],'1')
         self.assertEqual([e['variant'] for e in journal if e['kind']=='pthread_schedule'],
                          ['creator_delay_after_create'])
+
+    def test_worker_schedule_exposes_mutex_creation_race_and_preserves_thread_returns(self):
+        source='''#include <pthread.h>
+#include <stdlib.h>
+#include "drace_c.h"
+int x; pthread_mutex_t m=PTHREAD_MUTEX_INITIALIZER;
+void *first(void *p){pthread_mutex_lock(&m);drace_write(&x,drace_tid(),1,10);x++;pthread_mutex_unlock(&m);return p;}
+void *second(void *p){drace_write(&x,drace_tid(),1,20);x++;return p;}
+int main(){pthread_t a,b;setenv("CIVA_EXPLORE_PTHREAD_SCHEDULE","child",1);
+pthread_create(&a,0,first,0);pthread_mutex_lock(&m);
+pthread_create(&b,0,second,0);pthread_join(b,0);
+pthread_create(&b,0,second,0);pthread_mutex_unlock(&m);
+pthread_join(b,0);pthread_join(a,0);return 0;}
+'''
+        for _ in range(3):
+            self.assertEqual(parse_detector_execution(self.native(source),self.cfg).verdict.value,'RACE')
+        returns='''#include <pthread.h>
+#include <stdlib.h>
+#include <errno.h>
+void *worker(void *p){return p;}
+int main(){pthread_t t;void *value=0;setenv("CIVA_EXPLORE_PTHREAD_SCHEDULE","child",1);
+errno=E2BIG;if(pthread_create(&t,0,worker,(void*)37))return 1;
+if(errno!=E2BIG)return 2;if(pthread_join(t,&value))return 3;return value!=(void*)37;}
+'''
+        self.assertEqual(self.native(returns).runs[0].return_code,0)
+
+    def test_third_sample_records_worker_schedule_without_adding_an_extra_sample(self):
+        environments=[];journal=[]
+        def run(command,**kwargs):
+            environments.append(dict(kwargs['env']));return ProcessOutput(0,'','')
+        config=self.cfg.model_copy(deep=True);config.detector.runs_per_attempt=3
+        with patch('phasec.extensions.native_execution.run_bounded',side_effect=run):
+            result=execute_native('/bin/true',config,source_code='pthread_create(',journal=journal)
+        self.assertEqual(len(result.runs),3)
+        self.assertEqual([env.get('CIVA_EXPLORE_PTHREAD_SCHEDULE') for env in environments],[None,'1','child'])
+        self.assertEqual([e['delay_us'] for e in journal if e['kind']=='pthread_schedule'],[1000,10000])
 
 
 if __name__ == '__main__':

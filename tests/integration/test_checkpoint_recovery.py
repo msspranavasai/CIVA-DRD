@@ -159,6 +159,17 @@ class CheckpointRecoveryTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(results[0].final_verdict.value, 'RACE')
 
+    def test_explicit_checkpoint_preference_replays_history_without_model_calls(self):
+        (self.primary / 'artifacts/P1/attempt_1_instrumented.c').write_text(self.good)
+        results, errors = recover_from_audit(self.audit,self.cfg,'preferred',
+            checkpoint_from=[self.fallback],prefer_checkpoints=True)
+        self.assertEqual(errors,[])
+        self.assertEqual(results[0].final_verdict.value,'RACE')
+        provenance=json.loads((self.root/'runs/preferred/checkpoints/P1/provenance.json').read_text())
+        self.assertEqual(provenance['selected_checkpoint'],str(self.fallback/'artifacts/P1/result.json'))
+        with self.assertRaises(ValueError):
+            recover_from_audit(self.audit,self.cfg,'missing_history',prefer_checkpoints=True)
+
     def test_existing_recovery_does_not_enable_new_preflight_or_fallback(self):
         (self.primary / 'artifacts/P1/attempt_1_instrumented.c').write_text(self.good)
         with patch('phasec.extensions.checkpoints.compile_error', side_effect=AssertionError('preflight')), \
