@@ -1,0 +1,107 @@
+{
+  "scope": "Isolated diagnostic, no default/runtime/profile modifications.",
+  "build_command": [
+    "/opt/homebrew/opt/llvm/bin/clang++",
+    "-shared",
+    "-std=c++17",
+    "-O2",
+    "-fPIC",
+    "-Wno-deprecated-declarations",
+    "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/reconcile/fresh_check_diagnostic_20261201/barrier_only_runtime/drace_c.cpp",
+    "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/reconcile/fresh_check_diagnostic_20261201/barrier_only_runtime/drace_ompt.cpp",
+    "-ldl",
+    "-o",
+    "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/reconcile/fresh_check_diagnostic_20261201/barrier_only_runtime/libdrace-barrier-only.so",
+    "-L/opt/homebrew/opt/llvm/lib",
+    "-lomp",
+    "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+    "-Wl,-install_name,@rpath/libdrace-barrier-only.so",
+    "-Wl,-undefined,dynamic_lookup"
+  ],
+  "tests": [
+    {
+      "fixture": "sequential_regions",
+      "runtime": "original",
+      "runs": [
+        {
+          "return_code": 80,
+          "stdout": "datarace detected at parallel region: 1 (line 100 and line 101)\n",
+          "timed_out": false
+        },
+        {
+          "return_code": 80,
+          "stdout": "datarace detected at parallel region: 1 (line 100 and line 101)\n",
+          "timed_out": false
+        },
+        {
+          "return_code": 80,
+          "stdout": "datarace detected at parallel region: 1 (line 100 and line 101)\n",
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "fixture": "sequential_regions",
+      "runtime": "barrier_only",
+      "runs": [
+        {
+          "return_code": 0,
+          "stdout": "",
+          "timed_out": false
+        },
+        {
+          "return_code": 0,
+          "stdout": "",
+          "timed_out": false
+        },
+        {
+          "return_code": 0,
+          "stdout": "",
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "fixture": "racy_siblings",
+      "runtime": "original",
+      "runs": [
+        {
+          "return_code": 80,
+          "stdout": "datarace detected at parallel region: 1 (line 20 and line 10)\n",
+          "timed_out": false
+        },
+        {
+          "return_code": 80,
+          "stdout": "datarace detected at parallel region: 1 (line 10 and line 20)\n",
+          "timed_out": false
+        },
+        {
+          "return_code": 80,
+          "stdout": "datarace detected at parallel region: 1 (line 10 and line 20)\n",
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "fixture": "racy_siblings",
+      "runtime": "barrier_only",
+      "runs": [
+        {
+          "return_code": 80,
+          "stdout": "datarace detected at parallel region: 1 (line 20 and line 10)\n",
+          "timed_out": false
+        },
+        {
+          "return_code": 80,
+          "stdout": "datarace detected at parallel region: 1 (line 10 and line 20)\n",
+          "timed_out": false
+        },
+        {
+          "return_code": 80,
+          "stdout": "datarace detected at parallel region: 1 (line 20 and line 10)\n",
+          "timed_out": false
+        }
+      ]
+    }
+  ]
+}

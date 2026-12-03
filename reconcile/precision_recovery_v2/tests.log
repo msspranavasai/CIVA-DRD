@@ -1,0 +1,23 @@
+..........................FF...........................
+======================================================================
+FAIL: test_compile_error_triggers_repair_agent_and_recovers (tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_compile_error_triggers_repair_agent_and_recovers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/tests/integration/test_repair_and_isolation.py", line 68, in test_compile_error_triggers_repair_agent_and_recovers
+    self.assertEqual(res.total_attempts, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 2
+
+======================================================================
+FAIL: test_validation_error_triggers_repair_agent_and_recovers (tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_validation_error_triggers_repair_agent_and_recovers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/tests/integration/test_repair_and_isolation.py", line 130, in test_validation_error_triggers_repair_agent_and_recovers
+    self.assertEqual(res.total_attempts, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 2
+
+----------------------------------------------------------------------
+Ran 55 tests in 72.512s
+
+FAILED (failures=2)

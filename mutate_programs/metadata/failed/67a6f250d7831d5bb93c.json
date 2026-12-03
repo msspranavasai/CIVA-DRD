@@ -1,0 +1,52 @@
+{
+  "status": "NOT_APPLICABLE",
+  "requirement": {
+    "id": "OMP_L2_R3",
+    "kind": "Wrong data sharing",
+    "instruction": "Modify an applicable lastprivate clause to create conflicting shared accesses."
+  },
+  "original_sha256": "4a45bfd12bdde3ecb6aa9b3c1af84c8f54a5927536d4535a27b853aa4b24c692",
+  "generation_model": "gemini-4-neon",
+  "level": 2,
+  "mode": "race-injection",
+  "variant": 2,
+  "history": [
+    {
+      "attempt": 1,
+      "status": "NOT_APPLICABLE",
+      "generation_time_seconds": 27.891,
+      "description": "The mutation rule requires modifying an existing applicable lastprivate clause, but the input program contains no lastprivate clause.",
+      "validation_rationale": "All OpenMP parallel sections constructs in the source code use only private(i) and reduction clauses, and the helper functions use only parallel and atomic directives. Because no lastprivate clause exists to modify, applying OMP_L2_R3 would require modifying a different data-sharing clause or fabricating an unrelated construct, which violates the mutation constraints.",
+      "usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 154,
+        "candidates_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 154
+          }
+        ],
+        "prompt_token_count": 6398,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 6398
+          }
+        ],
+        "thoughts_token_count": 1075,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 7627,
+        "traffic_type": null
+      }
+    }
+  ],
+  "mutation_id": "67a6f250d7831d5bb93c",
+  "parent_dataset": "drd_programs",
+  "parent_file": "P1.c",
+  "parent_label": "no race",
+  "concurrency_model": "OpenMP",
+  "program": "omp_parallel_sections_reduction",
+  "benchmark": "LLVM (latest)"
+}

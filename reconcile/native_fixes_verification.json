@@ -1,0 +1,11 @@
+{
+  "tests": 44,
+  "failures": [
+    "tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_compile_error_triggers_repair_agent_and_recovers",
+    "tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_validation_error_triggers_repair_agent_and_recovers"
+  ],
+  "errors": [],
+  "additional_failures_vs_upstream": [],
+  "changed_benchmark_files": [],
+  "changed_historical_results": []
+}

@@ -1,0 +1,18 @@
+# Blind Evaluation Mode Configuration (Ground Truth Strictly Hidden from Agents)
+evaluation_mode: "blind_evaluation"
+
+model:
+  provider: "google_adk"
+  model_name: "gemini-4-argon"
+  temperature: 0.0
+  allow_deterministic_fallback: false
+  prompt_version: "v1.0"
+
+retry_policy:
+  max_total_attempts: 3
+  max_compile_repairs: 2
+  max_validation_repairs: 2
+  max_runtime_repairs: 1
+  max_oracle_refinements: 0
+  stop_on_repeated_identical_source: true
+

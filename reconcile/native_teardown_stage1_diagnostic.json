@@ -1,0 +1,110 @@
+[
+  {
+    "program_id": "P196",
+    "compile_ok": true,
+    "expected": "RACE",
+    "verdict": "RACE",
+    "exit_codes": [
+      80
+    ]
+  },
+  {
+    "program_id": "P272",
+    "compile_ok": true,
+    "expected": "NO_RACE",
+    "verdict": "NO_RACE",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "program_id": "P293",
+    "compile_ok": true,
+    "expected": "RACE",
+    "verdict": "NO_RACE",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "program_id": "P309",
+    "compile_ok": true,
+    "expected": "NO_RACE",
+    "verdict": "NO_RACE",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "program_id": "P316",
+    "compile_ok": true,
+    "expected": "RACE",
+    "verdict": "NO_RACE",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "program_id": "P334",
+    "compile_ok": true,
+    "expected": "NO_RACE",
+    "verdict": "NO_RACE",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "program_id": "P356",
+    "compile_ok": true,
+    "expected": "NO_RACE",
+    "verdict": "NO_RACE",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "program_id": "P395",
+    "compile_ok": true,
+    "expected": "NO_RACE",
+    "verdict": "NO_RACE",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "program_id": "P404",
+    "compile_ok": true,
+    "expected": "NO_RACE",
+    "verdict": "NO_RACE",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "program_id": "P423",
+    "compile_ok": true,
+    "expected": "NO_RACE",
+    "verdict": "NO_RACE",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  }
+]

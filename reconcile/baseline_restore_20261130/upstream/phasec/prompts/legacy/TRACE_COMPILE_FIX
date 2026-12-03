@@ -1,0 +1,2 @@
+The instrumented C code failed to compile with the following compiler errors. Please fix the compilation errors while preserving all valid drace_read and drace_write instrumentation calls and #include "drace_c.h". Output only the corrected C code.
+

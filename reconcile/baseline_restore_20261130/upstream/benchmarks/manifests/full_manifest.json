@@ -1,0 +1,95 @@
+{
+  "manifest_id": "phasec_full_v1",
+  "description": "Full evaluation manifest covering OpenMP and Pthreads race and no-race benchmarks",
+  "programs": [
+    {
+      "program_id": "omp_race_shared_sum",
+      "source_path": "benchmarks/openmp/omp_race_shared_sum.c",
+      "concurrency_model": "openmp",
+      "expected_verdict": "RACE",
+      "expected_phase": 1,
+      "tags": ["openmp", "shared-write"]
+    },
+    {
+      "program_id": "omp_norace_array_index",
+      "source_path": "benchmarks/openmp/omp_norace_array_index.c",
+      "concurrency_model": "openmp",
+      "expected_verdict": "NO_RACE",
+      "tags": ["openmp", "disjoint-array"]
+    },
+    {
+      "program_id": "omp_norace_barrier_phases",
+      "source_path": "benchmarks/openmp/omp_norace_barrier_phases.c",
+      "concurrency_model": "openmp",
+      "expected_verdict": "NO_RACE",
+      "tags": ["openmp", "barrier", "phase-separation"]
+    },
+    {
+      "program_id": "omp_norace_critical",
+      "source_path": "benchmarks/openmp/omp_norace_critical.c",
+      "concurrency_model": "openmp",
+      "expected_verdict": "NO_RACE",
+      "tags": ["openmp", "critical"]
+    },
+    {
+      "program_id": "omp_norace_atomic",
+      "source_path": "benchmarks/openmp/omp_norace_atomic.c",
+      "concurrency_model": "openmp",
+      "expected_verdict": "NO_RACE",
+      "tags": ["openmp", "atomic"]
+    },
+    {
+      "program_id": "omp_race_task_sibling",
+      "source_path": "benchmarks/openmp/omp_race_task_sibling.c",
+      "concurrency_model": "openmp",
+      "expected_verdict": "RACE",
+      "tags": ["openmp", "tasks"]
+    },
+    {
+      "program_id": "pthread_race_counter",
+      "source_path": "benchmarks/pthreads/pthread_race_counter.c",
+      "concurrency_model": "pthreads",
+      "expected_verdict": "RACE",
+      "expected_phase": 2,
+      "tags": ["pthreads", "shared-write"]
+    },
+    {
+      "program_id": "pthread_norace_mutex",
+      "source_path": "benchmarks/pthreads/pthread_norace_mutex.c",
+      "concurrency_model": "pthreads",
+      "expected_verdict": "NO_RACE",
+      "tags": ["pthreads", "mutex"]
+    },
+    {
+      "program_id": "pthread_norace_create_join_phases",
+      "source_path": "benchmarks/pthreads/pthread_norace_create_join_phases.c",
+      "concurrency_model": "pthreads",
+      "expected_verdict": "NO_RACE",
+      "tags": ["pthreads", "create-join"]
+    },
+    {
+      "program_id": "pthread_race_after_create",
+      "source_path": "benchmarks/pthreads/pthread_race_after_create.c",
+      "concurrency_model": "pthreads",
+      "expected_verdict": "RACE",
+      "expected_phase": 2,
+      "tags": ["pthreads", "create-join-race"]
+    },
+    {
+      "program_id": "pthread_norace_barrier",
+      "source_path": "benchmarks/pthreads/pthread_norace_barrier.c",
+      "concurrency_model": "pthreads",
+      "expected_verdict": "NO_RACE",
+      "tags": ["pthreads", "barrier"]
+    },
+    {
+      "program_id": "pthread_race_no_barrier",
+      "source_path": "benchmarks/pthreads/pthread_race_no_barrier.c",
+      "concurrency_model": "pthreads",
+      "expected_verdict": "RACE",
+      "expected_phase": 2,
+      "tags": ["pthreads", "barrier-missing"]
+    }
+  ]
+}
+

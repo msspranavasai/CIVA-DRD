@@ -1,0 +1,31 @@
+{
+  "runs": [
+    {
+      "run_index": 1,
+      "return_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "crashed": false,
+      "signal_num": null,
+      "duration_sec": 0.3518,
+      "output_limited": false,
+      "program_args": []
+    },
+    {
+      "run_index": 2,
+      "return_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "crashed": false,
+      "signal_num": null,
+      "duration_sec": 0.0749,
+      "output_limited": false,
+      "program_args": []
+    }
+  ],
+  "any_timed_out": false,
+  "any_crashed": false,
+  "total_duration_sec": 0.428
+}

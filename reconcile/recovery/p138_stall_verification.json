@@ -1,0 +1,39 @@
+{
+  "program_id": "P138",
+  "interruption_stage": "windowed LLM validation repair",
+  "original_size_bytes": 187301,
+  "original_source_unchanged": true,
+  "original_sha256": "e49aede911d2a9986b42d9c93f404dc872e52dfc272f7ad76c25bc4628dc71b0",
+  "saved_candidate_sha256": "1ebb34fa094f145c5207956de54e7a64c833ebdb9270c59f77487bf30bd43c84",
+  "saved_candidate_windows": 28,
+  "static_validation_passed": true,
+  "static_errors": [],
+  "replays": [
+    {
+      "experiment_id": "drd_P138_saved_candidate_verified_20261129",
+      "verdict": "TIMEOUT",
+      "classification": "INCONCLUSIVE",
+      "total_duration_sec": 46.7847,
+      "native_arguments": [
+        []
+      ],
+      "report": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P138_saved_candidate_verified_20261129/SUMMARY_REPORT.md"
+    },
+    {
+      "experiment_id": "drd_P138_fft4096_saved_verified_20261129",
+      "verdict": "RACE",
+      "classification": "FP",
+      "total_duration_sec": 1.6215,
+      "native_arguments": [
+        [
+          "-n",
+          "4096"
+        ]
+      ],
+      "report": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P138_fft4096_saved_verified_20261129/SUMMARY_REPORT.md"
+    }
+  ],
+  "live_llm_calls_during_verification": 0,
+  "tests_passed": 69,
+  "remaining_issue": "Default-input native execution is still inconclusive at 45s; explicit FFT size 4096 replay yields a false positive. Neither establishes improved accuracy."
+}

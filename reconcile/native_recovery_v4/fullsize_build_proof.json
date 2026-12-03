@@ -1,0 +1,9 @@
+{
+  "binary_sha256": "795dfb6b99fe759ae7daeff1926caf0fa9c38da96e703f3079d2c4664002fede",
+  "compiled_source_sha256": "8e912a3c105af2e7c257ff3147e5ad40152b634ef696b9685c268816344e7c32",
+  "default_fft_points": 33554432,
+  "program_args": [],
+  "batch_groups": 225,
+  "batched_events": 868,
+  "command": "COMMAND: /opt/homebrew/opt/llvm/bin/clang -g -O2 -fopenmp -fopenmp-version=60 -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs -include /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/compat/drace_batch.h -O2 -Wno-return-type -Wno-int-conversion -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-implicit-int -Wno-deprecated-declarations -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src -I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_native_v4_fft_full_batched_verified/checkpoints/P138 /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P138_a1_s_gtv6ne/P138.c /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/.native_v4/6e069b4f0801685d5594de98d99a6a9feb5293dc91b836e755af8ddc68189d1d/libdrace-v4.so -L/opt/homebrew/opt/llvm/lib -Wl,-rpath,/opt/homebrew/opt/llvm/lib -Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/.native_v4/6e069b4f0801685d5594de98d99a6a9feb5293dc91b836e755af8ddc68189d1d -lpthread -lm -o /private/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/phasec_build_P138_a1_s_gtv6ne/P138.out"
+}

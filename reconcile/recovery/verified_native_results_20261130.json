@@ -1,0 +1,98 @@
+{
+  "bounded_verification_report": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_bounded_verified_20261130/SUMMARY_REPORT.md",
+  "programs": [
+    {
+      "program_id": "P138",
+      "verdict": "NO_RACE",
+      "classification": "TN",
+      "duration_sec": 2.9691,
+      "phase_a_executed": true,
+      "workload": {
+        "profile": "bounded",
+        "program_args": [
+          "-n",
+          "4096"
+        ],
+        "explicit_args": false,
+        "comparison_requirement": "Use identical inputs and thread counts for Archer."
+      },
+      "original_source_unchanged": true,
+      "original_sha256": "e49aede911d2a9986b42d9c93f404dc872e52dfc272f7ad76c25bc4628dc71b0",
+      "races": []
+    },
+    {
+      "program_id": "P172",
+      "verdict": "RACE",
+      "classification": "TP",
+      "duration_sec": 5.5057,
+      "phase_a_executed": true,
+      "workload": {
+        "profile": "bounded",
+        "program_args": [
+          "-s",
+          "5",
+          "-i",
+          "2"
+        ],
+        "explicit_args": false,
+        "comparison_requirement": "Use identical inputs and thread counts for Archer."
+      },
+      "original_source_unchanged": true,
+      "original_sha256": "cd85394f18e169fc540818d6d42df9e71dd32c579b9f0fc6137e8abbe344371a",
+      "races": [
+        {
+          "phase_id": 32,
+          "line1": 2142,
+          "line2": 2141,
+          "raw_message": "datarace detected at parallel region: 32 (line 2142 and line 2141)",
+          "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P172.cpp",
+          "original_line1": 2578,
+          "original_line2": 2577,
+          "original_lines1": [
+            2578
+          ],
+          "original_lines2": [
+            2577
+          ],
+          "source_snippet1": "2578:           dtcourant = dtf;",
+          "source_snippet2": "2577:         if (dtf < dtcourant) {",
+          "location_status": "mapped_original"
+        }
+      ]
+    },
+    {
+      "program_id": "P175",
+      "verdict": "NO_RACE",
+      "classification": "TN",
+      "duration_sec": 16.6989,
+      "phase_a_executed": true,
+      "workload": {
+        "profile": "bounded",
+        "program_args": [
+          "-n",
+          "8",
+          "-m",
+          "8",
+          "-i",
+          "1"
+        ],
+        "explicit_args": false,
+        "comparison_requirement": "Use identical inputs and thread counts for Archer."
+      },
+      "original_source_unchanged": true,
+      "original_sha256": "851e8fa9d1e8da71362bb72365d7a9b18ebbb50419419c29f1ce61c2a6039ca8",
+      "races": []
+    }
+  ],
+  "standard_p172_verdict": "RACE",
+  "standard_p172_native_replay_report": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P172_standard_native_verified_20261130/SUMMARY_REPORT.md",
+  "tests_passed": 90,
+  "verification_method": "Fresh bounded Phase A and native execution with authenticated, previously reviewed LLM instrumentation; P172 additionally replayed under standard native inputs",
+  "quality_checks": [
+    "OpenMP descendant tasks joined across region end",
+    "No whole-object C++ address substituted for precise member locations",
+    "Unknown or side-effecting accessor calls remain rejected",
+    "Review network failures never trigger source repair"
+  ],
+  "scope": "Workload profiles and original timeout experiments remain separate; no claim of a full-suite or Archer comparison."
+}

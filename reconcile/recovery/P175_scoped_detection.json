@@ -1,0 +1,10 @@
+{
+  "verdict": "TIMEOUT",
+  "races_detected": [],
+  "raw_stdout": "",
+  "raw_stderr": "\nExecution timed out after 10.0s",
+  "exit_codes": [
+    -9
+  ],
+  "error_reason": "Instrumented binary timed out during execution."
+}

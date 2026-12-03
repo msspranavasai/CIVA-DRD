@@ -1,0 +1,87 @@
+{
+  "level_1": [
+    {
+      "id": "OMP_L1_R1",
+      "kind": "Missing atomic",
+      "instruction": "Remove an applicable atomic directive protecting an existing shared access."
+    },
+    {
+      "id": "OMP_L1_R2",
+      "kind": "Missing critical",
+      "instruction": "Remove or weaken an existing critical section."
+    },
+    {
+      "id": "OMP_L1_R3",
+      "kind": "Missing lock",
+      "instruction": "Remove a balanced lock and unlock pair protecting an existing shared access."
+    }
+  ],
+  "level_2": [
+    {
+      "id": "OMP_L2_R1",
+      "kind": "Wrong data sharing",
+      "instruction": "Modify an applicable private or firstprivate clause to expose shared storage."
+    },
+    {
+      "id": "OMP_L2_R2",
+      "kind": "Missing reduction",
+      "instruction": "Remove an applicable reduction while retaining conflicting accesses to the shared variable."
+    },
+    {
+      "id": "OMP_L2_R3",
+      "kind": "Wrong data sharing",
+      "instruction": "Modify an applicable lastprivate clause to create conflicting shared accesses."
+    }
+  ],
+  "level_3": [
+    {
+      "id": "OMP_L3_R1",
+      "kind": "Missing barrier",
+      "instruction": "Remove or weaken a synchronization barrier, including an applicable implicit barrier."
+    },
+    {
+      "id": "OMP_L3_R2",
+      "kind": "Missing task synchronization",
+      "instruction": "Remove or weaken an existing taskwait or taskgroup synchronization relationship."
+    },
+    {
+      "id": "OMP_L3_R3",
+      "kind": "Missing dependence",
+      "instruction": "Modify an applicable task dependency to permit conflicting concurrent accesses."
+    },
+    {
+      "id": "OMP_L3_R4",
+      "kind": "Wrong work split",
+      "instruction": "Modify worksharing so existing shared memory accesses overlap."
+    }
+  ],
+  "level_4": [
+    {
+      "id": "OMP_L4_R1",
+      "kind": "Aliasing",
+      "instruction": "Modify existing pointer or array aliasing so concurrent accesses overlap."
+    },
+    {
+      "id": "OMP_L4_R2",
+      "kind": "Conditional synchronization",
+      "instruction": "Modify conditional synchronization without introducing unrelated failures."
+    },
+    {
+      "id": "OMP_L4_R3",
+      "kind": "Loop-carried dependence",
+      "instruction": "Introduce a meaningful cross-iteration dependence using existing memory accesses."
+    }
+  ],
+  "level_5": [
+    {
+      "id": "OMP_L5_R1",
+      "kind": "Nested task synchronization",
+      "instruction": "Modify synchronization across existing nested tasks or parallel regions."
+    },
+    {
+      "id": "OMP_L5_R2",
+      "kind": "Composite synchronization",
+      "instruction": "Introduce a subtle race involving multiple existing synchronization relationships."
+    }
+  ]
+}

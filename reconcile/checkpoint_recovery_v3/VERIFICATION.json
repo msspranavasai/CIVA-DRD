@@ -1,0 +1,68 @@
+{
+  "reference_tag": "civa-recovery-v2",
+  "previous_remaining_inconclusives": 5,
+  "verified_remaining_inconclusives": 4,
+  "remaining_programs": [
+    "P21",
+    "P55",
+    "P138",
+    "P310"
+  ],
+  "fresh_llm_calls": 0,
+  "results": [
+    {
+      "program_id": "P172",
+      "verdict": "RACE",
+      "race_locations": [
+        {
+          "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P172.cpp",
+          "line1": 2578,
+          "line2": 2577
+        }
+      ]
+    },
+    {
+      "program_id": "P276",
+      "verdict": "NO_RACE",
+      "race_locations": []
+    },
+    {
+      "program_id": "P62",
+      "verdict": "RACE",
+      "race_locations": [
+        {
+          "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P62.c",
+          "line1": 461,
+          "line2": 497
+        }
+      ]
+    }
+  ],
+  "working_regression": {
+    "programs": 24,
+    "retained": 24,
+    "unchanged_instrumentation": true
+  },
+  "code_sha256": {
+    "phasec/cli.py": "1925638b546baf5b9ba0032aae59ffaab3f4d3ee257f0cd5bd15b65a312f6840",
+    "phasec/orchestration/recovery.py": "29c694d48cbf0875a46aedf3aef11b3cb8e0c6ae1f3be05487092d174ab6065c",
+    "phasec/extensions/checkpoints.py": "d73939b21217b95ab6f5036238ad1876b6fa8918b2ae6ee572873d215a7a5903",
+    "config/experiments/checkpoint_recovery_v3.yaml": "193227a485c4803956f1c6587690ade7d3f7578a61cce464a93699fe32e07edb",
+    "tests/integration/test_checkpoint_recovery.py": "ccd0fb3458cfd2a452c25fde45914daf91875ca57d5b884046bf609a835b0910"
+  },
+  "limits": "Saved-checkpoint recovery; no claim about fresh LLM-generated instrumentation or overall accuracy. Old experiments were not rewritten.",
+  "full_435_benchmark_rerun": false,
+  "focused_tests": {
+    "run": 27,
+    "passed": 27
+  },
+  "full_test_suite": {
+    "tests": 68,
+    "failures": [
+      "test_compile_error_triggers_repair_agent_and_recovers (integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_compile_error_triggers_repair_agent_and_recovers)",
+      "test_validation_error_triggers_repair_agent_and_recovers (integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_validation_error_triggers_repair_agent_and_recovers)"
+    ],
+    "errors": [],
+    "skipped": []
+  }
+}

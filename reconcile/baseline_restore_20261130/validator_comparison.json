@@ -1,0 +1,53 @@
+[
+  {
+    "program_id": "P6",
+    "modified_verdict": "VALIDATION_ERROR",
+    "upstream_static_validation_passed": false,
+    "upstream_errors": [
+      "These shared accesses have no `drace_*` call for that location and line: i++ (line 119), k < NUM_TASKS (line 115), k = 0 (line 115), k++ (line 115). Instrument every listed access, including accesses inside locked regions."
+    ],
+    "modified_errors": [
+      "These shared accesses have no `drace_*` call for that location and line: i++ (atomic_read, line 119), i++ (atomic_write, line 119), k < NUM_TASKS (read, line 115), k = 0 (write, line 115), k++ (write, line 115). Instrument every listed access, including accesses inside locked regions."
+    ]
+  },
+  {
+    "program_id": "P7",
+    "modified_verdict": "VALIDATION_ERROR",
+    "upstream_static_validation_passed": true,
+    "upstream_errors": [],
+    "modified_errors": [
+      "These shared accesses have no `drace_*` call for that location and line: return ret (read, line 47). Instrument every listed access, including accesses inside locked regions."
+    ]
+  },
+  {
+    "program_id": "P17",
+    "modified_verdict": "VALIDATION_ERROR",
+    "upstream_static_validation_passed": true,
+    "upstream_errors": [],
+    "modified_errors": [
+      "These shared accesses have no `drace_*` call for that location and line: i < NUM_TASKS (read, line 117). Instrument every listed access, including accesses inside locked regions."
+    ]
+  },
+  {
+    "program_id": "P25",
+    "modified_verdict": "VALIDATION_ERROR",
+    "upstream_static_validation_passed": false,
+    "upstream_errors": [
+      "Original program statements were deleted or mutated during instrumentation: ['for (r = 0; r < _PB_NR; r++) {', 'for (q = 0; q < _PB_NQ; q++) {', 'for (p = 0; p < _PB_NP; p++) {', 'for (s = 0; s < _PB_NP; s++) {', 'for (p = 0; p < _PB_NR; p++) {']"
+    ],
+    "modified_errors": [
+      "Original program statements were deleted or mutated during instrumentation: ['for (r = 0; r < _PB_NR; r++) {', 'for (q = 0; q < _PB_NQ; q++) {', 'for (p = 0; p < _PB_NP; p++) {', 'for (s = 0; s < _PB_NP; s++) {', 'for (p = 0; p < _PB_NR; p++) {']",
+      "Instrumentation changed, reordered, or added program tokens beyond drace calls, the header, and body braces.",
+      "These shared accesses have no `drace_*` call for that location and line: p < _PB_NP (read, line 275), p < _PB_NR (read, line 281), q < _PB_NQ (read, line 274), r < _PB_NR (read, line 273), s < _PB_NP (read, line 277). Instrument every listed access, including accesses inside locked regions."
+    ]
+  },
+  {
+    "program_id": "P44",
+    "modified_verdict": "VALIDATION_ERROR",
+    "upstream_static_validation_passed": true,
+    "upstream_errors": [],
+    "modified_errors": [
+      "These shared accesses have no `drace_*` call for that location and line: sum + sum0 (read, line 127). Instrument every listed access, including accesses inside locked regions."
+    ]
+  }
+]

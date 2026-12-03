@@ -1,0 +1,18 @@
+{
+  "runs": [
+    {
+      "run_index": 1,
+      "return_code": -9,
+      "stdout": "",
+      "stderr": "\nExecution timed out after 10.0s",
+      "timed_out": true,
+      "crashed": true,
+      "signal_num": 9,
+      "duration_sec": 10.0179,
+      "output_limited": false
+    }
+  ],
+  "any_timed_out": true,
+  "any_crashed": true,
+  "total_duration_sec": 10.019
+}

@@ -1,0 +1,34 @@
+{
+  "programs": [
+    {
+      "program_id": "P138",
+      "mode": "blind_evaluation",
+      "verdict": "VALIDATION_ERROR",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P138.c",
+      "provenance": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P21_P130_P138_P172_P175_blind/results.jsonl"
+    }
+  ],
+  "retry_manifest": {
+    "programs": [
+      {
+        "program_id": "P138",
+        "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P138.c",
+        "phase_b_source_path": null,
+        "concurrency_model": "openmp",
+        "expected_verdict": "NO_RACE",
+        "expected_phase": null,
+        "expected_lines": [],
+        "race_location_text": null,
+        "what_changed": null,
+        "benchmark_suite": "BOTS",
+        "tags": [
+          "openmp",
+          "no_race",
+          "BOTS",
+          "c"
+        ],
+        "program_args": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "verdict": "RACE",
+  "races_detected": [
+    {
+      "phase_id": 1,
+      "line1": 165,
+      "line2": 145,
+      "raw_message": "datarace detected at parallel region: 1 (line 165 and line 145)"
+    }
+  ],
+  "raw_stdout": "datarace detected at parallel region: 1 (line 165 and line 145)\n",
+  "raw_stderr": "",
+  "exit_codes": [
+    80
+  ],
+  "error_reason": null
+}

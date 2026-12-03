@@ -1,0 +1,19 @@
+# Oracle-Guided Refinement Mode Configuration
+# Discrepancy feedback triggers RepairAgent to refine instrumentation and re-run libdrace.so.
+evaluation_mode: "oracle_guided"
+
+model:
+  provider: "google_adk"
+  model_name: "gemini-4-argon"
+  temperature: 0.0
+  allow_deterministic_fallback: false
+  prompt_version: "v1.0"
+
+retry_policy:
+  max_total_attempts: 4
+  max_compile_repairs: 2
+  max_validation_repairs: 2
+  max_runtime_repairs: 1
+  max_oracle_refinements: 2
+  stop_on_repeated_identical_source: true
+

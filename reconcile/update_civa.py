@@ -11,7 +11,7 @@ CSV_PATH = Path(
     "/Users/pranava/Documents/ISU/PhD_Iowa_State/"
     "03_Projects/Active/OpenMP-Data-Race-Detection/"
     "Code/PhaseC-Agentic-Pipeline/runs/"
-    "drd_P21_P83_P111_P129_P130_P138_P172_blind/"
+    "drd_111_blind/"
     "summary_table.csv"
 )
 

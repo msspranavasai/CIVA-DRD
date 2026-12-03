@@ -1,0 +1,16 @@
+{
+  "total": 434,
+  "conclusive": 314,
+  "inconclusive": 120,
+  "verdict_counts": {
+    "RACE": 147,
+    "NO_RACE": 167,
+    "COMPILE_ERROR": 108,
+    "VALIDATION_ERROR": 11,
+    "AGENT_ERROR": 1
+  },
+  "compile_timeouts": 99,
+  "other_compile_errors": 9,
+  "validation_failures": 11,
+  "agent_errors": 1
+}

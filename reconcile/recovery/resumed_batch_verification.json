@@ -1,0 +1,62 @@
+{
+  "provenance": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P21_P130_P138_P172_P175_blind",
+  "fixes": [
+    "Separate Gemini minimum HTTP deadline from local cancellation",
+    "90s context LLM budget with explicit fallback provenance",
+    "Stop review on first blocking finding",
+    "Carry candidate review coordinates into targeted repairs",
+    "Revalidate cached completions; reject statement mutations before caching",
+    "Remove redundant added includes only with original token-preservation proof",
+    "Preserve unselected results and aggregate summary on selective retry"
+  ],
+  "p175_original_source_unchanged": true,
+  "p175_original_sha256": "851e8fa9d1e8da71362bb72365d7a9b18ebbb50419419c29f1ce61c2a6039ca8",
+  "p175_replays": [
+    {
+      "experiment_id": "drd_P175_duplicate_include_fixed_20261130",
+      "verdict": "TIMEOUT",
+      "classification": "INCONCLUSIVE",
+      "attempts": 1,
+      "duration_sec": 45.562,
+      "native_arguments": [
+        []
+      ],
+      "report": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P175_duplicate_include_fixed_20261130/SUMMARY_REPORT.md"
+    },
+    {
+      "experiment_id": "drd_P175_duplicate_include_small_verified_20261130",
+      "verdict": "NO_RACE",
+      "classification": "TN",
+      "attempts": 1,
+      "duration_sec": 11.0622,
+      "native_arguments": [
+        [
+          "-n",
+          "8",
+          "-m",
+          "8",
+          "-i",
+          "1"
+        ],
+        [
+          "-n",
+          "8",
+          "-m",
+          "8",
+          "-i",
+          "1"
+        ]
+      ],
+      "report": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P175_duplicate_include_small_verified_20261130/SUMMARY_REPORT.md"
+    }
+  ],
+  "p138_cached_review_live_requests": 0,
+  "p138_combined_review_repair_windows": 2,
+  "p138_total_candidate_windows": 28,
+  "tests_passed": 77,
+  "limitations": [
+    "P175 small-input success is supplemental, not a default-workload result",
+    "P138 full live repair and P172 full live instrumentation were not rerun",
+    "P130 reads uninitialized a[N]; source was not changed to force a pass"
+  ]
+}

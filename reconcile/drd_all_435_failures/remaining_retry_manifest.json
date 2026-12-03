@@ -1,0 +1,229 @@
+{
+  "manifest_id": "drd_all_435_remaining_native_v1",
+  "programs": [
+    {
+      "program_id": "P111",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P111.c",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "LLVM tasking",
+      "tags": [
+        "recovery",
+        "previous:TIMEOUT"
+      ]
+    },
+    {
+      "program_id": "P130",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P130.c",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "OpenMP Examples",
+      "tags": [
+        "recovery",
+        "previous:COMPILE_ERROR"
+      ]
+    },
+    {
+      "program_id": "P138",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P138.c",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "BOTS",
+      "tags": [
+        "recovery",
+        "previous:VALIDATION_ERROR"
+      ]
+    },
+    {
+      "program_id": "P152",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P152.cpp",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "LLVM tasking",
+      "tags": [
+        "recovery",
+        "previous:TIMEOUT"
+      ]
+    },
+    {
+      "program_id": "P172",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P172.cpp",
+      "expected_verdict": "RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "Proxy",
+      "tags": [
+        "recovery",
+        "previous:VALIDATION_ERROR"
+      ]
+    },
+    {
+      "program_id": "P175",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P175.c",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "KASTORS",
+      "tags": [
+        "recovery",
+        "previous:TIMEOUT"
+      ]
+    },
+    {
+      "program_id": "P21",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P21.c",
+      "expected_verdict": "RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "Proxy",
+      "tags": [
+        "recovery",
+        "previous:TIMEOUT"
+      ]
+    },
+    {
+      "program_id": "P276",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P276.c",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "OpenMP V&V",
+      "tags": [
+        "recovery",
+        "previous:VALIDATION_ERROR"
+      ]
+    },
+    {
+      "program_id": "P288",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P288.c",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "OpenMP V&V",
+      "tags": [
+        "recovery",
+        "previous:VALIDATION_ERROR"
+      ]
+    },
+    {
+      "program_id": "P310",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P310.c",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "OpenMP V&V",
+      "tags": [
+        "recovery",
+        "previous:COMPILE_ERROR"
+      ]
+    },
+    {
+      "program_id": "P333",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P333.c",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "Goblint",
+      "tags": [
+        "recovery",
+        "previous:VALIDATION_ERROR"
+      ]
+    },
+    {
+      "program_id": "P55",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P55.c",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "OpenMP Examples",
+      "tags": [
+        "recovery",
+        "previous:TIMEOUT"
+      ]
+    },
+    {
+      "program_id": "P57",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P57.c",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "PolyBench",
+      "tags": [
+        "recovery",
+        "previous:VALIDATION_ERROR"
+      ]
+    },
+    {
+      "program_id": "P62",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P62.c",
+      "expected_verdict": "RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "NAS",
+      "tags": [
+        "recovery",
+        "previous:VALIDATION_ERROR"
+      ]
+    },
+    {
+      "program_id": "P73",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P73.cpp",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "Proxy",
+      "tags": [
+        "recovery",
+        "previous:COMPILE_ERROR"
+      ]
+    },
+    {
+      "program_id": "P83",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P83.cpp",
+      "expected_verdict": "NO_RACE",
+      "expected_phase": null,
+      "expected_lines": [],
+      "race_location_text": null,
+      "what_changed": null,
+      "benchmark_suite": "LLVM (latest)",
+      "tags": [
+        "recovery",
+        "previous:COMPILE_ERROR"
+      ]
+    }
+  ]
+}

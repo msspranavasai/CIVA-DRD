@@ -1,0 +1,573 @@
+CIVA DATA RACE DETECTION | RESULTS ANALYSIS
+===========================================
+CIVA input                                        : /Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/results/combined_civa_640_results.csv
+Baseline input                                    : Not supplied
+Unique program IDs                                : 640
+Repeated program IDs                              : 0
+
+01. ABSTRACT METRICS
+====================
+Evaluated program rows                            : 640
+Correct predictions                               : 573
+Overall accuracy                                  : 89.53%
+Detection coverage                                : 97.50%
+openmp programs                                   : 463
+openmp overall accuracy                           : 88.77%
+pthreads programs                                 : 165
+pthreads overall accuracy                         : 96.97%
+Programs with recorded first attempt              : 640
+Missing first-attempt data                        : 0
+First-attempt correct predictions                 : 531
+Final correct (same first-attempt cohort)         : 573
+First-attempt accuracy                            : 82.97%
+Final accuracy (same cohort)                      : 89.53%
+Recovered programs                                : 42
+Regressed programs                                : 0
+Net additional correct predictions                : 42
+Absolute accuracy improvement                     : +6.56 pp
+Relative accuracy improvement                     : 7.91%
+Average attempts per program                      : 1.11
+Median duration per program (s)                   : 32.83
+
+02. OVERALL DETECTION PERFORMANCE
+=================================
+Total programs                                    : 640
+Ground truth: race                                : 312
+Ground truth: no race                             : 328
+True positives (TP)                               : 281
+True negatives (TN)                               : 292
+False positives (FP)                              : 29
+False negatives (FN)                              : 22
+Inconclusive / no verdict                         : 16
+Unsupported                                       : 0
+Conclusive programs                               : 624
+Correct predictions (TP + TN)                     : 573
+Unresolved race programs                          : 9
+Unresolved no-race programs                       : 7
+Overall accuracy                                  : 89.53%
+Detection coverage                                : 97.50%
+Conclusive accuracy                               : 91.83%
+Precision                                         : 90.65%
+Recall (conclusive)                               : 92.74%
+F1 (conclusive)                                   : 91.68%
+Recall (all race programs)                        : 90.06%
+F1 (unresolved races treated as missed)           : 90.35%
+Specificity (conclusive)                          : 90.97%
+Specificity (all no-race programs)                : 89.02%
+False positive rate (conclusive)                  : 9.03%
+False negative rate (conclusive)                  : 7.26%
+
+03. DATASET ANALYSIS
+====================
+
+Collected dataset | 434 rows
+============================
+Total programs                                    : 434
+Ground truth: race                                : 210
+Ground truth: no race                             : 224
+True positives (TP)                               : 199
+True negatives (TN)                               : 198
+False positives (FP)                              : 22
+False negatives (FN)                              : 4
+Inconclusive / no verdict                         : 11
+Unsupported                                       : 0
+Conclusive programs                               : 423
+Correct predictions (TP + TN)                     : 397
+Unresolved race programs                          : 7
+Unresolved no-race programs                       : 4
+Overall accuracy                                  : 91.47%
+Detection coverage                                : 97.47%
+Conclusive accuracy                               : 93.85%
+Precision                                         : 90.05%
+Recall (conclusive)                               : 98.03%
+F1 (conclusive)                                   : 93.87%
+Recall (all race programs)                        : 94.76%
+F1 (unresolved races treated as missed)           : 92.34%
+Specificity (conclusive)                          : 90.00%
+Specificity (all no-race programs)                : 88.39%
+False positive rate (conclusive)                  : 10.00%
+False negative rate (conclusive)                  : 1.97%
+Programs with recorded first attempt              : 434
+Missing first-attempt data                        : 0
+First-attempt correct predictions                 : 374
+Final correct (same first-attempt cohort)         : 397
+First-attempt accuracy                            : 86.18%
+Final accuracy (same cohort)                      : 91.47%
+Recovered programs                                : 23
+Regressed programs                                : 0
+Net additional correct predictions                : 23
+Absolute accuracy improvement                     : +5.30 pp
+Relative accuracy improvement                     : 6.15%
+attempts: recorded values                         : 434
+attempts: missing/invalid values                  : 0
+Mean attempts                                     : 1.09
+Median attempts                                   : 1.00
+Minimum attempts                                  : 1
+Maximum attempts                                  : 4
+Standard deviation of attempts (sample)           : 0.35
+90th percentile attempts                          : 1.00
+95th percentile attempts                          : 2.00
+Programs with 1 attempt(s)                        : 404
+Programs with 2 attempt(s)                        : 23
+Programs with 3 attempt(s)                        : 6
+Programs with 4 attempt(s)                        : 1
+Single-attempt rate (recorded attempts)           : 93.09%
+Programs with more than one attempt               : 30
+Total recorded attempts                           : 472
+duration (s): recorded values                     : 434
+duration (s): missing/invalid values              : 0
+Mean duration (s)                                 : 51.24
+Median duration (s)                               : 37.53
+Minimum duration (s)                              : 17.31
+Maximum duration (s)                              : 716.94
+Standard deviation of duration (s) (sample)       : 54.34
+90th percentile duration (s)                      : 90.83
+95th percentile duration (s)                      : 123.29
+Cumulative recorded duration (s)                  : 22238.34
+Cumulative recorded duration (h)                  : 6.18
+Programs with recorded repair counts              : 434
+Mean recorded instrumentation repairs             : 0.09
+Total recorded instrumentation repairs            : 38
+Compile_Succeeded: success count                  : 423
+Compile_Succeeded: success rate (recorded)        : 97.47%
+Validation_Passed: success count                  : 424
+Validation_Passed: success rate (recorded)        : 97.70%
+Runtime_Succeeded: success count                  : 423
+Runtime_Succeeded: success rate (recorded)        : 97.47%
+
+DataRaceBench | 206 rows
+========================
+Total programs                                    : 206
+Ground truth: race                                : 102
+Ground truth: no race                             : 104
+True positives (TP)                               : 82
+True negatives (TN)                               : 94
+False positives (FP)                              : 7
+False negatives (FN)                              : 18
+Inconclusive / no verdict                         : 5
+Unsupported                                       : 0
+Conclusive programs                               : 201
+Correct predictions (TP + TN)                     : 176
+Unresolved race programs                          : 2
+Unresolved no-race programs                       : 3
+Overall accuracy                                  : 85.44%
+Detection coverage                                : 97.57%
+Conclusive accuracy                               : 87.56%
+Precision                                         : 92.13%
+Recall (conclusive)                               : 82.00%
+F1 (conclusive)                                   : 86.77%
+Recall (all race programs)                        : 80.39%
+F1 (unresolved races treated as missed)           : 85.86%
+Specificity (conclusive)                          : 93.07%
+Specificity (all no-race programs)                : 90.38%
+False positive rate (conclusive)                  : 6.93%
+False negative rate (conclusive)                  : 18.00%
+Programs with recorded first attempt              : 206
+Missing first-attempt data                        : 0
+First-attempt correct predictions                 : 157
+Final correct (same first-attempt cohort)         : 176
+First-attempt accuracy                            : 76.21%
+Final accuracy (same cohort)                      : 85.44%
+Recovered programs                                : 19
+Regressed programs                                : 0
+Net additional correct predictions                : 19
+Absolute accuracy improvement                     : +9.22 pp
+Relative accuracy improvement                     : 12.10%
+attempts: recorded values                         : 206
+attempts: missing/invalid values                  : 0
+Mean attempts                                     : 1.15
+Median attempts                                   : 1.00
+Minimum attempts                                  : 1
+Maximum attempts                                  : 3
+Standard deviation of attempts (sample)           : 0.41
+90th percentile attempts                          : 2.00
+95th percentile attempts                          : 2.00
+Programs with 1 attempt(s)                        : 180
+Programs with 2 attempt(s)                        : 22
+Programs with 3 attempt(s)                        : 4
+Single-attempt rate (recorded attempts)           : 87.38%
+Programs with more than one attempt               : 26
+Total recorded attempts                           : 236
+duration (s): recorded values                     : 206
+duration (s): missing/invalid values              : 0
+Mean duration (s)                                 : 34.92
+Median duration (s)                               : 27.66
+Minimum duration (s)                              : 16.53
+Maximum duration (s)                              : 199.09
+Standard deviation of duration (s) (sample)       : 24.96
+90th percentile duration (s)                      : 49.79
+95th percentile duration (s)                      : 67.39
+Cumulative recorded duration (s)                  : 7192.67
+Cumulative recorded duration (h)                  : 2.00
+Programs with recorded repair counts              : 206
+Mean recorded instrumentation repairs             : 0.15
+Total recorded instrumentation repairs            : 30
+Compile_Succeeded: success count                  : 201
+Compile_Succeeded: success rate (recorded)        : 97.57%
+Validation_Passed: success count                  : 201
+Validation_Passed: success rate (recorded)        : 97.57%
+Runtime_Succeeded: success count                  : 201
+Runtime_Succeeded: success rate (recorded)        : 97.57%
+
+04. PROGRAMMING MODEL ANALYSIS
+==============================
+
+hybrid | 1 rows
+===============
+Total programs                                    : 1
+Ground truth: race                                : 1
+Ground truth: no race                             : 0
+True positives (TP)                               : 1
+True negatives (TN)                               : 0
+False positives (FP)                              : 0
+False negatives (FN)                              : 0
+Inconclusive / no verdict                         : 0
+Unsupported                                       : 0
+Conclusive programs                               : 1
+Correct predictions (TP + TN)                     : 1
+Unresolved race programs                          : 0
+Unresolved no-race programs                       : 0
+Overall accuracy                                  : 100.00%
+Detection coverage                                : 100.00%
+Conclusive accuracy                               : 100.00%
+Precision                                         : 100.00%
+Recall (conclusive)                               : 100.00%
+F1 (conclusive)                                   : 100.00%
+Recall (all race programs)                        : 100.00%
+F1 (unresolved races treated as missed)           : 100.00%
+Specificity (conclusive)                          : N/A
+Specificity (all no-race programs)                : N/A
+False positive rate (conclusive)                  : N/A
+False negative rate (conclusive)                  : 0.00%
+Programs with recorded first attempt              : 1
+Missing first-attempt data                        : 0
+First-attempt correct predictions                 : 1
+Final correct (same first-attempt cohort)         : 1
+First-attempt accuracy                            : 100.00%
+Final accuracy (same cohort)                      : 100.00%
+Recovered programs                                : 0
+Regressed programs                                : 0
+Net additional correct predictions                : 0
+Absolute accuracy improvement                     : +0.00 pp
+Relative accuracy improvement                     : 0.00%
+attempts: recorded values                         : 1
+attempts: missing/invalid values                  : 0
+Mean attempts                                     : 1
+Median attempts                                   : 1
+Minimum attempts                                  : 1
+Maximum attempts                                  : 1
+Standard deviation of attempts (sample)           : N/A
+90th percentile attempts                          : 1.00
+95th percentile attempts                          : 1.00
+Programs with 1 attempt(s)                        : 1
+Single-attempt rate (recorded attempts)           : 100.00%
+Programs with more than one attempt               : 0
+Total recorded attempts                           : 1
+duration (s): recorded values                     : 1
+duration (s): missing/invalid values              : 0
+Mean duration (s)                                 : 37.86
+Median duration (s)                               : 37.86
+Minimum duration (s)                              : 37.86
+Maximum duration (s)                              : 37.86
+Standard deviation of duration (s) (sample)       : N/A
+90th percentile duration (s)                      : 37.86
+95th percentile duration (s)                      : 37.86
+Cumulative recorded duration (s)                  : 37.86
+Cumulative recorded duration (h)                  : 0.01
+Programs with recorded repair counts              : 1
+Mean recorded instrumentation repairs             : 0
+Total recorded instrumentation repairs            : 0
+Compile_Succeeded: success count                  : 1
+Compile_Succeeded: success rate (recorded)        : 100.00%
+Validation_Passed: success count                  : 1
+Validation_Passed: success rate (recorded)        : 100.00%
+Runtime_Succeeded: success count                  : 1
+Runtime_Succeeded: success rate (recorded)        : 100.00%
+
+openmp | 463 rows
+=================
+Total programs                                    : 463
+Ground truth: race                                : 222
+Ground truth: no race                             : 241
+True positives (TP)                               : 196
+True negatives (TN)                               : 215
+False positives (FP)                              : 24
+False negatives (FN)                              : 22
+Inconclusive / no verdict                         : 6
+Unsupported                                       : 0
+Conclusive programs                               : 457
+Correct predictions (TP + TN)                     : 411
+Unresolved race programs                          : 4
+Unresolved no-race programs                       : 2
+Overall accuracy                                  : 88.77%
+Detection coverage                                : 98.70%
+Conclusive accuracy                               : 89.93%
+Precision                                         : 89.09%
+Recall (conclusive)                               : 89.91%
+F1 (conclusive)                                   : 89.50%
+Recall (all race programs)                        : 88.29%
+F1 (unresolved races treated as missed)           : 88.69%
+Specificity (conclusive)                          : 89.96%
+Specificity (all no-race programs)                : 89.21%
+False positive rate (conclusive)                  : 10.04%
+False negative rate (conclusive)                  : 10.09%
+Programs with recorded first attempt              : 463
+Missing first-attempt data                        : 0
+First-attempt correct predictions                 : 374
+Final correct (same first-attempt cohort)         : 411
+First-attempt accuracy                            : 80.78%
+Final accuracy (same cohort)                      : 88.77%
+Recovered programs                                : 37
+Regressed programs                                : 0
+Net additional correct predictions                : 37
+Absolute accuracy improvement                     : +7.99 pp
+Relative accuracy improvement                     : 9.89%
+attempts: recorded values                         : 463
+attempts: missing/invalid values                  : 0
+Mean attempts                                     : 1.13
+Median attempts                                   : 1
+Minimum attempts                                  : 1
+Maximum attempts                                  : 4
+Standard deviation of attempts (sample)           : 0.41
+90th percentile attempts                          : 2.00
+95th percentile attempts                          : 2.00
+Programs with 1 attempt(s)                        : 413
+Programs with 2 attempt(s)                        : 40
+Programs with 3 attempt(s)                        : 9
+Programs with 4 attempt(s)                        : 1
+Single-attempt rate (recorded attempts)           : 89.20%
+Programs with more than one attempt               : 50
+Total recorded attempts                           : 524
+duration (s): recorded values                     : 463
+duration (s): missing/invalid values              : 0
+Mean duration (s)                                 : 48.62
+Median duration (s)                               : 33.62
+Minimum duration (s)                              : 16.53
+Maximum duration (s)                              : 716.94
+Standard deviation of duration (s) (sample)       : 53.90
+90th percentile duration (s)                      : 80.37
+95th percentile duration (s)                      : 133.67
+Cumulative recorded duration (s)                  : 22510.05
+Cumulative recorded duration (h)                  : 6.25
+Programs with recorded repair counts              : 463
+Mean recorded instrumentation repairs             : 0.13
+Total recorded instrumentation repairs            : 61
+Compile_Succeeded: success count                  : 457
+Compile_Succeeded: success rate (recorded)        : 98.70%
+Validation_Passed: success count                  : 458
+Validation_Passed: success rate (recorded)        : 98.92%
+Runtime_Succeeded: success count                  : 457
+Runtime_Succeeded: success rate (recorded)        : 98.70%
+
+pthreads | 165 rows
+===================
+Total programs                                    : 165
+Ground truth: race                                : 84
+Ground truth: no race                             : 81
+True positives (TP)                               : 84
+True negatives (TN)                               : 76
+False positives (FP)                              : 5
+False negatives (FN)                              : 0
+Inconclusive / no verdict                         : 0
+Unsupported                                       : 0
+Conclusive programs                               : 165
+Correct predictions (TP + TN)                     : 160
+Unresolved race programs                          : 0
+Unresolved no-race programs                       : 0
+Overall accuracy                                  : 96.97%
+Detection coverage                                : 100.00%
+Conclusive accuracy                               : 96.97%
+Precision                                         : 94.38%
+Recall (conclusive)                               : 100.00%
+F1 (conclusive)                                   : 97.11%
+Recall (all race programs)                        : 100.00%
+F1 (unresolved races treated as missed)           : 97.11%
+Specificity (conclusive)                          : 93.83%
+Specificity (all no-race programs)                : 93.83%
+False positive rate (conclusive)                  : 6.17%
+False negative rate (conclusive)                  : 0.00%
+Programs with recorded first attempt              : 165
+Missing first-attempt data                        : 0
+First-attempt correct predictions                 : 155
+Final correct (same first-attempt cohort)         : 160
+First-attempt accuracy                            : 93.94%
+Final accuracy (same cohort)                      : 96.97%
+Recovered programs                                : 5
+Regressed programs                                : 0
+Net additional correct predictions                : 5
+Absolute accuracy improvement                     : +3.03 pp
+Relative accuracy improvement                     : 3.23%
+attempts: recorded values                         : 165
+attempts: missing/invalid values                  : 0
+Mean attempts                                     : 1.04
+Median attempts                                   : 1
+Minimum attempts                                  : 1
+Maximum attempts                                  : 3
+Standard deviation of attempts (sample)           : 0.23
+90th percentile attempts                          : 1.00
+95th percentile attempts                          : 1.00
+Programs with 1 attempt(s)                        : 159
+Programs with 2 attempt(s)                        : 5
+Programs with 3 attempt(s)                        : 1
+Single-attempt rate (recorded attempts)           : 96.36%
+Programs with more than one attempt               : 6
+Total recorded attempts                           : 172
+duration (s): recorded values                     : 165
+duration (s): missing/invalid values              : 0
+Mean duration (s)                                 : 35.87
+Median duration (s)                               : 30.90
+Minimum duration (s)                              : 21.05
+Maximum duration (s)                              : 211.15
+Standard deviation of duration (s) (sample)       : 18.54
+90th percentile duration (s)                      : 47.47
+95th percentile duration (s)                      : 60.82
+Cumulative recorded duration (s)                  : 5919.01
+Cumulative recorded duration (h)                  : 1.64
+Programs with recorded repair counts              : 165
+Mean recorded instrumentation repairs             : 0.04
+Total recorded instrumentation repairs            : 7
+Compile_Succeeded: success count                  : 165
+Compile_Succeeded: success rate (recorded)        : 100.00%
+Validation_Passed: success count                  : 165
+Validation_Passed: success rate (recorded)        : 100.00%
+Runtime_Succeeded: success count                  : 165
+Runtime_Succeeded: success rate (recorded)        : 100.00%
+
+serial | 11 rows
+================
+Total programs                                    : 11
+Ground truth: race                                : 5
+Ground truth: no race                             : 6
+True positives (TP)                               : 0
+True negatives (TN)                               : 1
+False positives (FP)                              : 0
+False negatives (FN)                              : 0
+Inconclusive / no verdict                         : 10
+Unsupported                                       : 0
+Conclusive programs                               : 1
+Correct predictions (TP + TN)                     : 1
+Unresolved race programs                          : 5
+Unresolved no-race programs                       : 5
+Overall accuracy                                  : 9.09%
+Detection coverage                                : 9.09%
+Conclusive accuracy                               : 100.00%
+Precision                                         : N/A
+Recall (conclusive)                               : N/A
+F1 (conclusive)                                   : N/A
+Recall (all race programs)                        : 0.00%
+F1 (unresolved races treated as missed)           : 0.00%
+Specificity (conclusive)                          : 100.00%
+Specificity (all no-race programs)                : 16.67%
+False positive rate (conclusive)                  : 0.00%
+False negative rate (conclusive)                  : N/A
+Programs with recorded first attempt              : 11
+Missing first-attempt data                        : 0
+First-attempt correct predictions                 : 1
+Final correct (same first-attempt cohort)         : 1
+First-attempt accuracy                            : 9.09%
+Final accuracy (same cohort)                      : 9.09%
+Recovered programs                                : 0
+Regressed programs                                : 0
+Net additional correct predictions                : 0
+Absolute accuracy improvement                     : +0.00 pp
+Relative accuracy improvement                     : 0.00%
+attempts: recorded values                         : 11
+attempts: missing/invalid values                  : 0
+Mean attempts                                     : 1
+Median attempts                                   : 1
+Minimum attempts                                  : 1
+Maximum attempts                                  : 1
+Standard deviation of attempts (sample)           : 0.00
+90th percentile attempts                          : 1.00
+95th percentile attempts                          : 1.00
+Programs with 1 attempt(s)                        : 11
+Single-attempt rate (recorded attempts)           : 100.00%
+Programs with more than one attempt               : 0
+Total recorded attempts                           : 11
+duration (s): recorded values                     : 11
+duration (s): missing/invalid values              : 0
+Mean duration (s)                                 : 87.64
+Median duration (s)                               : 91.86
+Minimum duration (s)                              : 19.77
+Maximum duration (s)                              : 108.89
+Standard deviation of duration (s) (sample)       : 23.16
+90th percentile duration (s)                      : 98.59
+95th percentile duration (s)                      : 103.74
+Cumulative recorded duration (s)                  : 964.09
+Cumulative recorded duration (h)                  : 0.27
+Programs with recorded repair counts              : 11
+Mean recorded instrumentation repairs             : 0
+Total recorded instrumentation repairs            : 0
+Compile_Succeeded: success count                  : 1
+Compile_Succeeded: success rate (recorded)        : 9.09%
+Validation_Passed: success count                  : 1
+Validation_Passed: success rate (recorded)        : 9.09%
+Runtime_Succeeded: success count                  : 1
+Runtime_Succeeded: success rate (recorded)        : 9.09%
+
+05. ITERATIVE INSTRUMENTATION REFINEMENT
+========================================
+Programs with recorded first attempt              : 640
+Missing first-attempt data                        : 0
+First-attempt correct predictions                 : 531
+Final correct (same first-attempt cohort)         : 573
+First-attempt accuracy                            : 82.97%
+Final accuracy (same cohort)                      : 89.53%
+Recovered programs                                : 42
+Regressed programs                                : 0
+Net additional correct predictions                : 42
+Absolute accuracy improvement                     : +6.56 pp
+Relative accuracy improvement                     : 7.91%
+
+06. ATTEMPTS AND EXECUTION DURATION
+===================================
+attempts: recorded values                         : 640
+attempts: missing/invalid values                  : 0
+Mean attempts                                     : 1.11
+Median attempts                                   : 1.00
+Minimum attempts                                  : 1
+Maximum attempts                                  : 4
+Standard deviation of attempts (sample)           : 0.37
+90th percentile attempts                          : 1.00
+95th percentile attempts                          : 2.00
+Programs with 1 attempt(s)                        : 584
+Programs with 2 attempt(s)                        : 45
+Programs with 3 attempt(s)                        : 10
+Programs with 4 attempt(s)                        : 1
+Single-attempt rate (recorded attempts)           : 91.25%
+Programs with more than one attempt               : 56
+Total recorded attempts                           : 708
+duration (s): recorded values                     : 640
+duration (s): missing/invalid values              : 0
+Mean duration (s)                                 : 45.99
+Median duration (s)                               : 32.83
+Minimum duration (s)                              : 16.53
+Maximum duration (s)                              : 716.94
+Standard deviation of duration (s) (sample)       : 47.53
+90th percentile duration (s)                      : 75.71
+95th percentile duration (s)                      : 108.92
+Cumulative recorded duration (s)                  : 29431.02
+Cumulative recorded duration (h)                  : 8.18
+Programs with recorded repair counts              : 640
+Mean recorded instrumentation repairs             : 0.11
+Total recorded instrumentation repairs            : 68
+Compile_Succeeded: success count                  : 624
+Compile_Succeeded: success rate (recorded)        : 97.50%
+Validation_Passed: success count                  : 625
+Validation_Passed: success rate (recorded)        : 97.66%
+Runtime_Succeeded: success count                  : 624
+Runtime_Succeeded: success rate (recorded)        : 97.50%
+
+METRIC DEFINITIONS AND NOTES
+============================
+Overall accuracy = (TP + TN) / all included rows. Unresolved and unsupported outcomes count as unsuccessful.
+Coverage = (TP + TN + FP + FN) / all included rows.
+Conclusive accuracy = (TP + TN) / conclusive rows.
+Precision = TP / (TP + FP); conclusive recall = TP / (TP + FN).
+All-race recall = TP / all ground-truth race programs.
+First-attempt improvement compares only rows with a recorded first attempt. Blank first-attempt values are excluded and reported.
+Numeric summaries exclude missing, nonnumeric, negative or nonfinite values. Percentiles use linear interpolation.
+Cumulative duration sums per-program durations; it is not elapsed wall-clock time when using parallel workers.
+Baseline comparisons match exact program IDs (case-insensitive) and verify ground truth. They do not establish identical hardware, tool settings or timeout policies.
+Supported and conclusive subsets answer different questions; do not compare unmatched denominators.
+N/A indicates a missing value or undefined denominator. Model groups use recorded Model labels; dataset groups use DRB/P-number ID prefixes, then Benchmark_Suite if available.

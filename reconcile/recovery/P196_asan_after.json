@@ -1,0 +1,18 @@
+{
+  "runs": [
+    {
+      "run_index": 1,
+      "return_code": 80,
+      "stdout": "datarace detected at parallel region: 2 (line 122 and line 122)\n",
+      "stderr": "",
+      "timed_out": false,
+      "crashed": false,
+      "signal_num": null,
+      "duration_sec": 0.1774,
+      "output_limited": false
+    }
+  ],
+  "any_timed_out": false,
+  "any_crashed": false,
+  "total_duration_sec": 0.1784
+}

@@ -1,0 +1,19 @@
+dataset,model,label,screening,count
+dataracebench,OpenMP,no race,DIRECT_MATCH,255
+dataracebench,OpenMP,no race,NO_DIRECT_MATCH,785
+dataracebench,OpenMP,no race,SEMANTIC_REVIEW,520
+dataracebench,OpenMP,race,DIRECT_MATCH,221
+dataracebench,OpenMP,race,NO_DIRECT_MATCH,799
+dataracebench,OpenMP,race,SEMANTIC_REVIEW,510
+drd_programs,OpenMP,no race,DIRECT_MATCH,351
+drd_programs,OpenMP,no race,NO_DIRECT_MATCH,1089
+drd_programs,OpenMP,no race,SEMANTIC_REVIEW,720
+drd_programs,OpenMP,race,DIRECT_MATCH,363
+drd_programs,OpenMP,race,NO_DIRECT_MATCH,897
+drd_programs,OpenMP,race,SEMANTIC_REVIEW,630
+drd_programs,Pthreads,no race,DIRECT_MATCH,285
+drd_programs,Pthreads,no race,NO_DIRECT_MATCH,201
+drd_programs,Pthreads,no race,SEMANTIC_REVIEW,486
+drd_programs,Pthreads,race,DIRECT_MATCH,293
+drd_programs,Pthreads,race,NO_DIRECT_MATCH,211
+drd_programs,Pthreads,race,SEMANTIC_REVIEW,504

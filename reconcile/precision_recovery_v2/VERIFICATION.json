@@ -1,0 +1,33 @@
+{
+  "reference_tag": "civa-recovery-v1",
+  "reference_commit": "f85df7c6e4e8635d186b6d58de8dcb3fc569a9ce",
+  "new_profile": "config/experiments/precision_recovery_v2.yaml",
+  "recovery_experiment": "drd_precision_v2_verified",
+  "recovered": {
+    "P276": "NO_RACE",
+    "P62": "RACE"
+  },
+  "new_llm_calls": 0,
+  "workload_changed": false,
+  "remaining_ids": [
+    "P21",
+    "P55",
+    "P138",
+    "P172",
+    "P310"
+  ],
+  "regression_native_cases": 24,
+  "regression_verdicts_preserved": 24,
+  "regression_contexts_preserved": 24,
+  "unchanged_reference_core": true,
+  "tests": {
+    "tests": 55,
+    "failures": [
+      "tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_compile_error_triggers_repair_agent_and_recovers",
+      "tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_validation_error_triggers_repair_agent_and_recovers"
+    ],
+    "errors": [],
+    "additional_failures": []
+  },
+  "full_suite_benchmarks_rerun": false
+}

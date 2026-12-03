@@ -1,0 +1,190 @@
+{
+  "created_utc": "2026-12-01T16:39:44.571827+00:00",
+  "scope": "Three targeted inconclusives; P138 deferred at user request.",
+  "profile": "config/experiments/native_recovery_v4.yaml",
+  "profile_sha256": "5ebc961a3f273681a40f5868525c29276c4c646c318b3e5bbd36167c5852e53b",
+  "unchanged_benchmark_and_key_hashes": 436,
+  "retained_regression_verdicts": 24,
+  "full_suite": {
+    "tests": 92,
+    "failures": [
+      "test_compile_error_triggers_repair_agent_and_recovers (integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_compile_error_triggers_repair_agent_and_recovers)",
+      "test_validation_error_triggers_repair_agent_and_recovers (integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_validation_error_triggers_repair_agent_and_recovers)"
+    ],
+    "errors": [],
+    "skipped": []
+  },
+  "focused_tests": {
+    "passed": 51,
+    "native_v4": 24,
+    "existing_recovery_and_compatibility": 27
+  },
+  "excluded_programs": [
+    {
+      "program_id": "P138",
+      "status": "deferred_by_user",
+      "interrupted_experiment": "drd_native_v4_fft_full_batched_verified",
+      "recovered_verdict": null,
+      "original_input_size_preserved": 33554432
+    }
+  ],
+  "notes": [
+    "P21 includes a separately recorded event-mode input; Archer comparisons require the same scenarios.",
+    "P138 was stopped at user request during sample two; it is not counted as recovered.",
+    "Historical diagnostic failures are preserved and excluded from this table."
+  ],
+  "results": [
+    {
+      "program_id": "P21",
+      "experiment_id": "drd_native_v4_latest_three_verified",
+      "result_path": "runs/drd_native_v4_latest_three_verified/artifacts/P21/result.json",
+      "verdict": "RACE",
+      "duration_sec": 19.22,
+      "executions": [
+        {
+          "program_args": [
+            "-s",
+            "small",
+            "-l",
+            "100",
+            "-t",
+            "4"
+          ],
+          "return_code": 1,
+          "duration_sec": 9.5058
+        },
+        {
+          "program_args": [
+            "-s",
+            "small",
+            "-l",
+            "100",
+            "-t",
+            "4"
+          ],
+          "return_code": 1,
+          "duration_sec": 9.3482
+        },
+        {
+          "program_args": [
+            "-m",
+            "event",
+            "-s",
+            "small",
+            "-l",
+            "4000",
+            "-t",
+            "4"
+          ],
+          "return_code": 80,
+          "duration_sec": 0.0327
+        }
+      ],
+      "result_sha256": "0a9f28f2dd434e3ad06e860517bcc70e7ce53de3e5e675894aa7da1de9e4ba32",
+      "workload": {
+        "profile": "standard",
+        "program_args": [
+          "-s",
+          "small",
+          "-l",
+          "100",
+          "-t",
+          "4"
+        ],
+        "execution_scenarios": [
+          {
+            "kind": "native_input",
+            "program_args": [
+              "-s",
+              "small",
+              "-l",
+              "100",
+              "-t",
+              "4"
+            ],
+            "additional_input": false
+          },
+          {
+            "kind": "native_input",
+            "program_args": [
+              "-m",
+              "event",
+              "-s",
+              "small",
+              "-l",
+              "4000",
+              "-t",
+              "4"
+            ],
+            "additional_input": true
+          }
+        ]
+      },
+      "compatibility_sha256": "ddd2d6617f8ded44797ec9593d15aab41757585035b07667f15bde0459d7cb02"
+    },
+    {
+      "program_id": "P55",
+      "experiment_id": "drd_native_v4_latest_three_verified",
+      "result_path": "runs/drd_native_v4_latest_three_verified/artifacts/P55/result.json",
+      "verdict": "NO_RACE",
+      "duration_sec": 0.4058,
+      "executions": [
+        {
+          "program_args": [],
+          "return_code": 0,
+          "duration_sec": 0.2125
+        },
+        {
+          "program_args": [],
+          "return_code": 0,
+          "duration_sec": 0.0307
+        }
+      ],
+      "result_sha256": "ae9d9c5b347fa1373e893ed21f245c4494f223d7125f204d56ad167d11546834",
+      "workload": {
+        "profile": "standard",
+        "program_args": [],
+        "execution_scenarios": [
+          {
+            "kind": "native_input",
+            "program_args": [],
+            "additional_input": false
+          }
+        ]
+      },
+      "compatibility_sha256": "234ef141f15044aebc6064a41d95730685aa3d8dfd5f09e60d4e24384db096a4"
+    },
+    {
+      "program_id": "P310",
+      "experiment_id": "drd_native_v4_latest_three_verified",
+      "result_path": "runs/drd_native_v4_latest_three_verified/artifacts/P310/result.json",
+      "verdict": "NO_RACE",
+      "duration_sec": 0.3212,
+      "executions": [
+        {
+          "program_args": [],
+          "return_code": 0,
+          "duration_sec": 0.1204
+        },
+        {
+          "program_args": [],
+          "return_code": 0,
+          "duration_sec": 0.0325
+        }
+      ],
+      "result_sha256": "3df0c690908db1411da35168e151026e2945b4471d4d747758537d36a54d79fc",
+      "workload": {
+        "profile": "standard",
+        "program_args": [],
+        "execution_scenarios": [
+          {
+            "kind": "native_input",
+            "program_args": [],
+            "additional_input": false
+          }
+        ]
+      },
+      "compatibility_sha256": "36442965dfea8176115cdff7febf5ce98a8fb4d218053e6257346cda39db40ec"
+    }
+  ]
+}

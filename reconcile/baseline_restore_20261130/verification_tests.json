@@ -1,0 +1,16 @@
+{
+  "tests": 39,
+  "failures": [
+    "tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_compile_error_triggers_repair_agent_and_recovers",
+    "tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_validation_error_triggers_repair_agent_and_recovers"
+  ],
+  "errors": [],
+  "clean_upstream_tests": 28,
+  "clean_upstream_failures": [
+    "tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_compile_error_triggers_repair_agent_and_recovers",
+    "tests.integration.test_repair_and_isolation.TestRepairAndGroundTruthIsolation.test_validation_error_triggers_repair_agent_and_recovers"
+  ],
+  "live_llm_accuracy_tested": false,
+  "full_435_suite_rerun": false,
+  "additional_failures_vs_upstream": []
+}

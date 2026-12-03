@@ -1,0 +1,52 @@
+{
+  "status": "NOT_APPLICABLE",
+  "requirement": {
+    "id": "OMP_L1_R1",
+    "kind": "Missing atomic",
+    "instruction": "Remove an applicable atomic directive protecting an existing shared access."
+  },
+  "original_sha256": "4a45bfd12bdde3ecb6aa9b3c1af84c8f54a5927536d4535a27b853aa4b24c692",
+  "generation_model": "gemini-4-neon",
+  "level": 1,
+  "mode": "race-injection",
+  "variant": 0,
+  "history": [
+    {
+      "attempt": 1,
+      "status": "NOT_APPLICABLE",
+      "generation_time_seconds": 27.861,
+      "description": "The rule OMP_L1_R1 (Missing atomic) cannot be meaningfully applied because no executed code in the program contains an OpenMP atomic directive. All atomic directives in the file reside in unreachable static helper functions (go_parallel, go_parallel_nthreads, go_parallel_spread, go_parallel_close, go_parallel_master) from the inlined header, while test_omp_parallel_sections_reduction only uses reduction clauses on parallel sections.",
+      "validation_rationale": "Removing a pragma omp atomic directive from an unused static helper function produces dead code that is never executed from main(), so no conflicting concurrent memory accesses occur at runtime. Injecting a call to an unused helper or replacing a reduction with an unsynchronized shared update would violate the mutation rule by introducing unrelated code or applying a different mutation operator.",
+      "usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 227,
+        "candidates_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 227
+          }
+        ],
+        "prompt_token_count": 6396,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 6396
+          }
+        ],
+        "thoughts_token_count": 1963,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 8586,
+        "traffic_type": null
+      }
+    }
+  ],
+  "mutation_id": "fb26e39c422ad990da26",
+  "parent_dataset": "drd_programs",
+  "parent_file": "P1.c",
+  "parent_label": "no race",
+  "concurrency_model": "OpenMP",
+  "program": "omp_parallel_sections_reduction",
+  "benchmark": "LLVM (latest)"
+}

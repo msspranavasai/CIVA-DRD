@@ -1,0 +1,55 @@
+{
+  "scope": "all",
+  "catalog_sizes": {
+    "OpenMP": 15,
+    "Pthreads": 12
+  },
+  "seeds": [
+    {
+      "dataset": "dataracebench",
+      "model": "OpenMP",
+      "label": "no race",
+      "count": 104
+    },
+    {
+      "dataset": "dataracebench",
+      "model": "OpenMP",
+      "label": "race",
+      "count": 102
+    },
+    {
+      "dataset": "drd_programs",
+      "model": "OpenMP",
+      "label": "no race",
+      "count": 144
+    },
+    {
+      "dataset": "drd_programs",
+      "model": "OpenMP",
+      "label": "race",
+      "count": 126
+    },
+    {
+      "dataset": "drd_programs",
+      "model": "Pthreads",
+      "label": "no race",
+      "count": 81
+    },
+    {
+      "dataset": "drd_programs",
+      "model": "Pthreads",
+      "label": "race",
+      "count": 84
+    }
+  ],
+  "selected_seeds": 641,
+  "theoretical_pairs": 9120,
+  "screening": {
+    "NO_DIRECT_MATCH": 3982,
+    "DIRECT_MATCH": 1768,
+    "SEMANTIC_REVIEW": 3370
+  },
+  "candidate_pairs": 5138,
+  "direct_host_pairs": 1688,
+  "skipped_entries": 0
+}

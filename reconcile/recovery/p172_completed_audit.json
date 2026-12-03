@@ -1,0 +1,28 @@
+{
+  "programs": [
+    {
+      "program_id": "P172",
+      "mode": "blind_evaluation",
+      "verdict": "UNMEASURED_STANDARD_PROFILE",
+      "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P172.cpp",
+      "provenance": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/drd_P172_checkpoint_completed_20261130/results.jsonl",
+      "checkpoint_verdict": "RACE",
+      "checkpoint_workload_args": [
+        "-s",
+        "5",
+        "-i",
+        "2"
+      ],
+      "purpose": "Verify saved code under standard native inputs; not a historical failure label"
+    }
+  ],
+  "retry_manifest": {
+    "programs": [
+      {
+        "program_id": "P172",
+        "source_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/programs/drd_programs/P172.cpp",
+        "expected_verdict": "RACE"
+      }
+    ]
+  }
+}

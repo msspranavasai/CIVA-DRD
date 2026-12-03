@@ -1,0 +1,2162 @@
+[
+  {
+    "program_id": "P1",
+    "attempt": 3,
+    "source_sha256": "a8313f49192a8cb30215d27340b20189fde199db9a3248b7e1c9bd194da443df",
+    "recorded_timeout": false,
+    "unchanged_v4": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.077,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_2659uvfe/P1.c:168:52: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'int'\n  168 | #pragma omp parallel sections private(i) reduction(- : diff)\n      |                                                    ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_2659uvfe/P1.c:237:52: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'double'\n  237 | #pragma omp parallel sections private(i) reduction(- : ddiff)\n      |                                                    ^\n2 errors generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.175,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P41",
+    "attempt": 3,
+    "source_sha256": "2f9db16be14a278d20ba2dad6a6c9cc7598efae2df0918f3de51f12ef6c6525b",
+    "recorded_timeout": false,
+    "unchanged_v4": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.104,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_091j88ct/P41.c:173:43: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'int'\n  173 | #pragma omp sections private(i) reduction(- : diff)\n      |                                           ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_091j88ct/P41.c:248:43: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'double'\n  248 | #pragma omp sections private(i) reduction(- : ddiff)\n      |                                           ^\n2 errors generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.146,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P8",
+    "attempt": 3,
+    "source_sha256": "146650f298be0d5fea60b466f9fc576f1c446c0954d80b0ea85835217f3eb58e",
+    "recorded_timeout": false,
+    "unchanged_v4": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.074,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_52j_l337/P8.c:152:68: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'int'\n  152 | #pragma omp parallel for schedule(dynamic, 1) private(i) reduction(- : diff)\n      |                                                                    ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_52j_l337/P8.c:186:68: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'double'\n  186 | #pragma omp parallel for schedule(dynamic, 1) private(i) reduction(- : ddiff)\n      |                                                                    ^\n2 errors generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P120",
+    "attempt": 4,
+    "source_sha256": "e15aed94923244d846b511071267afcc53a7a415bf2240973c377c5f08dbdfd8",
+    "recorded_timeout": false,
+    "unchanged_v4": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.077,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_8pyvgsuy/P120.c:101:30: error: expected 'destroy' clause with an argument on '#pragma omp depobj' construct\n  101 | #pragma omp depobj(dep_a_in) destroy\n      |                              ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_8pyvgsuy/P120.c:102:31: error: expected 'destroy' clause with an argument on '#pragma omp depobj' construct\n  102 | #pragma omp depobj(dep_a_out) destroy\n      |                               ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_8pyvgsuy/P120.c:103:33: error: expected 'destroy' clause with an argument on '#pragma omp depobj' construct\n  103 | #pragma omp depobj(dep_a_inout) destroy\n      |                                 ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_8pyvgsuy/P120.c:104:41: error: expected 'destroy' clause with an argument on '#pragma omp depobj' construct\n  104 | #pragma omp depobj(dep_a_mutexinoutset) destroy\n      |                                         ^\n4 errors generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P32",
+    "attempt": 3,
+    "source_sha256": "30069d495037383983be1ab5749732ad955bcdb88a79c82c5be1f27d76fd0170",
+    "recorded_timeout": false,
+    "unchanged_v4": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.097,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_vwo0nun1/P32.c:154:68: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'int'\n  154 | #pragma omp parallel for schedule(dynamic, 1) private(i) reduction(- : diff)\n      |                                                                    ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_vwo0nun1/P32.c:189:68: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'double'\n  189 | #pragma omp parallel for schedule(dynamic, 1) private(i) reduction(- : ddiff)\n      |                                                                    ^\n2 errors generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P270",
+    "attempt": 2,
+    "source_sha256": "9c22ff4bd6d5eb3ee5346ba1b8211c5d1e63433b55e32b8092ce579e25ac69c7",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit__eejnjri/P270.c:182:1: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]\n  182 | #pragma omp for simd simdlen(16) aligned(x, y : 64)\n      | ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit__eejnjri/P270.c:189:1: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]\n  189 | #pragma omp for simd simdlen(16) aligned(x, y : 64)\n      | ^\n2 warnings generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P74",
+    "attempt": 3,
+    "source_sha256": "8c53a43a73525ebd8f351f252df9c63e9d6d5d42026f6214e1a74301f44bb1c5",
+    "recorded_timeout": false,
+    "unchanged_v4": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.098,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_lkcropyn/P74.c:163:48: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'int'\n  163 | #pragma omp for schedule(dynamic, 1) reduction(- : diff)\n      |                                                ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_lkcropyn/P74.c:217:48: error: incorrect reduction identifier, expected one of '+', '*', '&', '|', '^', '&&', '||', 'min' or 'max' or declare reduction for type 'double'\n  217 | #pragma omp for schedule(dynamic, 1) reduction(- : ddiff)\n      |                                                ^\n2 errors generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P268",
+    "attempt": 3,
+    "source_sha256": "1b1fc1c698aea1b50dd114cfbf56f4790add5e3b0c90c62b5b9c3005e5537966",
+    "recorded_timeout": false,
+    "unchanged_v4": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.102,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_4s0aqhh4/P268.cpp:184:25: error: expected 'destroy' clause with an argument on '#pragma omp depobj' construct\n  184 | #pragma omp depobj(obj) destroy\n      |                         ^\n1 error generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P274",
+    "attempt": 2,
+    "source_sha256": "47c2161a4bf922974df2a7d361e4e91b2f04e75c3789858ea36a99ab7d7734ae",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.175,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P278",
+    "attempt": 2,
+    "source_sha256": "4437e27e4ec9c6450cafad1429c494a087be146cc23cd8043c669c7c8c3fb22a",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.169,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.145,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P145",
+    "attempt": 3,
+    "source_sha256": "b2d342613722881d3bd0d40bec1fce398866290fb86543ad97a78e46513bff25",
+    "recorded_timeout": false,
+    "unchanged_v4": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.402,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_9upvnq3_/P145.cpp:953:3: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]\n  953 |   register FTYPE z, r;\n      |   ^~~~~~~~\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_9upvnq3_/P145.cpp:953:3: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]\n  953 |   register FTYPE z, r;\n      |   ^~~~~~~~\n2 errors generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.299,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_kf0ucf8p/P145.cpp:953:3: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]\n  953 |   register FTYPE z, r;\n      |   ^~~~~~~~\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_kf0ucf8p/P145.cpp:953:3: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]\n  953 |   register FTYPE z, r;\n      |   ^~~~~~~~\n2 errors generated.\n"
+    }
+  },
+  {
+    "program_id": "P279",
+    "attempt": 2,
+    "source_sha256": "dfca5bea1c9948ab3819c968955e5b2fcff58ffed9d65aba5323b70a9e58b777",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.172,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.143,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P276",
+    "attempt": 2,
+    "source_sha256": "e01708eb80839d55c73be649ed8a972a7a6cdad7616887fdee797481995a7a93",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.173,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P280",
+    "attempt": 2,
+    "source_sha256": "ec10bac468618d99dc2ee7d6328b77035e6e2f30809b2bb3d5d549cbdb219325",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.175,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P282",
+    "attempt": 2,
+    "source_sha256": "9ab537066477e8a787febc48874a2159cacf369ae15a6e97689e760a9d471a7c",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.142,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P277",
+    "attempt": 2,
+    "source_sha256": "b96e4957b2dc9e2486839e4f0ece75b8b395c842f8a93911bed185f10ef3145a",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.144,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P283",
+    "attempt": 2,
+    "source_sha256": "7a7d0753f29ecaaa9eb55b7839af5b9b6092043eff637d4065b3cf4c94cabecf",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.17,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P285",
+    "attempt": 3,
+    "source_sha256": "e773544d88053c0b599ec7be11e70ef9474dcde6bd1c6bda29a6dcf6fe6cc030",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.166,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P284",
+    "attempt": 3,
+    "source_sha256": "11885bf9fbdea931a1836e501c8ae7257c33a07875746f8c1e3fb681d939ea39",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P287",
+    "attempt": 2,
+    "source_sha256": "271e53584e608a66a5f68497672f1f4eaa508eeea9768c39b3a897b72a12bb06",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.177,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P293",
+    "attempt": 2,
+    "source_sha256": "bccf0264999eab3375192a92410e899fd45d64d5ead18c2525d1b1976348808b",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P290",
+    "attempt": 2,
+    "source_sha256": "bbf95923790e8933708e132107af95edf643bf56d17657423705a1e7a9f9b994",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.176,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P289",
+    "attempt": 2,
+    "source_sha256": "db5ad7517132913f47d7178da00db600fbd01c0d5932fc0bb7a8b911e93a2db0",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.17,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.165,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P292",
+    "attempt": 2,
+    "source_sha256": "329ba899838c575c99b2f584ee3ac946726100ca28bf21e0b6f34bffac27ec52",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P294",
+    "attempt": 2,
+    "source_sha256": "48df81372e35f54e554cf76ec6cdf061756834ccd60334de31ee8b18171dd144",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P291",
+    "attempt": 4,
+    "source_sha256": "ecab2776e74624703b27850b5974f433ae690215894cae2129b5f44c7ec6f5e9",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.153,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_5jsuf1f4/P291.c:179:1: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]\n  179 | #pragma omp parallel for simd simdlen(16) aligned(x : 64)\n      | ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_5jsuf1f4/P291.c:184:1: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]\n  184 | #pragma omp parallel for simd simdlen(16) aligned(x : 64)\n      | ^\n2 warnings generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.174,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P295",
+    "attempt": 2,
+    "source_sha256": "8665d5e299cbcafae1e9c69854eb232f2dc1e528c8bbbff41218f3b2e3aa849f",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P296",
+    "attempt": 2,
+    "source_sha256": "d6f62053283d2fff19e06db3aef3a54b6143076a5e63974ef2f84ffe58fac70d",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.154,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_9rgtmc17/P296.c:178:28: warning: error message success [-Wuser-defined-warnings]\n  178 | #pragma omp error severity(warning) message(\"error message success\")\n      |                            ^\n1 warning generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_to62useg/P296.c:178:28: warning: error message success [-Wuser-defined-warnings]\n  178 | #pragma omp error severity(warning) message(\"error message success\")\n      |                            ^\n1 warning generated.\n"
+    }
+  },
+  {
+    "program_id": "P297",
+    "attempt": 2,
+    "source_sha256": "cb8724cdbdbe396b6191dc3446cf6d13904f23f223bb2a2743e419ca71966027",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.153,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P298",
+    "attempt": 3,
+    "source_sha256": "6a9798b49f94ee2e84575320148e03b6dfc3c90b9765fe6e832bcbf5a85b7831",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.175,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.172,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P299",
+    "attempt": 2,
+    "source_sha256": "d91d8ef1075d6f5a9cc0ced9b2e33ae19e40a20fd589c624811dc4246ea6a936",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.173,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.172,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P301",
+    "attempt": 2,
+    "source_sha256": "6c405fed043b449f09cd5365c5a4534332ce5a547e2643a828731f94b82f92dd",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.145,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P300",
+    "attempt": 2,
+    "source_sha256": "6bef6c29cee424d2e9e34969922c1cecd20f5d2c58e7e2a20090691c43aa9213",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.155,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P302",
+    "attempt": 2,
+    "source_sha256": "21e8c8757af72080327129c3f3e1fd92627c7f3bf333bba2b9797c67aa2617c3",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.168,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P303",
+    "attempt": 2,
+    "source_sha256": "c035253e4d815405928795cc5cbf4b1685e1abe5b5b3c2555107c8951960ea37",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.169,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P305",
+    "attempt": 2,
+    "source_sha256": "494f9a4fefa92f1ad1d34468a3507931014f20acd6d0f76c9b04499b3755171c",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P304",
+    "attempt": 2,
+    "source_sha256": "5e327c42e5372cc002bf0217c19402c12d8a92905ebf417260fea8eb026939df",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P306",
+    "attempt": 3,
+    "source_sha256": "51f85745170241de01de51856082ce48f413e428151880f411623a97c23b1789",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.174,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P308",
+    "attempt": 2,
+    "source_sha256": "1f3349e9388d4bc415a735d645af3c4e36fc3368f49dd6c701dea6640166a9c2",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P313",
+    "attempt": 3,
+    "source_sha256": "29231bed5e609d1c7e98c2daf55558fda8e045f5bfef34d7b4a3c88eb40f15b2",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.144,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P314",
+    "attempt": 2,
+    "source_sha256": "700ccbf9200e951e20a67d3df4408d85668f7996ae786f0996479a25024f676d",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P315",
+    "attempt": 2,
+    "source_sha256": "9594a9dd2c451243d0cbbde81fb2e0bfb7e8d377a13134efd2d12c4f9e4ea51b",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P318",
+    "attempt": 2,
+    "source_sha256": "464e26300047c1c552de204b39bc1f6740692a94713984f189f4981c6405438f",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.177,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_waisvkfy/P318.c:173:40: warning: extra tokens at the end of '#pragma omp assume' are ignored [-Wextra-tokens]\n  173 | #pragma omp assume no_openmp_constructs(cannot_assume)\n      |                                        ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_waisvkfy/P318.c:189:40: warning: extra tokens at the end of '#pragma omp assume' are ignored [-Wextra-tokens]\n  189 | #pragma omp assume no_openmp_constructs(can_assume)\n      |                                        ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_waisvkfy/P318.c:203:40: warning: extra tokens at the end of '#pragma omp assume' are ignored [-Wextra-tokens]\n  203 | #pragma omp assume no_openmp_constructs(can_assume)\n      |                                        ^\n3 warnings generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.075,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_5uwcs1gq/P318.c:173:20: error: unexpected OpenMP clause 'no_openmp_constructs' in directive '#pragma omp assume'\n  173 | #pragma omp assume no_openmp_constructs(cannot_assume)\n      |                    ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_5uwcs1gq/P318.c:173:40: warning: extra tokens at the end of '#pragma omp assume' are ignored [-Wextra-tokens]\n  173 | #pragma omp assume no_openmp_constructs(cannot_assume)\n      |                                        ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_5uwcs1gq/P318.c:189:20: error: unexpected OpenMP clause 'no_openmp_constructs' in directive '#pragma omp assume'\n  189 | #pragma omp assume no_openmp_constructs(can_assume)\n      |                    ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_5uwcs1gq/P318.c:189:40: warning: extra tokens at the end of '#pragma omp assume' are ignored [-Wextra-tokens]\n  189 | #pragma omp assume no_openmp_constructs(can_assume)\n      |                                        ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_5uwcs1gq/P318.c:203:20: error: unexpected OpenMP clause 'no_openmp_constructs' in directive '#pragma omp assume'\n  203 | #pragma omp assume no_openmp_constructs(can_assume)\n      |                    ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_5uwcs1gq/P318.c:203:40: warning: extra tokens at the end of '#pragma omp assume' are ignored [-Wextra-tokens]\n  203 | #pragma omp assume no_openmp_constructs(can_assume)\n      |                                        ^\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_5uwcs1gq/P318.c:219:20: error: unexpected OpenMP clause 'no_openmp_constructs' in directive '#pragma omp assume'\n  219 | #pragma omp assume no_openmp_constructs\n      |                    ^\n3 warnings and 4 errors generated.\n"
+    }
+  },
+  {
+    "program_id": "P325",
+    "attempt": 2,
+    "source_sha256": "7f75df9cfb6293ed7ea10e24f539d0a9608b4de3497601376986d01aa03cdfc1",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.145,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P330",
+    "attempt": 2,
+    "source_sha256": "abf521c25f6e18e52b343e3b9b639d20a94d7fdac444c54d872701bff7a014ca",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.142,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P331",
+    "attempt": 2,
+    "source_sha256": "14d184d480f1f18e3ecbb8152fcabdc23724de04f474e5c673f62bb665a8959a",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P332",
+    "attempt": 2,
+    "source_sha256": "dac0a1df903e5146c6745d71a85fb08830ee6b295eb6823db51bfdd79f12cfa6",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.171,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P327",
+    "attempt": 3,
+    "source_sha256": "b09b0f134a609b2c29baf0616408ccd5055f1db5a32e1224a051500e54c1b0f9",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.411,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.371,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P334",
+    "attempt": 2,
+    "source_sha256": "6f2d4e19a45cfaee273d7b4a96445a72a96bf13d30f421eabf19f73e51d406ee",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P335",
+    "attempt": 2,
+    "source_sha256": "85c393cf0700486ee8ea763a71d97f292c4bafccb516ad3b0a0aeb27c918b6a0",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.174,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P341",
+    "attempt": 2,
+    "source_sha256": "b55e0af88612ca4bfc2af0a7d9e42e2203a21ba380bc68b884d7a3cd6bbe210a",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.143,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P345",
+    "attempt": 2,
+    "source_sha256": "d102319b676180af369fe03de29660d881e23d224cdc4891a4bfe3bd9d292822",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P342",
+    "attempt": 2,
+    "source_sha256": "3a8c17521dd5a2a5ff292eff828d508f9263e0a7e2bcea84a2ab59453aeffa07",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.168,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P348",
+    "attempt": 2,
+    "source_sha256": "0ae80f229c65d7fc2120befba180d6869dbc5d1ca96cddd737cb92d5a5791b17",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P346",
+    "attempt": 3,
+    "source_sha256": "02d78346c6173d320e0aac106aa1aa7d6006b5571f07ca23bc7cda490bb7876c",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.144,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P347",
+    "attempt": 3,
+    "source_sha256": "dba4f926ab599a4c51a366c43d0245af4567ab4b23b401a49db40bced164a518",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.169,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.146,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P349",
+    "attempt": 3,
+    "source_sha256": "f0dae05d4669824c52193b5031ee165639016be230b7444355f257ef3782560b",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.171,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P352",
+    "attempt": 3,
+    "source_sha256": "bb8c5af065aa19278d398de9359d24f8353d65f010095bc7acec27cc629bbef6",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P353",
+    "attempt": 2,
+    "source_sha256": "13a9438ee7249b54de487d05bcb187a083fe0aff65c15a70d2377c214d8e0ccd",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.145,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P356",
+    "attempt": 2,
+    "source_sha256": "607d789ede0d2f4b43f2c3c10ba26198c74df8a510ce055cf078654173bc8d0f",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.146,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P355",
+    "attempt": 2,
+    "source_sha256": "484d6b36c279d3a5b09456961500ea33cd682d71b67fdaefd0b167b6f9d7ab4a",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.144,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P175",
+    "attempt": 4,
+    "source_sha256": "da4f088e13b54169182232999d3668635a2a1d1bf9ce738fc3b3a6eaaf1b317d",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.224,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_4d_tidwb/P175.c:643:18: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]\n  643 |   printf(\"%lu \", startTime);\n      |           ~~~    ^~~~~~~~~\n      |           %llu\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_4d_tidwb/P175.c:644:18: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]\n  644 |   printf(\"%lu \", endTime);\n      |           ~~~    ^~~~~~~\n      |           %llu\n2 warnings generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.173,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_1baea_y5/P175.c:643:18: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]\n  643 |   printf(\"%lu \", startTime);\n      |           ~~~    ^~~~~~~~~\n      |           %llu\n/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_1baea_y5/P175.c:644:18: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]\n  644 |   printf(\"%lu \", endTime);\n      |           ~~~    ^~~~~~~\n      |           %llu\n2 warnings generated.\n"
+    }
+  },
+  {
+    "program_id": "P360",
+    "attempt": 2,
+    "source_sha256": "f2cbddecca5cf7808f25e6fc0f2a7b55710b0567a77e35e00f0ad46fa2ab2210",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P357",
+    "attempt": 3,
+    "source_sha256": "2c0c084a61a36e3f557aad633382de31475700e91381a885150b854b0150a654",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.143,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P361",
+    "attempt": 2,
+    "source_sha256": "72d4f87bb40e5792988d5544db9b2612a914f7a93a2134e3dc2352ea47fda338",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.154,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P362",
+    "attempt": 2,
+    "source_sha256": "6c02c2803c88debf9318109c33ccccd0d5b1192f58f00350fff03ed60cff7b4b",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P371",
+    "attempt": 2,
+    "source_sha256": "9c746af70674924d7636f6baac3b82dacd396d49ae2d91b2f8b2444bc7b6dfb1",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.174,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P367",
+    "attempt": 3,
+    "source_sha256": "3a490d55a9fc462ba0e70e23e2b2981fcba9dab8c3dcf081bd8384dd00d5a0b7",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P359",
+    "attempt": 3,
+    "source_sha256": "50a8ccf2fbf01d10237f07cd04a872acf3ed3d15f2176c897d48120d126176e2",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P373",
+    "attempt": 2,
+    "source_sha256": "dcc97896c412407bdef508bcb53c52a959bcf61df9bb39cbf84f51633ed9cbae",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P372",
+    "attempt": 2,
+    "source_sha256": "cb976780dccd7c3e96aeff879bb527b18840312fbd96c1980db1578195849ea9",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.178,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P369",
+    "attempt": 2,
+    "source_sha256": "52020c9864d985de7cd2a6000f467e8ffc37f7024bdd1b3474115c7493fd3468",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P374",
+    "attempt": 2,
+    "source_sha256": "21ef39a38c54b1550e5f4d45bd30db79076849978d7db9679cc02724056dce97",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P376",
+    "attempt": 2,
+    "source_sha256": "ab1c42b44ee0fb840a5bd0c4a9260d5ecfbd7593a486510fa259e245e3a7acd6",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.146,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P370",
+    "attempt": 2,
+    "source_sha256": "487b9807895c6ecd7c3635d81e06ce9adb4498e21cd8a640e73bfee94f227500",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P380",
+    "attempt": 2,
+    "source_sha256": "d0e0186028eb9d58146c00bd15b015a98e26686d382c4003b4fe37402fbeb9b4",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.144,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P381",
+    "attempt": 2,
+    "source_sha256": "a02d19ce487580db49572665e94ce3e9af0f7448da8b2b81e3a61bf4919b642e",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P383",
+    "attempt": 2,
+    "source_sha256": "7cdef4f92ece7a713e8df6c9f93305d9be20203a7d8e73f402ad39eef94184a7",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.145,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P384",
+    "attempt": 2,
+    "source_sha256": "d9d6d5efd66f009faabb45a7b82ae8580bcd2668d1e7037377e0fb49e9099d6b",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P385",
+    "attempt": 3,
+    "source_sha256": "69ff9079a8d77764f7a03364f4c481a3a27645a42994cec471041fa95b1f3e2d",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.176,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.146,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P386",
+    "attempt": 2,
+    "source_sha256": "d4fb182ade94d7f46a8c53454290b531a0c53f671ab2fb2e86a5764a9522c838",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P387",
+    "attempt": 2,
+    "source_sha256": "8c664fd3566f162be8fce190e0ce551507cf4d15eec76e76eeac7aec70a82135",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P389",
+    "attempt": 2,
+    "source_sha256": "c44fff6bbaba1f850854108618cba82ea904f8cdfe375b37b1775a32a12b635d",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.153,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P388",
+    "attempt": 2,
+    "source_sha256": "f23ea94acb866e9d4990872c2abd003d6708f7a716b008da613dcd5d6b060028",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.176,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P390",
+    "attempt": 2,
+    "source_sha256": "8e62adab7fdd7a6f8c0b1a988eb4b156f176ba178fd04395d761c72abd19ef0a",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P392",
+    "attempt": 2,
+    "source_sha256": "098d57a947b1066f6d542256bb6faf8d1a0a86b24ef187c97e6c80a390e623b6",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.144,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P394",
+    "attempt": 2,
+    "source_sha256": "38e54ad99d58c78b8958d3957ba98aaf92d49542f95dda6676fc89792dd0fd0a",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P393",
+    "attempt": 2,
+    "source_sha256": "ad3f4073c680e6ecc4cb27a08a0540046e585345a9bfe55b96bf2e1f283b1af7",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.179,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P396",
+    "attempt": 2,
+    "source_sha256": "6ad60d3d05395e99d55d94a958efc50712e159184089b28c310ac5709158dc6c",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.146,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P391",
+    "attempt": 4,
+    "source_sha256": "a245fbdba2d5d2a24e86e14cbf029220d437eb6921056418022c9c047cb88271",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.172,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.145,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P398",
+    "attempt": 3,
+    "source_sha256": "b21e4f446bf7c841770988858bdaa5b1cfeefd96fe3a3cfa5eece0b7164e5637",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P400",
+    "attempt": 2,
+    "source_sha256": "123a3a8fc7684240e60491efbe3a8691d07a791dc57486e764b5a840f7ca6ffe",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.145,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P399",
+    "attempt": 3,
+    "source_sha256": "9708f1a7b011b13777d181b86ed37f00b70bf43e8cf2b4247f0de340a28bbb82",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P402",
+    "attempt": 2,
+    "source_sha256": "e3cf6426bec5e74fc36fd3bdd6465253ce66b281b9123facb4707f95db3dbb71",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P401",
+    "attempt": 2,
+    "source_sha256": "1ef600281cf774003aed213e669735b4d6f6da9ac9d0447e2ca5b78fade0932c",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.168,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P397",
+    "attempt": 4,
+    "source_sha256": "56ba1c81da4d27172aab91838206cbf53e743bfd73294030a5879e34f8ac29a7",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.154,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P403",
+    "attempt": 2,
+    "source_sha256": "42709c852f9901fe9f385c59e7713da114a2c6dbd239b9968d3019ff77b2f810",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.152,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P404",
+    "attempt": 2,
+    "source_sha256": "bc784125d5969be4ee85e610bb6d8197ca8dcda618e93fadda69369c4c1189b7",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.175,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.151,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P405",
+    "attempt": 2,
+    "source_sha256": "80330ce75c6276652dc95325de3f6a44b2faa8e2d2606732da6741b4502561cc",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.145,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.147,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P407",
+    "attempt": 2,
+    "source_sha256": "8ae14798912a6ee9ed254d324c4608c6d6674faead542d826fd69236fb89eab7",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.173,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P409",
+    "attempt": 2,
+    "source_sha256": "a5ecc27e52ec4a34f707f6d147806858e2a3c551b8f955d666ce7fb2b6641454",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.146,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P408",
+    "attempt": 2,
+    "source_sha256": "634a2d5266d2147bbccf633e6c64fd23993b5141b9f61c6c0896f4234f0cc4c1",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.176,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_lvomjlgt/P408.c:136:1: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]\n  136 | #pragma omp master taskloop simd\n      | ^\n1 warning generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P410",
+    "attempt": 2,
+    "source_sha256": "30b235798144efd87344937ce6f190b383913e7add83b164846999d5c1e1ca3a",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.15,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_se7m9d8w/P410.c:173:1: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]\n  173 | #pragma omp parallel for simd shared(x) num_threads(TEST_NUM_THREADS_HOST)\n      | ^\n1 warning generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.149,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P411",
+    "attempt": 2,
+    "source_sha256": "b0eddcbe628dc9202d925af5e79b6e39a0a04aa9fedcdd26fc0b9e324130ce36",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.173,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P413",
+    "attempt": 2,
+    "source_sha256": "0f17b9b24e4054b135b6d5cc151a0cd95b0adb80fd5f10df935ce5c8aca9136f",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.163,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P412",
+    "attempt": 2,
+    "source_sha256": "eaa40e6ff73f2371f9a0bb69f23489db44f0d1f3005e846eed5782f109533ba2",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.173,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.146,
+      "stderr": ""
+    }
+  },
+  {
+    "program_id": "P416",
+    "attempt": 3,
+    "source_sha256": "e2bf018045c486b220564744ce426c9e2b8c9c4f8a9293594ef10146a86b4a2b",
+    "recorded_timeout": false,
+    "unchanged_v4": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.077,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_kdhe8bxg/P416.c:5:22: error: cannot take the address of an rvalue of type 'void'\n    5 |   drace_atomic_write(&__atomic_store_n(&i, 12, __ATOMIC_RELAXED), drace_tid(), 1, 4); //phase id:1\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n"
+    },
+    "baseline_compiler_flags": {
+      "succeeded": false,
+      "returncode": 1,
+      "timed_out": false,
+      "duration_sec": 0.077,
+      "stderr": "/var/folders/cy/w58zymxn5k911zqn_yz4cdf80000gn/T/civa_compile_audit_8y681glv/P416.c:5:22: error: cannot take the address of an rvalue of type 'void'\n    5 |   drace_atomic_write(&__atomic_store_n(&i, 12, __ATOMIC_RELAXED), drace_tid(), 1, 4); //phase id:1\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n"
+    }
+  },
+  {
+    "program_id": "P406",
+    "attempt": 3,
+    "source_sha256": "64bca409ba736e905a7513080d972b6645d81ad0c05fb81e2740d0ff9be6d238",
+    "recorded_timeout": true,
+    "unchanged_v4": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.176,
+      "stderr": ""
+    },
+    "baseline_compiler_flags": {
+      "succeeded": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.148,
+      "stderr": ""
+    }
+  }
+]

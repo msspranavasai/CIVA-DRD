@@ -1,0 +1,20 @@
+# Corrected profile for saved-artifact recovery, not a validated fresh bulk run.
+# Keep the tagged v4 profile unchanged for reproducibility.
+pipeline_revision: selective-recovery-v4-compat
+batch_workers: 4
+program_timeout_sec: 1200
+compiler:
+  extra_cflags: ["-g", "-O0", "-fopenmp"]
+detector:
+  compilation_timeout_sec: 60
+  execution_timeout_sec: 120
+source_context:
+  enabled: true
+  compiler_private_scopes: true
+  deterministic_read_repairs: true
+  native_compatibility: true
+  task_barrier_joins: true
+  explore_cli_branches: true
+  intern_shadow_states: true
+  explore_pthread_schedules: true
+  batch_memory_events: true

@@ -1,0 +1,72 @@
+{
+  "level_1": [
+    {
+      "id": "PTH_L1_R1",
+      "kind": "Missing lock",
+      "instruction": "Remove a balanced mutex lock and unlock pair around an existing shared access."
+    },
+    {
+      "id": "PTH_L1_R2",
+      "kind": "Update outside lock",
+      "instruction": "Move an existing shared memory access outside its protected critical section."
+    },
+    {
+      "id": "PTH_L1_R3",
+      "kind": "Missing atomic",
+      "instruction": "Weaken applicable atomic synchronization using valid C or C++ syntax."
+    }
+  ],
+  "level_2": [
+    {
+      "id": "PTH_L2_R1",
+      "kind": "Wrong data sharing",
+      "instruction": "Modify storage sharing so an existing thread-local or per-thread value becomes shared."
+    },
+    {
+      "id": "PTH_L2_R2",
+      "kind": "Wrong work split",
+      "instruction": "Modify an existing thread partition so memory accesses overlap."
+    }
+  ],
+  "level_3": [
+    {
+      "id": "PTH_L3_R1",
+      "kind": "Missing join",
+      "instruction": "Remove or relocate an existing join to permit conflicting accesses while preserving safe object lifetimes."
+    },
+    {
+      "id": "PTH_L3_R2",
+      "kind": "Missing barrier",
+      "instruction": "Remove or weaken an applicable thread barrier."
+    },
+    {
+      "id": "PTH_L3_R3",
+      "kind": "Incorrect lock association",
+      "instruction": "Modify an existing mutex association so conflicting accesses are not consistently protected."
+    }
+  ],
+  "level_4": [
+    {
+      "id": "PTH_L4_R1",
+      "kind": "Aliasing",
+      "instruction": "Modify existing pointer aliasing across threads to create conflicting memory accesses."
+    },
+    {
+      "id": "PTH_L4_R2",
+      "kind": "Conditional synchronization",
+      "instruction": "Modify a conditional locking relationship while avoiding deadlocks and invalid unlock operations."
+    }
+  ],
+  "level_5": [
+    {
+      "id": "PTH_L5_R1",
+      "kind": "Indirect synchronization",
+      "instruction": "Modify synchronization involving existing cross-function shared-memory accesses."
+    },
+    {
+      "id": "PTH_L5_R2",
+      "kind": "Composite synchronization",
+      "instruction": "Introduce a subtle race involving multiple existing thread synchronization relationships."
+    }
+  ]
+}

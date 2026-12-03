@@ -1,0 +1,372 @@
+{
+  "experiment": "drd_434_fast45_fresh_20261201_140411",
+  "source_sha256": "77c524b2ee8e371947dd08d63f283bb3d5a81117823b95e5287456b8a24b3a76",
+  "runtime_sha256": "126a20412b3e81bfbb7f5df92c8a3aa3ef997068b3a7c7e35cbe9a3add37687f",
+  "compile": {
+    "succeeded": true,
+    "command": [
+      "/opt/homebrew/opt/llvm/bin/clang",
+      "-g",
+      "-O0",
+      "-fopenmp",
+      "-Wno-return-type",
+      "-Wno-int-conversion",
+      "-Wno-implicit-function-declaration",
+      "-Wno-incompatible-pointer-types",
+      "-Wno-implicit-int",
+      "-Wno-deprecated-declarations",
+      "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+      "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/reconcile/fast45_diagnostic_20261201/P2_saved.c",
+      "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build/libdrace.so",
+      "-L/opt/homebrew/opt/llvm/lib",
+      "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+      "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/build",
+      "-lpthread",
+      "-lm",
+      "-o",
+      "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/reconcile/fast45_diagnostic_20261201/P2_saved.out"
+    ],
+    "return_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "binary_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/reconcile/fast45_diagnostic_20261201/P2_saved.out",
+    "duration_sec": 0.1277,
+    "timed_out": false
+  },
+  "p2_native_runs": [
+    {
+      "sample": 1,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 2,
+      "return_code": 80,
+      "stdout": "datarace detected at parallel region: 0 (line 9 and line 18)\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 3,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 4,
+      "return_code": 80,
+      "stdout": "datarace detected at parallel region: 0 (line 9 and line 18)\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 5,
+      "return_code": 80,
+      "stdout": "datarace detected at parallel region: 0 (line 9 and line 18)\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 6,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 7,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 8,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 9,
+      "return_code": 80,
+      "stdout": "datarace detected at parallel region: 0 (line 9 and line 18)\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 10,
+      "return_code": 80,
+      "stdout": "datarace detected at parallel region: 0 (line 9 and line 18)\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 11,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 12,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 13,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 14,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 15,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 16,
+      "return_code": 80,
+      "stdout": "datarace detected at parallel region: 0 (line 9 and line 18)\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 17,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 18,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 19,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "sample": 20,
+      "return_code": 0,
+      "stdout": "x = 10\n",
+      "stderr": "",
+      "timed_out": false
+    }
+  ],
+  "p2_exit_counts": {
+    "0": 14,
+    "80": 6
+  },
+  "budget_exhaustions": {
+    "P5": "ProgramBudgetExceeded: Program exceeded its 40s total budget during upstream pipeline.",
+    "P3": "ProgramBudgetExceeded: Program exceeded its 40s total budget during upstream pipeline.",
+    "P1": "ProgramBudgetExceeded: Program exceeded its 40s total budget during upstream pipeline.",
+    "P8": "ProgramBudgetExceeded: Program exceeded its 40s total budget during upstream pipeline."
+  },
+  "previous_runtime_comparison": {
+    "runtime": {
+      "kind": "native_runtime",
+      "path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/.native_v4/6e069b4f0801685d5594de98d99a6a9feb5293dc91b836e755af8ddc68189d1d/libdrace-v4.so",
+      "sha256": "844b5d109750b69b0ea0f92aad6a9e87a1f605637a3ceed5a391ccb8621dcec4"
+    },
+    "compile": {
+      "succeeded": true,
+      "command": [
+        "/opt/homebrew/opt/llvm/bin/clang",
+        "-g",
+        "-O0",
+        "-fopenmp",
+        "-Wno-return-type",
+        "-Wno-int-conversion",
+        "-Wno-implicit-function-declaration",
+        "-Wno-incompatible-pointer-types",
+        "-Wno-implicit-int",
+        "-Wno-deprecated-declarations",
+        "-I/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runtime/drace/src",
+        "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/reconcile/fast45_diagnostic_20261201/P2_previous_runtime.c",
+        "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/.native_v4/6e069b4f0801685d5594de98d99a6a9feb5293dc91b836e755af8ddc68189d1d/libdrace-v4.so",
+        "-L/opt/homebrew/opt/llvm/lib",
+        "-Wl,-rpath,/opt/homebrew/opt/llvm/lib",
+        "-Wl,-rpath,/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/runs/.native_v4/6e069b4f0801685d5594de98d99a6a9feb5293dc91b836e755af8ddc68189d1d",
+        "-lpthread",
+        "-lm",
+        "-o",
+        "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/reconcile/fast45_diagnostic_20261201/P2_previous_runtime.out"
+      ],
+      "return_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "binary_path": "/Users/pranava/Documents/ISU/PhD_Iowa_State/03_Projects/Active/OpenMP-Data-Race-Detection/Code/PhaseC-Agentic-Pipeline/reconcile/fast45_diagnostic_20261201/P2_previous_runtime.out",
+      "duration_sec": 0.1278,
+      "timed_out": false
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 2,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 3,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 4,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 5,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 6,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 7,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 8,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 9,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 10,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 11,
+        "return_code": 80,
+        "stdout": "datarace detected at parallel region: 0 (line 9 and line 18)\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 12,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 13,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 14,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 15,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 16,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 17,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 18,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 19,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "sample": 20,
+        "return_code": 0,
+        "stdout": "x = 10\n",
+        "stderr": "",
+        "timed_out": false
+      }
+    ],
+    "exit_counts": {
+      "0": 19,
+      "80": 1
+    }
+  }
+}
