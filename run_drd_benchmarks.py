@@ -25,7 +25,6 @@ from typing import List, Optional
 from phasec.config import load_config
 from phasec.experiments import (
     ExperimentStorageManager,
-    load_manifest_from_csv,
 )
 from phasec.models.schemas import (
     ConcurrencyModel,
@@ -33,6 +32,7 @@ from phasec.models.schemas import (
     RaceVerdict,
 )
 from phasec.orchestration import BatchExperimentRunner
+from phasec.extensions.manifest_aliases import load_manifest_from_csv
 from phasec.locations import format_race_pair
 
 # ==============================================================================

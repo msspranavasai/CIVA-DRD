@@ -125,6 +125,7 @@ def optional_preparation(config,explicit_args):
         if config.phase_b.partial_join_groups:
             from phasec.extensions.partial_joins import analyze_pthreads
             stack.enter_context(patch.object(phase_b.PhaseAPriAnalyzer,"analyze_pthreads",analyze_pthreads))
+        stack.enter_context(reliability_fixes(config))
         if config.phase_b.trim_blank_lines or config.phase_b.trim_trailing_whitespace:
             from phasec.source import trim_source_lines
             original_prepare=controller.prepare_phase_b_input
@@ -135,6 +136,45 @@ def optional_preparation(config,explicit_args):
                     trim_trailing_whitespace=config.phase_b.trim_trailing_whitespace)
                 return prepared
             stack.enter_context(patch.object(controller,"prepare_phase_b_input",prepare))
+        yield
+
+
+@contextmanager
+def reliability_fixes(config):
+    """Opt-in corrections from docs/RELIABILITY_FIXES.md; each flag is off by default."""
+    fixes = config.fixes
+    with ExitStack() as stack:
+        from phasec.extensions.validator_fixes import validator_fixes
+        stack.enter_context(validator_fixes(config))
+        if fixes.min_request_sec or fixes.context_budget_per_window_sec:
+            from phasec.budget import llm_budget_options
+            stack.enter_context(llm_budget_options(fixes.min_request_sec, fixes.context_budget_per_window_sec))
+        if fixes.worksharing_barrier_at_end:
+            from phasec.extensions.barrier_phases import analyze_openmp
+            from phasec.integrations import phase_b
+            stack.enter_context(patch.object(phase_b.PhaseAPriAnalyzer, "analyze_openmp", analyze_openmp))
+        if fixes.darwin_pthread_barrier or fixes.linux_dwarf_aranges:
+            import re
+            import sys
+            from phasec.config import PROJECT_ROOT
+            from phasec.integrations import phase_b
+            from phasec.tools import compiler
+            from phasec.extensions import compiler_evidence
+            original_flags = phase_b.platform_compat_flags
+            header = str(PROJECT_ROOT / "runtime/compat/pthread_barrier_darwin.h")
+            uses_clang = "clang" in Path(config.compiler.c_compiler).name
+            def flags(source):
+                result = list(original_flags(source))
+                if (fixes.darwin_pthread_barrier and sys.platform == "darwin"
+                        and re.search(r"\bpthread_barrier_", source)):
+                    result += ["-include", header]
+                if fixes.linux_dwarf_aranges and sys.platform.startswith("linux") and uses_clang:
+                    # libdw finds a compile unit through .debug_aranges, which clang omits by default;
+                    # without it pri.so resolves no lines and Phase A writes an empty trace.
+                    result += ["-gdwarf-aranges"]
+                return result
+            for module in (phase_b, compiler, compiler_evidence):
+                stack.enter_context(patch.object(module, "platform_compat_flags", flags))
         yield
 
 
@@ -189,6 +229,8 @@ class ReportingController(UpstreamController):
             review_agent=review_agent or ReviewAdapter(config)
             repair_agent=repair_agent or RepairAdapter(config)
         super().__init__(config,context_agent,instrumentation_agent,review_agent,repair_agent)
+        from phasec.extensions.agent_reliability import install_agent_wrappers
+        self._agent_failures=install_agent_wrappers(self)
 
     def run_program(self,source_path,program_id=None,experiment_id="single_run",ground_truth=None,
                     artifacts_dir=None,tags=None,attempt_callback=None,program_args=None,progress_callback=None):
@@ -209,8 +251,16 @@ class ReportingController(UpstreamController):
             if attempt_callback:
                 attempt_callback(attempt)
         emit(dict(stage="upstream pipeline",elapsed_sec=0))
+        from phasec.extensions.agent_reliability import AgentFailureLog, annotate_result, window_fallback
+        failures=self._agent_failures
+        if failures is not None:
+            failures.clear()
+        elif self.config.fixes.window_fallback:
+            failures=AgentFailureLog()
         try:
             with ExitStack() as stack:
+                if failures is not None:
+                    stack.enter_context(window_fallback(self.config,failures.tags))
                 stack.enter_context(owned_subprocesses(self.config.batch_workers>1 or self.config.program_timeout_sec is not None))
                 stack.enter_context(optional_preparation(self.config,program_args))
                 if self.config.source_context.native_compatibility:
@@ -234,14 +284,17 @@ class ReportingController(UpstreamController):
                 ground_truth=ground_truth,final_comparison=comparison,
                 agent_error=f"{type(exc).__name__}: {exc}",tags=list(tags or [])+(["budget:exhausted"] if isinstance(exc,ProgramBudgetExceeded) else []),
                 total_duration_sec=round(time.monotonic()-started,4),timestamp_utc=datetime.now(timezone.utc).isoformat())
+        result=annotate_result(result,failures,self.config)
         if directory:
             if self.config.source_context.native_compatibility:
                 (directory/"native_compatibility.json").write_text(json.dumps(compatibility,indent=2))
             prepared=directory/"phase_b_augmented.c"
             if prepared.exists():
+                from phasec.extensions.location_mapping import location_mapping
                 try:
-                    localize_program_result(result,Path(source_path).read_text(),prepared.read_text(),str(Path(source_path).resolve()),
-                        map_output=directory/"source_map.json")
+                    with location_mapping(self.config):
+                        localize_program_result(result,Path(source_path).read_text(),prepared.read_text(),str(Path(source_path).resolve()),
+                            map_output=directory/"source_map.json")
                 except (OSError,ValueError) as exc:
                     # Reporting must never turn a successful detection into a failure.
                     result.tags.append("source_mapping:unavailable")

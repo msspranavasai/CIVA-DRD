@@ -14,9 +14,9 @@ from phasec.experiments import (
     build_manifest_from_directory,
     compute_experiment_summary,
     load_manifest,
-    load_manifest_from_csv,
 )
 from phasec.integrations.detector_runtime import validate_runtime_environment
+from phasec.extensions.manifest_aliases import load_manifest_from_csv
 from phasec.integrations.phase_b import prepare_phase_b_input
 from phasec.models.schemas import EvaluationMode, GroundTruthLabel, RaceVerdict
 from phasec.orchestration import BatchExperimentRunner
@@ -252,7 +252,9 @@ def cmd_locate_races(experiment_id,select,config_file):
     selected = {s.strip() for s in select.split(",")} if select else set(results)
     if selected-set(results):
         raise click.ClickException("Unknown program IDs: "+", ".join(sorted(selected-set(results))))
-    records,errors = write_location_report([r for pid,r in results.items() if pid in selected],storage.experiment_dir)
+    from phasec.extensions.location_mapping import location_mapping
+    with location_mapping(cfg):
+        records,errors = write_location_report([r for pid,r in results.items() if pid in selected],storage.experiment_dir)
     for record in records:
         from phasec.locations import format_race_pair
         from phasec.models.schemas import DetectedRaceEvent

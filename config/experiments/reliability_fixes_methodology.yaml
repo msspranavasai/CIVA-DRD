@@ -1,0 +1,56 @@
+# Settings of dataracebench_resilient.yaml (latest native detection settings) plus the
+# opt-in fixes for confirmed bugs. Also enables the two methodology changes
+# (agent retries and per-window fallback); agree on them before reporting. Details: docs/RELIABILITY_FIXES.md.
+pipeline_revision: reliability-fixes-methodology-v1
+batch_workers: 2
+program_timeout_sec: 1200
+model:
+  allow_deterministic_fallback: false
+  request_timeout_sec: 180
+  max_llm_calls: 12
+  transient_request_retries: 2
+compiler:
+  extra_cflags: ["-g", "-O0", "-fopenmp"]
+  phase_a_compile_timeout_sec: 120
+detector:
+  workload_profile: standard
+  runs_per_attempt: 3
+  compilation_timeout_sec: 60
+  execution_timeout_sec: 120
+  default_omp_num_threads: 4
+retry_policy:
+  max_total_attempts: 4
+  max_compile_repairs: 2
+  max_validation_repairs: 2
+  max_runtime_repairs: 2
+  repair_timeouts_with_agent: false
+  max_oracle_refinements: 0
+source_context:
+  enabled: true
+  context_llm_budget_sec: 90
+  cache_completions: false
+  compiler_private_scopes: true
+  deterministic_read_repairs: true
+  normalize_assignment_candidates: true
+  native_compatibility: true
+  task_barrier_joins: false
+  intern_shadow_states: false
+  batch_memory_events: false
+  explore_cli_branches: true
+  explore_pthread_schedules: true
+fixes:
+  # Bugs (docs/RELIABILITY_FIXES.md)
+  member_access_coverage: true
+  unannotated_phase_one: true
+  callid_feedback: true
+  worksharing_barrier_at_end: true
+  record_agent_errors: true
+  min_request_sec: 10
+  location_mapping_v2: true
+  darwin_pthread_barrier: true
+  linux_dwarf_aranges: true
+  # Context time for large programs: every window starts with at least 60 s
+  context_budget_per_window_sec: 60
+  # Methodology changes: retry a failed agent call once; a failed window keeps deterministic accesses
+  agent_failure_retries: 1
+  window_fallback: true

@@ -406,6 +406,26 @@ class StorageConfig(BaseModel):
     save_intermediate_binaries: bool = False
 
 
+class FixesConfig(BaseModel):
+    """Opt-in corrections (docs/RELIABILITY_FIXES.md). All off by default."""
+    # Validator and Phase B correctness
+    member_access_coverage: bool = False       # `&a.counter` covers the candidate `counter`
+    unannotated_phase_one: bool = False        # prompt rule: phase 1 for unannotated OpenMP lines
+    callid_feedback: bool = False              # name the wrong callID (line) argument in feedback
+    worksharing_barrier_at_end: bool = False   # implicit barrier of single/for/sections at body end
+    # Agent and budget handling
+    record_agent_errors: bool = False          # keep the exception text when an agent fails
+    min_request_sec: float = Field(default=0.0, ge=0)  # do not send an LLM request with less time left
+    context_budget_per_window_sec: float = Field(default=0.0, ge=0)  # added to the context budget per window
+    # Methodology changes: decide before enabling
+    agent_failure_retries: int = Field(default=0, ge=0)  # re-run a failed agent call, counted in tags
+    window_fallback: bool = False              # a failed window keeps the deterministic accesses
+    # Reporting and portability
+    location_mapping_v2: bool = False          # map lines through split literals and deduplicated includes
+    darwin_pthread_barrier: bool = False       # pthread_barrier_t shim when compiling on macOS
+    linux_dwarf_aranges: bool = False          # clang on Linux: emit .debug_aranges so pri.so can resolve lines
+
+
 class PipelineConfig(BaseModel):
     baseline_commit: str = "16e3ae8517ea2b39553765987c834032db9e0fdc"
     pipeline_revision: str = "native-teardown-v1"
@@ -419,4 +439,5 @@ class PipelineConfig(BaseModel):
     retry_policy: RetryPolicyConfig = Field(default_factory=RetryPolicyConfig)
     phase_b: PhaseBConfig = Field(default_factory=PhaseBConfig)
     storage: StorageConfig = Field(default_factory=StorageConfig)
+    fixes: FixesConfig = Field(default_factory=FixesConfig)
 

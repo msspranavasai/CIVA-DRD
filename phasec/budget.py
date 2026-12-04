@@ -48,6 +48,19 @@ class ProgramBudget:
 
 _CURRENT = ContextVar("phasec_program_budget", default=None)
 _LLM_DEADLINE = ContextVar("phasec_llm_deadline", default=None)
+# Opt-in (fixes.min_request_sec / fixes.context_budget_per_window_sec); 0 keeps upstream behaviour.
+_MIN_REQUEST_SEC = ContextVar("phasec_min_request_sec", default=0.0)
+_PER_WINDOW_SEC = ContextVar("phasec_per_window_sec", default=0.0)
+
+
+@contextmanager
+def llm_budget_options(min_request_sec=0.0, per_window_sec=0.0):
+    tokens = (_MIN_REQUEST_SEC.set(min_request_sec), _PER_WINDOW_SEC.set(per_window_sec))
+    try:
+        yield
+    finally:
+        _PER_WINDOW_SEC.reset(tokens[1])
+        _MIN_REQUEST_SEC.reset(tokens[0])
 
 
 @contextmanager
@@ -69,11 +82,20 @@ def llm_timeout(seconds):
         remaining = deadline-time.monotonic()
         if remaining <= 0:
             raise TimeoutError("Context LLM time budget exhausted; use cached or deterministic analysis.")
+        minimum = _MIN_REQUEST_SEC.get()
+        if minimum and remaining < minimum:
+            raise TimeoutError(f"Context LLM time budget exhausted: {remaining:.1f}s left, below the "
+                               f"{minimum:g}s minimum for one request.")
         seconds = min(seconds, remaining)
     return seconds
 
 
 def progress(stage=None, **details):
+    per_window = _PER_WINDOW_SEC.get()
+    deadline = _LLM_DEADLINE.get()
+    if per_window and deadline is not None and "window" in details:
+        # Each window starts with at least `per_window` seconds of context budget.
+        _LLM_DEADLINE.set(max(deadline, time.monotonic() + per_window))
     budget = _CURRENT.get()
     if budget:
         budget.report(stage, **details)
